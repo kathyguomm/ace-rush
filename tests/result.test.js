@@ -37,7 +37,8 @@ test('Recap shows the last score and the server rank, keeping stats in a separat
     assert.equal($('rankLabel').textContent, tr('casualRank'))
     assert.equal($('primary').textContent, tr('replay'))
     assert.equal($('inviteFriend').hidden, false)
-    for (const id of ['kicker', 'finalPair', 'stats', 'ledger', 'summary', 'home', 'raceOutcome']) {
+    assert.equal($('home').hidden, false)
+    for (const id of ['kicker', 'finalPair', 'stats', 'ledger', 'summary', 'raceOutcome']) {
       assert.equal($(id).hidden, true, id)
     }
     $('secondary').onclick()
@@ -58,6 +59,7 @@ test('No fabricated rank for private, pending, offline, unranked or malformed re
   result()
   assert.equal($('rankLabel').textContent, tr('masterRank'))
   assert.equal($('sharedStatus').textContent, tr('localOnly'))
+  assert.equal($('home').hidden, false)
   $('shareScore').checked = true
   for (const [me, expected] of [
     [null, 'unranked'],
@@ -79,12 +81,14 @@ test('No fabricated rank for private, pending, offline, unranked or malformed re
     openMatch(false)
     result()
     assert.equal($('sharedStatus').textContent, tr('syncing'))
+    assert.equal($('home').hidden, false)
     assert.equal($('inviteFriend').hidden, true)
     await sendMatch(challenge.matchUpload)
     renderFinish()
     assert.equal($('result').textContent, '0')
     assert.equal($('sharedStatus').textContent, tr(expected, 11))
     assert.equal($('inviteFriend').hidden, expected !== 'sharedRank')
+    assert.equal($('home').hidden, false)
   }
 })
 
@@ -107,6 +111,7 @@ test('Opening a different leaderboard never replaces the rank for the completed 
   result()
   $('rankLink').onclick()
   assert.equal(app.view, 'rank')
+  assert.equal($('home').hidden, true)
   await loadBoard()
   challenge.boardMode = 'master'
   await loadBoard()
@@ -114,4 +119,5 @@ test('Opening a different leaderboard never replaces the rank for the completed 
   assert.equal(app.view, 'end')
   assert.equal($('result').textContent, '2,910')
   assert.equal($('sharedStatus').textContent, tr('sharedRank', 14))
+  assert.equal($('home').hidden, false)
 })

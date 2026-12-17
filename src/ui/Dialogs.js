@@ -23,7 +23,6 @@ function dialog(which, title, sub, summary, main, fn, second = '', fn2 = null) {
   returnFromDetails = details ? fn : null
   $('modal').dataset.view = which
   $('inviteFriend').hidden = true
-  $('exit').setAttribute('aria-label', tr(end ? 'home' : 'close'))
   $('myLinks').hidden = which !== 'rank'
   $('raceOutcome').hidden = true
   $('finalPair').hidden = !details
@@ -36,7 +35,7 @@ function dialog(which, title, sub, summary, main, fn, second = '', fn2 = null) {
   $('kicker').hidden = $('summary').hidden = end
   $('stats').hidden = $('ledger').hidden = !details
   $('rows').hidden = which !== 'rank'
-  $('home').hidden = end || app.state === 'home' || which === 'rank'
+  $('home').hidden = app.state === 'home' || which === 'rank'
   $('summary').innerHTML = summary
   $('primary').textContent = main
   $('primary').onclick = fn
