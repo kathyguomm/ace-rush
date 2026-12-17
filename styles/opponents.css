@@ -1,0 +1,184 @@
+#hud {
+  --kit: #8effde;
+}
+#hud #clock {
+  top: max(18px, env(safe-area-inset-top));
+  background: #04182feb;
+  padding: 10px 15px 9px;
+  box-shadow: inset 0 0 0 1px #ffffff29;
+  border-radius: 14px;
+  max-width: min(94vw, 480px);
+  font-size: clamp(15px, 1.3vw, 21px);
+  line-height: 1.2;
+}
+#rivalLine {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+#rivalName {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+  color: white;
+}
+#rivalName:before {
+  content: '';
+  display: inline-block;
+  background: var(--kit);
+  width: 8px;
+  height: 12px;
+  margin-right: 8px;
+  transform: skew(-14deg);
+}
+#rivalCount {
+  font: italic bold 15px Arial;
+  color: var(--kit);
+}
+#rivalTrack {
+  margin-top: 8px;
+  height: 3px;
+  background: linear-gradient(to right, var(--kit) var(--progress), #ffffff36 var(--progress));
+  mask-image: repeating-linear-gradient(
+    90deg,
+    black 0,
+    black calc(10% - 3px),
+    transparent calc(10% - 3px),
+    transparent 10%
+  );
+  -webkit-mask-image: repeating-linear-gradient(
+    90deg,
+    black 0,
+    black calc(10% - 3px),
+    transparent calc(10% - 3px),
+    transparent 10%
+  );
+}
+#arrival {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(90deg, #03183524, #03183560, #03183524);
+}
+#arrivalBox {
+  width: min(420px, 90vw);
+  padding: 22px 25px 24px;
+  border-radius: 16px;
+  position: relative;
+  border: 1px solid #ffffff40;
+  overflow: hidden;
+  background: linear-gradient(115deg, #123c74f7, #041a36fa 76%);
+  box-shadow: 0 15px 50px #04152c80;
+}
+.cardHeader,
+.cardBody {
+  display: flex;
+  align-items: center;
+}
+.cardHeader {
+  justify-content: space-between;
+  color: var(--kit);
+  font-weight: 850;
+  font-size: 18px;
+}
+#arrivalRound {
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #c4ddf8;
+}
+.cardBody {
+  gap: 12px;
+  margin: 9px 0;
+}
+.cardBody svg {
+  flex: 0 0 auto;
+  width: clamp(44px, 13vw, 63px);
+  color: var(--kit);
+}
+#arrivalName {
+  font-size: clamp(23px, 6.7vw, 35px);
+  font-weight: 900;
+  line-height: 1.14;
+  overflow-wrap: anywhere;
+}
+#arrivalHint {
+  font-size: clamp(14px, 3.7vw, 17px);
+  line-height: 1.5;
+  color: #e1efff;
+}
+#arrivalBar {
+  position: absolute;
+  bottom: 0;
+  height: 4px;
+  left: 0;
+  right: 0;
+  background: var(--kit);
+  transform-origin: left center;
+}
+.changing #clock,
+.changing #tip {
+  visibility: hidden;
+}
+#stageReport {
+  color: var(--lime);
+  font-size: 14px;
+  margin-top: 4px;
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 620px) {
+  #hud #clock {
+    top: calc(max(10px, env(safe-area-inset-top)) + 57px);
+    padding: 7px 12px 8px;
+    font-size: 14px;
+  }
+  #rivalCount {
+    font-size: 13px;
+  }
+  #rivalLine {
+    gap: 7px;
+  }
+  #rivalTrack {
+    margin-top: 6px;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  #hud #clock {
+    top: max(5px, env(safe-area-inset-top));
+    font-size: 13px;
+    padding: 6px 12px 7px;
+    max-width: calc(100vw - 286px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  }
+  #rivalCount {
+    font-size: 12px;
+  }
+  #rivalLine {
+    gap: 7px;
+  }
+  #rivalTrack {
+    margin-top: 5px;
+  }
+  #arrivalBox {
+    padding: 13px 20px 15px;
+  }
+  .cardBody svg {
+    width: 46px;
+  }
+  #arrivalName {
+    font-size: 25px;
+  }
+  #arrivalHint {
+    font-size: 14px;
+  }
+}
+@media (max-width: 365px) {
+  #arrivalBox {
+    padding: 16px;
+  }
+  #hud #clock {
+    font-size: 13px;
+  }
+  #rivalLine {
+    gap: 6px;
+  }
+}

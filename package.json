@@ -1,0 +1,20 @@
+{
+  "name": "ace-rush",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --experimental-test-module-mocks --test tests/*.test.js",
+    "check": "npm test && npm run build && node scripts/check.js",
+    "release": "npm run check && node scripts/release.js",
+    "test:api": "node tests/backend.cjs",
+    "format": "prettier --write src styles locales scripts tests"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.0",
+    "prettier": "3.6.2"
+  }
+}

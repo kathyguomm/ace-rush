@@ -1,0 +1,347 @@
+/* Keep the last shot together in the space reserved for swing cues. */
+#multi {
+  display: inline-block;
+  transform-origin: 35% 70%;
+}
+#next.double #dots {
+  display: none;
+}
+#next.double #gold {
+  display: inline-block;
+  background: #ffcc43;
+  color: #251d0b;
+  padding: 8px 13px;
+  border-radius: 9px;
+  box-shadow: 0 3px 18px #ffab2344;
+  font-size: clamp(14px, 1.35vw, 21px);
+  font-weight: 950;
+}
+#award {
+  --grade: white;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 4%;
+  width: max-content;
+  max-width: 96vw;
+  padding: 8px 18px;
+  text-align: center;
+  background: linear-gradient(105deg, #092951f7, #03162ff7);
+  box-shadow: 0 4px 18px #01122e66;
+  border: 1px solid #ffffff38;
+  border-left: 4px solid var(--grade);
+  border-radius: 12px;
+  pointer-events: none;
+  line-height: 1.18;
+}
+#award:not([hidden]) ~ #tip,
+#award span:empty {
+  display: none;
+}
+#award.good {
+  --grade: #72c6ff;
+}
+#award.perfect {
+  --grade: #ffda52;
+}
+#awardLine,
+#formula {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+#awardLine {
+  color: var(--grade);
+  font:
+    italic 900 clamp(19px, 1.8vw, 29px) / 1.1 Arial,
+    sans-serif;
+}
+#gain {
+  font-size: 1.25em;
+  letter-spacing: -0.035em;
+}
+#swingOffset {
+  font-weight: 700;
+  font-style: normal;
+  font-size: 13px;
+  color: #e4f0ff;
+  border-left: 1px solid #ffffff52;
+  padding-left: 10px;
+}
+#formula {
+  font-size: clamp(13px, 1.13vw, 18px);
+  margin-top: 3px;
+}
+#comboTerm {
+  color: var(--lime);
+}
+#doubleTerm {
+  color: #ffda52;
+}
+#winBonus {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid #ffffff33;
+  color: #ff974f;
+  font-size: clamp(15px, 1.27vw, 21px);
+  font-weight: 900;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #multi.raised {
+    animation: levelUp 0.53s ease-out;
+  }
+  #next.double #gold,
+  #winBonus {
+    animation: scorePop 0.34s ease-out;
+  }
+  #award {
+    animation: scoreIn 0.19s ease-out;
+  }
+}
+@keyframes levelUp {
+  35% {
+    transform: translateY(-4px) scale(1.42);
+    color: #fff;
+  }
+  70% {
+    transform: scale(0.94);
+  }
+}
+@keyframes scorePop {
+  0% {
+    transform: scale(0.84);
+  }
+  55% {
+    transform: scale(1.09);
+  }
+}
+@keyframes scoreIn {
+  from {
+    opacity: 0.3;
+    transform: translate(-50%, 6px);
+  }
+}
+#ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 22px;
+  row-gap: 7px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: #d6e7ff;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: #031730a6;
+  border: 1px solid #a4ccff30;
+  margin: 0 auto 10px;
+}
+#ledger div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+#ledger b {
+  font: italic 900 17px Arial;
+  color: white;
+}
+#ledger .comboBonus b {
+  color: var(--lime);
+}
+#ledger .doubleBonus b,
+#stats div:nth-child(2) b {
+  color: #ffda52;
+}
+#ledger .winnerBonus b,
+#stats div:nth-child(3) b {
+  color: #ff974f;
+}
+#ledger .roundScore {
+  grid-column: 1/-1;
+  border-top: 1px solid #ffffff33;
+  padding-top: 7px;
+  font-weight: 800;
+}
+#ledger .roundScore b {
+  font-size: 21px;
+  color: var(--lime);
+}
+#stats {
+  margin: 9px 0 6px;
+  align-items: end;
+}
+#modal article:has(#ledger:not([hidden])) {
+  max-height: 95dvh;
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 540px) {
+  #award {
+    bottom: calc(52px + max(14px, env(safe-area-inset-bottom)));
+    padding: 7px 13px;
+  }
+  #next.double #gold {
+    padding: 6px 9px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #award {
+    bottom: max(7px, env(safe-area-inset-bottom));
+    padding: 4px 11px;
+    border-radius: 8px;
+  }
+  #awardLine {
+    font-size: 16px;
+  }
+  #formula {
+    margin-top: 1px;
+    font-size: 12px;
+    gap: 7px;
+  }
+  #winBonus {
+    margin-top: 2px;
+    padding-top: 2px;
+    font-size: 13px;
+  }
+  #next.double #gold {
+    padding: 6px 8px;
+  }
+  #combo {
+    display: grid;
+  }
+  #multi {
+    font-size: 24px;
+  }
+}
+@media (max-width: 420px), (max-height: 780px) {
+  #ledger {
+    font-size: 13px;
+    padding: 8px 11px;
+    gap: 5px 15px;
+    margin-bottom: 6px;
+  }
+  #ledger .roundScore {
+    padding-top: 4px;
+  }
+  #ledger b {
+    font-size: 15px;
+  }
+  #ledger .roundScore b {
+    font-size: 18px;
+  }
+  #stats b {
+    margin: 3px 0;
+    font-size: 18px;
+  }
+  #stats div {
+    font-size: 11px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  #ledger {
+    grid-column: 1;
+    margin: 0;
+    font-size: 12px;
+    padding: 6px 9px;
+    gap: 3px 12px;
+  }
+  #ledger .roundScore {
+    padding-top: 3px;
+  }
+  #stats,
+  #raceOutcome,
+  #sharedStatus {
+    margin: 3px 0;
+  }
+  #modal article:has(#challengeActions:not([hidden])) #summary {
+    grid-row: 1/5;
+    align-self: center;
+  }
+  #modal article:has(#challengeActions:not([hidden])) #primary {
+    grid-row: 5;
+  }
+  #challengeActions {
+    grid-row: 6;
+  }
+  #challengeActions ~ div {
+    grid-row: 7/9;
+  }
+}
+@media (max-width: 360px), (orientation: landscape) and (max-width: 630px) {
+  #ledger {
+    font-size: 11px;
+    gap: 4px 9px;
+    padding: 6px 8px;
+  }
+  #ledger b {
+    font-size: 14px;
+  }
+}
+@media (orientation: landscape) and (max-height: 380px) {
+  .changing #arrivalBox {
+    padding: 7px 15px;
+    transform: translateY(-7px);
+  }
+  .changing .cardBody {
+    margin: 6px 0;
+    --diameter: 46px;
+  }
+  .changing .competitor {
+    gap: 6px;
+  }
+  .changing #arrivalHint {
+    font-size: 13px;
+    padding: 3px;
+  }
+  .changing .cardHeader {
+    font-size: 16px;
+  }
+  .changing #award {
+    bottom: 6px;
+  }
+  #modal article:has(#ledger:not([hidden])) {
+    padding-block: 8px;
+  }
+  #modal article #finalPair {
+    --diameter: 27px;
+    margin: 0 0 4px;
+  }
+  #modal article:has(#ledger:not([hidden])) h2 {
+    font-size: 17px;
+    margin: 1px 0;
+  }
+  #modal #stats b {
+    margin: 1px 0;
+  }
+  #modal #raceOutcome,
+  #modal #sharedStatus {
+    margin: 1px 0;
+    font-size: 13px;
+  }
+  #modal article:has(#ledger:not([hidden])) #result {
+    font-size: 28px;
+  }
+}
+@media (orientation: portrait) and (max-height: 610px) {
+  .changing #arrivalBox {
+    padding-block: 10px;
+  }
+  .changing .cardBody {
+    margin: 8px 0;
+    --diameter: 60px;
+  }
+  #modal article:has(#ledger:not([hidden])) {
+    padding: 10px 14px;
+  }
+  #modal article:has(#ledger:not([hidden])) #summary {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  #modal article #stageReport,
+  #modal #sharedStatus,
+  #modal #raceOutcome {
+    margin: 3px 0;
+    font-size: 13px;
+  }
+}

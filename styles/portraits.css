@@ -1,0 +1,250 @@
+:root {
+  --atlas0: url('../assets/atlas0.webp');
+  --atlas1: url('../assets/atlas1.webp');
+  --atlas2: url('../assets/atlas2.webp');
+}
+.face {
+  display: block;
+  flex: none;
+  width: var(--diameter, 46px);
+  height: var(--diameter, 46px);
+  border-radius: 50%;
+  background-color: #22639f;
+  background-repeat: no-repeat;
+  box-shadow:
+    0 0 0 2px var(--ring, #ff8956),
+    0 0 0 5px #071933,
+    0 4px 12px #00112980;
+}
+#editFace {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  margin: 0 6px 0 2px;
+  --diameter: 42px;
+  width: 44px;
+  height: 46px;
+  border-radius: 50%;
+}
+#editFace svg {
+  position: absolute;
+  right: -4px;
+  bottom: -1px;
+  padding: 3px;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  color: var(--ink);
+  background: var(--lime);
+  stroke-width: 2.5;
+  box-shadow: 0 0 0 2px #071933;
+}
+#points {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+#playerFace {
+  --diameter: clamp(48px, 5.6vw, 72px);
+}
+#hud #clock {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  --diameter: 46px;
+  padding: 9px 16px 9px 11px;
+  border-radius: 40px 15px 15px 40px;
+}
+#clockInfo {
+  min-width: 0;
+}
+#rivalName:before {
+  display: none;
+}
+#rivalFace,
+#arrivalRival,
+#finalRival {
+  --ring: var(--kit);
+}
+#arrivalBox {
+  width: min(470px, 92vw);
+  padding: 20px 22px 19px;
+  background: linear-gradient(113deg, #0e3563 0%, #061b39 48%, #0c294c 49%, #082140 100%);
+}
+.cardBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr);
+  align-items: start;
+  gap: 2px;
+  margin: 19px 0 10px;
+  text-align: center;
+  --diameter: clamp(80px, 21vw, 108px);
+}
+.competitor {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+#arrivalName,
+#arrivalPlayerName {
+  width: 100%;
+  font-size: clamp(15px, 4.4vw, 21px);
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-weight: 800;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#arrivalPlayerName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.versus {
+  line-height: var(--diameter);
+  font-size: 26px;
+  font-family: Arial;
+  font-weight: 1000;
+  font-style: italic;
+  letter-spacing: -1px;
+  color: var(--lime);
+  transform: skew(-5deg);
+}
+#arrivalHint {
+  text-align: center;
+  font-weight: 600;
+  color: #e1efff;
+  background: #03163091;
+  padding: 8px 6px;
+  border-radius: 10px;
+}
+#finalPair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 10px 0 14px;
+  --diameter: 52px;
+}
+#finalPair .versus {
+  font-size: 19px;
+}
+@media (max-width: 760px), (max-height: 570px) {
+  #points {
+    gap: 10px;
+  }
+  #playerFace {
+    --diameter: 40px;
+  }
+  #hud #clock {
+    --diameter: 36px;
+    gap: 10px;
+    padding: 6px 12px 6px 8px;
+  }
+  #hud #tip {
+    max-width: 94vw;
+    white-space: normal;
+  }
+  #editFace {
+    --diameter: 35px;
+    width: 40px;
+    height: 40px;
+  }
+  #namebox {
+    gap: 6px;
+  }
+  #arrivalBox {
+    padding: 15px 14px 16px;
+  }
+  #finalPair {
+    --diameter: 41px;
+    margin: 8px 0;
+  }
+}
+@media (max-width: 390px) {
+  #namebox input {
+    width: 94px;
+  }
+  #namebox #rules {
+    padding: 0 3px;
+  }
+}
+@media (max-width: 360px) {
+  #namebox label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #rivalLine {
+    gap: 5px;
+  }
+  #playerFace {
+    --diameter: 35px;
+  }
+  #points {
+    gap: 8px;
+  }
+  #points #total {
+    font-size: 25px;
+  }
+  #arrivalName {
+    font-size: 14px;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  #hud #clock {
+    --diameter: 32px;
+    gap: 9px;
+    max-width: calc(100vw - 315px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  }
+  #playerFace {
+    --diameter: 34px;
+  }
+  #points {
+    gap: 8px;
+  }
+  #arrivalBox {
+    padding: 10px 18px;
+    width: min(460px, 90vw);
+  }
+  .cardBody {
+    --diameter: clamp(48px, 17vh, 83px);
+    margin: 10px 0;
+  }
+  .competitor {
+    gap: 8px;
+  }
+  #arrivalHint {
+    padding: 5px;
+  }
+  #arrivalName,
+  #arrivalPlayerName {
+    font-size: 16px;
+  }
+  #finalPair {
+    --diameter: 32px;
+  }
+}
+@media (max-height: 530px) and (max-width: 620px) and (orientation: landscape) {
+  #hud #clock {
+    max-width: calc(100vw - 265px);
+    font-size: 12px;
+  }
+  #points #total {
+    font-size: 23px;
+  }
+  #points #bestLabel {
+    display: none;
+  }
+}
+@media (max-height: 660px) and (orientation: portrait) {
+  #hud #clock {
+    top: calc(max(8px, env(safe-area-inset-top)) + 52px);
+    --diameter: 32px;
+  }
+}

@@ -1,0 +1,183 @@
+/* The power gauge shares the swing cue's footprint. */
+#charge,
+#outCall {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  font-weight: 800;
+  white-space: nowrap;
+  border-radius: 12px;
+  box-shadow: 0 3px 18px #03152e55;
+}
+#charge {
+  width: clamp(224px, 22vw, 314px);
+  padding: 9px 14px 11px;
+  background: #031831f5;
+  border: 1px solid var(--band);
+  color: var(--band);
+}
+#chargeLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(14px, 1.22vw, 18px);
+}
+#chargePercent {
+  font: italic 900 1.14em Arial;
+  font-variant-numeric: tabular-nums;
+}
+#chargeCue {
+  margin-left: auto;
+  color: white;
+  font-size: 0.91em;
+}
+#charge.ready #chargeCue {
+  color: var(--lime);
+}
+#chargeScale {
+  position: relative;
+  margin: 8px 0 0;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    #fff var(--drive),
+    #51beff var(--drive) var(--sweet),
+    #47ed99 var(--sweet) var(--limit),
+    #ffcf38 var(--limit)
+  );
+}
+#chargeScale:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent var(--drive),
+    #031831 var(--drive) calc(var(--drive) + 2px),
+    transparent 0 var(--sweet),
+    #031831 var(--sweet) calc(var(--sweet) + 2px),
+    transparent 0 var(--limit),
+    #031831 var(--limit) calc(var(--limit) + 2px),
+    transparent 0
+  );
+}
+#chargeScale i {
+  position: absolute;
+  left: var(--level);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--band);
+  width: 6px;
+  height: 14px;
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 2px #031831,
+    0 0 0 3px white;
+}
+#charge.over #chargeScale {
+  background: #ff534f;
+}
+#charge:not([hidden]) ~ #tip,
+#charge:not([hidden]) ~ #award,
+#outCall:not([hidden]) ~ #tip,
+#outCall:not([hidden]) ~ #award {
+  display: none;
+}
+#outCall {
+  padding: 8px 22px;
+  background: #af1f30;
+  border: 2px solid #ff9389;
+  font-size: clamp(20px, 2.2vw, 34px);
+  font-style: italic;
+}
+#missAdvice {
+  font-weight: 800;
+  color: #ffb88d;
+  margin: 5px auto;
+  line-height: 1.45;
+}
+#summary .powerGuide {
+  background: #031831a6;
+  text-align: left;
+  margin: 10px auto;
+  padding: 10px 12px;
+  border-radius: 10px;
+  line-height: 1.5;
+}
+.powerGuide div {
+  border-left: 3px solid var(--band);
+  padding-left: 9px;
+  margin-top: 6px;
+  color: var(--band);
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 540px) {
+  #charge,
+  #outCall {
+    bottom: calc(52px + max(14px, env(safe-area-inset-bottom)));
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #charge,
+  #outCall {
+    bottom: max(7px, env(safe-area-inset-bottom));
+  }
+  #charge {
+    width: min(225px, 47vw);
+    padding: 4px 10px 8px;
+  }
+  #chargeLine {
+    font-size: 12px;
+    gap: 5px;
+  }
+  #chargeScale {
+    margin-top: 6px;
+    height: 5px;
+  }
+  #chargeScale i {
+    height: 9px;
+    width: 5px;
+  }
+}
+@media (orientation: landscape) and (max-height: 440px) {
+  #charge {
+    padding: 2px 9px 6px;
+    bottom: max(4px, env(safe-area-inset-bottom));
+  }
+  #chargeLine {
+    line-height: 1.05;
+  }
+  #chargeScale {
+    margin-top: 4px;
+    height: 4px;
+  }
+  #chargeScale i {
+    height: 7px;
+  }
+  #modal article:has(#ledger:not([hidden])) #summary {
+    padding: 3px 7px 0;
+    line-height: 1.24;
+  }
+  #missAdvice {
+    margin: 3px 0;
+  }
+}
+@media (orientation: landscape) and (max-height: 370px) {
+  #modal article:has(#ledger:not([hidden])) #summary {
+    font-size: 12px;
+  }
+  #modal article:has(#ledger:not([hidden])) #primary {
+    min-height: 36px;
+    margin: 4px 0;
+  }
+  #modal article:has(#ledger:not([hidden])) #ledger {
+    align-self: start;
+  }
+}
+@media (orientation: landscape) and (min-height: 541px) and (max-height: 740px) {
+  #charge {
+    bottom: 1.2%;
+    padding: 5px 12px 8px;
+  }
+}
