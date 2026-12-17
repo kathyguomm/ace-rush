@@ -1,8 +1,3 @@
-:root {
-  --atlas0: url('../assets/atlas0.webp');
-  --atlas1: url('../assets/atlas1.webp');
-  --atlas2: url('../assets/atlas2.webp');
-}
 .face {
   display: block;
   flex: none;

@@ -252,5 +252,6 @@
   "masterGuide": "Auto-run covers 70%. Tilt toward the ball. Green ✓ means in reach, orange ✓ means a stretch. Your player brakes and switches strokes automatically. Level off after the shot.",
   "copyChallenge": "Copy challenge link",
   "insecure": "Use the HTTPS game link to enable motion.",
-  "stretchSave": "Stretch"
+  "stretchSave": "Stretch",
+  "tiltWide": "Lower the right edge to run right, or the left to run left. A gentle 9° tilt reaches full speed."
 }

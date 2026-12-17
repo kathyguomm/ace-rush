@@ -39,13 +39,14 @@ function verifyDependencies() {
 export async function renderPage(entry = 'src/main.js') {
   const blocks = {
     LANGUAGE: await bundle('src/boot.js'),
+    ATLAS: await bundle('styles/atlas.css', true),
     STYLE: await bundle('styles/main.css', true),
     ENGINE: await read('vendor/three.min.js'),
     GAME: await bundle(entry),
   }
   verifyDependencies()
   const template = await read('src/page.html')
-  return template.replace(/\/\*(LANGUAGE|STYLE|ENGINE|GAME)\*\//g, (_, key) => blocks[key])
+  return template.replace(/\/\*(LANGUAGE|ATLAS|STYLE|ENGINE|GAME)\*\//g, (_, key) => blocks[key])
 }
 if (process.argv[1] === resolve('scripts/build.js')) {
   const page = await renderPage()

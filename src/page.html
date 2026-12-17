@@ -8,6 +8,23 @@
       /*LANGUAGE*/
     </script>
     <style>
+      /*ATLAS*/
+      body[data-turn] {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100dvh;
+        height: 100dvw;
+        transform-origin: 0 0;
+      }
+      body[data-turn='90'] {
+        transform: translateX(100dvw) rotate(90deg);
+      }
+      body[data-turn='270'] {
+        transform: translateY(100dvh) rotate(-90deg);
+      }
+    </style>
+    <style id="layout">
       /*STYLE*/
     </style>
     <meta name="theme-color" content="#051832" />

@@ -1,4 +1,5 @@
 import { app, challenge, match } from '../core/State.js'
+import { inLandscape } from '../input/Orientation.js'
 import { stopTilt, tilt, connected, isPhone, calibrate } from '../input/Tilt.js'
 import { runPlayer, speed } from '../modes/MasterMode.js'
 import { tr } from '../services/i18n.js'
@@ -64,7 +65,7 @@ export function resetSetup() {
 function status(key, failed = false) {
   const ready = key === 'tiltReady'
   $('tiltMessage').textContent =
-    tr(key) +
+    tr(ready && inLandscape() ? 'tiltWide' : key) +
     (failed && challenge.preview?.gameMode === 'master' && key !== 'noSensor'
       ? ' ' + tr('noSensor')
       : '')
@@ -88,6 +89,14 @@ function status(key, failed = false) {
   $('tiltCount').hidden = true
 }
 function failure(reason) {
+  if (app.play) {
+    actions.pause()
+    return
+  }
+  if (app.state === 'end') {
+    stopTilt()
+    return
+  }
   stopTilt()
   countdown = 0
   status(reason, true)

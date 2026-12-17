@@ -1,3 +1,4 @@
+import { screenAngle, pinLandscape, releaseLandscape, inLandscape } from './Orientation.js'
 import { clamp } from '../core/math.js'
 
 export function isPhone(nav = globalThis.navigator, display = globalThis.screen) {
@@ -11,8 +12,6 @@ export function isPhone(nav = globalThis.navigator, display = globalThis.screen)
   )
 }
 export const tilt = { ready: false, steer: 0, progress: 0 }
-export const screenAngle = () =>
-  ((globalThis.screen?.orientation?.angle ?? globalThis.orientation ?? 0) + 360) % 360
 // Project gravity onto the right edge of the rendered screen, independent of compass heading.
 export function lateral(beta, gamma, angle) {
   if (!Number.isFinite(beta) || !Number.isFinite(gamma) || Math.abs(beta) > 180 || Math.abs(gamma) > 90)
@@ -23,35 +22,48 @@ export function lateral(beta, gamma, angle) {
   const component = angle === 90 ? y : angle === 270 ? -y : angle === 180 ? -x : x
   return Math.asin(component) / rad
 }
-export function velocity(delta) {
-  return Math.sign(delta) * clamp((Math.abs(delta) - 3) / 12)
+export function velocity(delta, landscape = false) {
+  const dead = landscape ? 2 : 3,
+    full = landscape ? 9 : 15
+  return Math.abs(delta) <= dead ? 0 : Math.sign(delta) * clamp((Math.abs(delta) - dead) / (full - dead))
 }
 
 let generation = 0,
   remove = null,
   last = -Infinity,
   angle = 0
-export function stopTilt() {
+export function stopTilt(keepGrip = false) {
   generation++
   remove?.()
   remove = null
+  if (!keepGrip) releaseLandscape()
   Object.assign(tilt, { ready: false, steer: 0, progress: 0 })
 }
 export function connected(now = performance.now(), timeout = 600) {
   return tilt.ready && screenAngle() === angle && now - last < timeout
 }
 export async function calibrate(onReady, onFail) {
-  stopTilt()
+  stopTilt(true)
   const token = generation,
     sensor = globalThis.DeviceOrientationEvent
-  if (!isPhone() || !sensor || !globalThis.isSecureContext) return onFail('noSensor')
+  if (!isPhone() || !sensor || !globalThis.isSecureContext) {
+    releaseLandscape()
+    return onFail('noSensor')
+  }
+  if (!inLandscape()) pinLandscape()
   try {
     if (sensor.requestPermission && (await sensor.requestPermission()) !== 'granted') {
-      if (generation === token) onFail('denied')
+      if (generation === token) {
+        stopTilt()
+        onFail('denied')
+      }
       return
     }
   } catch {
-    if (generation === token) onFail('denied')
+    if (generation === token) {
+      stopTilt()
+      onFail('denied')
+    }
     return
   }
   if (token !== generation) return
@@ -59,6 +71,7 @@ export async function calibrate(onReady, onFail) {
   let start,
     neutral = 0,
     count = 0,
+    turnedAt = null,
     filtered = 0
   last = -Infinity
   const timeout = setTimeout(() => {
@@ -103,7 +116,14 @@ export async function calibrate(onReady, onFail) {
       return
     }
     filtered += (value - neutral - filtered) * (1 - Math.exp(-Math.min(gap, 100) / 65))
-    tilt.steer = velocity(filtered)
+    tilt.steer = velocity(filtered, inLandscape())
+    if (inLandscape() && Math.abs(value - neutral) > 45) {
+      turnedAt ??= now
+      if (now - turnedAt >= 300) {
+        stopTilt()
+        onFail('interrupted')
+      }
+    } else turnedAt = null
   }
   window.addEventListener('deviceorientation', read)
   window.addEventListener('devicemotion', heartbeat)

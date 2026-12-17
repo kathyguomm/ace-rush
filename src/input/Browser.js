@@ -1,3 +1,4 @@
+import { keepLandscape, syncLandscape } from './Orientation.js'
 import { resize } from '../scene/Camera.js'
 import { app } from '../core/State.js'
 import { pauseGame, rules, resumeMaster } from '../ui/Dialogs.js'
@@ -25,13 +26,21 @@ export function bindControls() {
   bindPointer()
   bindKeyboard()
   let queuedResize
-  addEventListener('resize', () => {
+  const redraw = () => {
     cancelAnimationFrame(queuedResize)
-    queuedResize = requestAnimationFrame(resize)
-  })
-  addEventListener('orientationchange', interrupt)
-  screen.orientation?.addEventListener?.('change', interrupt)
-  matchMedia('(orientation:portrait)').addEventListener?.('change', interrupt)
+    queuedResize = requestAnimationFrame(() => {
+      syncLandscape()
+      resize()
+    })
+  }
+  const rotate = () => {
+    if (!keepLandscape()) interrupt()
+    redraw()
+  }
+  addEventListener('resize', redraw)
+  addEventListener('orientationchange', rotate)
+  screen.orientation?.addEventListener?.('change', rotate)
+  matchMedia('(orientation:portrait)').addEventListener?.('change', rotate)
   addEventListener('pagehide', interrupt)
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault()
