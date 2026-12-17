@@ -570,6 +570,95 @@ article:has(#challengeActions:not([hidden])){padding:18px 24px}
  #shareHint{margin:0 0 3px}
  #challengeActions~div .link{padding:6px 6px 2px}
 }
+/* Keep the last shot together in the space reserved for swing cues. */
+#multi{display:inline-block;transform-origin:35% 70%}
+#next.double #dots{display:none}
+#next.double #gold{display:inline-block;background:#ffcc43;color:#251d0b;padding:8px 13px;border-radius:9px;box-shadow:0 3px 18px #ffab2344;font-size:clamp(14px,1.35vw,21px);font-weight:950}
+#award{--grade:white;position:absolute;left:50%;transform:translateX(-50%);bottom:4%;width:max-content;max-width:96vw;padding:8px 18px;text-align:center;background:linear-gradient(105deg,#092951f7,#03162ff7);box-shadow:0 4px 18px #01122e66;border:1px solid #ffffff38;border-left:4px solid var(--grade);border-radius:12px;pointer-events:none;line-height:1.18}
+#award:not([hidden])~#tip,#award span:empty{display:none}
+#award.good{--grade:#72c6ff}
+#award.perfect{--grade:#ffda52}
+#awardLine,#formula{display:flex;justify-content:center;align-items:center;gap:10px;font-weight:800;white-space:nowrap}
+#awardLine{color:var(--grade);font:italic 900 clamp(19px,1.8vw,29px)/1.1 Arial,sans-serif}
+#gain{font-size:1.25em;letter-spacing:-.035em}
+#swingOffset{font-weight:700;font-style:normal;font-size:13px;color:#e4f0ff;border-left:1px solid #ffffff52;padding-left:10px}
+#formula{font-size:clamp(13px,1.13vw,18px);margin-top:3px}
+#comboTerm{color:var(--lime)}
+#doubleTerm{color:#ffda52}
+#winBonus{margin-top:5px;padding-top:5px;border-top:1px solid #ffffff33;color:#ff974f;font-size:clamp(15px,1.27vw,21px);font-weight:900}
+@media(prefers-reduced-motion:no-preference){
+ #multi.raised{animation:levelUp .53s ease-out}
+ #next.double #gold,#winBonus{animation:scorePop .34s ease-out}
+ #award{animation:scoreIn .19s ease-out}
+}
+@keyframes levelUp{35%{transform:translateY(-4px) scale(1.42);color:#fff}70%{transform:scale(.94)}}
+@keyframes scorePop{0%{transform:scale(.84)}55%{transform:scale(1.09)}}
+@keyframes scoreIn{from{opacity:.3;transform:translate(-50%,6px)}}
+#ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;row-gap:7px;font-size:14px;font-variant-numeric:tabular-nums;color:#d6e7ff;padding:12px 15px;border-radius:12px;background:#031730a6;border:1px solid #a4ccff30;margin:0 auto 10px}
+#ledger div{display:flex;justify-content:space-between;align-items:center;gap:4px}
+#ledger b{font:italic 900 17px Arial;color:white}
+#ledger .comboBonus b{color:var(--lime)}
+#ledger .doubleBonus b,#stats div:nth-child(2) b{color:#ffda52}
+#ledger .winnerBonus b,#stats div:nth-child(3) b{color:#ff974f}
+#ledger .roundScore{grid-column:1/-1;border-top:1px solid #ffffff33;padding-top:7px;font-weight:800}
+#ledger .roundScore b{font-size:21px;color:var(--lime)}
+#stats{margin:9px 0 6px;align-items:end}
+#modal article:has(#ledger:not([hidden])){max-height:95dvh}
+@media(max-width:760px) and (orientation:portrait),(max-width:540px){
+ #award{bottom:calc(52px + max(14px,env(safe-area-inset-bottom)));padding:7px 13px}
+ #next.double #gold{padding:6px 9px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #award{bottom:max(7px,env(safe-area-inset-bottom));padding:4px 11px;border-radius:8px}
+ #awardLine{font-size:16px}
+ #formula{margin-top:1px;font-size:12px;gap:7px}
+ #winBonus{margin-top:2px;padding-top:2px;font-size:13px}
+ #next.double #gold{padding:6px 8px}
+ #combo{display:grid}
+ #multi{font-size:24px}
+}
+@media(max-width:420px),(max-height:780px){
+ #ledger{font-size:13px;padding:8px 11px;gap:5px 15px;margin-bottom:6px}
+ #ledger .roundScore{padding-top:4px}
+ #ledger b{font-size:15px}
+ #ledger .roundScore b{font-size:18px}
+ #stats b{margin:3px 0;font-size:18px}
+ #stats div{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #ledger{grid-column:1;margin:0;font-size:12px;padding:6px 9px;gap:3px 12px}
+ #ledger .roundScore{padding-top:3px}
+ #stats,#raceOutcome,#sharedStatus{margin:3px 0}
+ #modal article:has(#challengeActions:not([hidden])) #summary{grid-row:1/5;align-self:center}
+ #modal article:has(#challengeActions:not([hidden])) #primary{grid-row:5}
+ #challengeActions{grid-row:6}
+ #challengeActions~div{grid-row:7/9}
+}
+@media(max-width:360px),(orientation:landscape) and (max-width:630px){
+ #ledger{font-size:11px;gap:4px 9px;padding:6px 8px}
+ #ledger b{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:380px){
+ .changing #arrivalBox{padding:7px 15px;transform:translateY(-7px)}
+ .changing .cardBody{margin:6px 0;--diameter:46px}
+ .changing .competitor{gap:6px}
+ .changing #arrivalHint{font-size:13px;padding:3px}
+ .changing .cardHeader{font-size:16px}
+ .changing #award{bottom:6px}
+ #modal article:has(#ledger:not([hidden])){padding-block:8px}
+ #modal article #finalPair{--diameter:27px;margin:0 0 4px}
+ #modal article:has(#ledger:not([hidden])) h2{font-size:17px;margin:1px 0}
+ #modal #stats b{margin:1px 0}
+ #modal #raceOutcome,#modal #sharedStatus{margin:1px 0;font-size:13px}
+ #modal article:has(#ledger:not([hidden])) #result{font-size:28px}
+}
+@media(orientation:portrait) and (max-height:610px){
+ .changing #arrivalBox{padding-block:10px}
+ .changing .cardBody{margin:8px 0;--diameter:60px}
+ #modal article:has(#ledger:not([hidden])){padding:10px 14px}
+ #modal article:has(#ledger:not([hidden])) #summary{font-size:12px;line-height:1.35}
+ #modal article #stageReport,#modal #sharedStatus,#modal #raceOutcome{margin:3px 0;font-size:13px}
+}
 </style><meta name="theme-color" content="#051832"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
 <div id="load"></div>
 <div id="wash"></div><canvas id="fx"></canvas>
@@ -624,8 +713,13 @@ article:has(#challengeActions:not([hidden])){padding:18px 24px}
  </div>
 </div>
 
+<div id="award" role="status" aria-atomic="true" hidden>
+ <div id="awardLine"><strong id="grade"></strong><b id="gain"></b><span id="swingOffset"></span></div>
+ <div id="formula"><span id="baseTerm"></span><span id="comboTerm"></span><span id="doubleTerm"></span></div>
+ <div id="winBonus" hidden></div>
+</div>
 <div id="combo"><b id="multi">×1</b><span id="streak">0 连中</span></div><div id="tip">准备接球</div><div id="next"><div id="dots"><i></i><i></i><i></i><i></i><i></i></div><span id="gold"></span></div></section>
-<div id="modal" hidden><article role="dialog" aria-modal="true" aria-labelledby="title"><button id="exit" aria-label="关闭">×</button><div id="finalPair" hidden><span id="finalPlayer" class="face"></span><span class="versus">VS</span><span id="finalRival" class="face"></span></div><div class="mini" id="kicker"></div><h2 id="title"></h2><div id="result" hidden></div><div id="stats" hidden></div><div id="boardControls" hidden><button data-copy="publicTab" id="allTab"></button><button data-copy="deviceTab" id="localTab"></button><button data-copy="reloadBoard" id="refreshBoard"></button></div><div id="raceOutcome" hidden></div><div id="sharedStatus" role="status" hidden></div><div id="summary" aria-live="polite"></div><div id="rows" hidden></div><button class="cta" id="primary"></button>
+<div id="modal" hidden><article role="dialog" aria-modal="true" aria-labelledby="title"><button id="exit" aria-label="关闭">×</button><div id="finalPair" hidden><span id="finalPlayer" class="face"></span><span class="versus">VS</span><span id="finalRival" class="face"></span></div><div class="mini" id="kicker"></div><h2 id="title"></h2><div id="result" hidden></div><div id="stats" hidden></div><div id="ledger" hidden></div><div id="boardControls" hidden><button data-copy="publicTab" id="allTab"></button><button data-copy="deviceTab" id="localTab"></button><button data-copy="reloadBoard" id="refreshBoard"></button></div><div id="raceOutcome" hidden></div><div id="sharedStatus" role="status" hidden></div><div id="summary" aria-live="polite"></div><div id="rows" hidden></div><button class="cta" id="primary"></button>
 <div id="challengeActions" hidden><div id="shareHint"></div><button id="inviteFriend" data-copy="invite"></button></div>
 <button id="myLinks" data-copy="myLinks" hidden></button><div><button class="link" id="secondary"></button><button class="link" id="home" data-copy="home"></button></div></article></div>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
@@ -1476,7 +1570,14 @@ const words={
  local:['本机排行榜','Local leaderboard','この端末のランキング'],rank:['本机第 <strong>{0}</strong> 名','Local rank <strong>#{0}</strong>','この端末で <strong>{0}位</strong>'],
  behind:['距个人纪录还差 {0} 分','{0} points short of your best','自己ベストまであと{0}点'],
  retryHint:['球弹起后再挥拍，提前挥空了还能补拍。','Wait for the bounce. You can swing again if you miss early.','バウンドしてから打とう。空振りしても振り直せます。'],
- winners:['制胜球 {0} 个','Winners: {0}','ウィナー {0}本'],
+ winners:['制胜球','Winners','ウィナー'],
+ basePoints:['基础得分','Base points','基本点'],comboBonus:['连击奖励','Combo bonus','コンボ加点'],
+ doubleBonus:['双倍奖励','Double bonus','2倍加点'],winnerBonus:['制胜奖励','Winner bonus','ウィナー加点'],
+ roundScore:['本局总分','Total score','合計点'],
+ baseTerm:['{0} 基础分','{0} base','基本 {0}点'],comboTerm:['×{0} 连击','×{0} combo','×{0} コンボ'],
+ doubleTerm:['×2 双倍','×2 double','×2 ボーナス'],
+ swungEarly:['偏早','Early','早め'],swungLate:['偏晚','Late','遅め'],
+ timingRule:['落地后，脚下的圆环缩到金色区时挥拍，就能打出完美击球。','After the bounce, swing when the ring at your feet reaches the gold zone for a perfect shot.','バウンド後、足元のゲージが金色のゾーンに来たらスイングするとパーフェクト！'],
  temporary:['浏览器未开放存储，成绩仅在本次打开期间保留','Storage unavailable. Scores last for this session only.','保存できないため、記録は今回のみ有効です。'],
  newBest:['刷新个人纪录！','New personal best!','自己ベスト更新！'],end:['本局结束','Rally over','ラリー終了'],again:['再试一次','Try again','もう一度挑戦'],replay:['再来一局','Play again','もう一度プレイ'],
  returns:['成功回球','Returns','返球数'],perfects:['完美击球','Perfect shots','完璧な返球'],
@@ -1485,18 +1586,18 @@ const words={
  backResult:['返回结算','Back to results','結果に戻る'],
  ai:['AI 对打','AI rally','AI 対戦'],ok:['知道了','Got it','閉じる'],
  help:['你是近端的橙衣球员，系统自动跑位。点左、右半屏选路，或按空格自动选路。弹起后到触拍前，最后一次挥拍决定回球。','You control the player in orange. Footwork is automatic. Tap either half to aim or press Space to auto aim. Your last swing after the bounce and before contact counts.','手前のオレンジの選手が自動で移動します。画面の左右をタップしてコースを選ぶか、スペースキーで自動選択。バウンド後、ボールが届くまでの最後のスイングが有効です。'],
- scale:['普通 / 好球 / 完美','Return / Good / Perfect','通常 / 好打 / 完璧'],pts:['{0} 分','{0} pts','{0}点'],
+ scale:['普通 / GOOD / PERFECT','Normal / Good / Perfect','通常 / グッド / パーフェクト'],pts:['{0} 分','{0} pts','{0}点'],
  every3:['每连回 3 球','Every 3 returns','3球連続で返すごとに'],mult:['倍率 +1，最高 ×5','+1 multiplier, up to ×5','倍率 +1（最大 ×5）'],
  every5:['第 5、10、15… 次回球','Every fifth return','5球ごとの返球'],double:['额外 ×2','Extra ×2','さらに ×2'],
- extra:['制胜球额外加 30 分，AI 重新开球。漏接一次即结算。近 30 球统计包含失误。','A winner adds 30 points and the AI feeds again. One missed return ends your run. Stats include misses in your last 30 shots.','ウィナーは30点追加で、AI が再び球を出します。1回のミスで終了。直近30球の集計にはミスも含まれます。'],
+ extra:['对手没接住，另加 30 分，不参与倍率计算。AI 重新开球。漏接一次即结算。近 30 球统计包含失误。','A winner adds 30 points after multipliers. The AI feeds again. One missed return ends your run. Stats include misses in your last 30 shots.','ウィナーは倍率計算後に30点追加。AI が再び球を出します。1回のミスで終了。直近30球の集計にはミスも含まれます。'],
  pause:['暂停','Pause','一時停止'],paused:['已暂停','Paused','一時停止中'],resume:['继续挑战','Resume','再開'],
- streak:['{0} 连回','{0} in a row','{0}球連続'],boost:['双倍球','Double points','得点2倍'],count:['第 {0} 球','Shot {0}','{0}球目'],
- boosted:['本球双倍','Double now','この球は2倍'],toBoost:['再回 {0} 球双倍','{0} before ×2','あと{0}球で2倍'],
+ streak:['{0} 连回','{0} in a row','{0}球連続'],boost:['双倍球','Double','ダブル'],count:['第 {0} 球','Shot {0}','{0}球目'],
+ nextDouble:['下球双倍','Next','次の球'],toBoost:['再回 {0} 球后双倍','{0} before ×2','あと{0}球で2倍'],
  feed:['AI 开球 · 准备接球','AI to hit · Get ready','AI の打球に備えよう'],restart:['制胜球！ AI 重新开球','Winner! Get ready','ウィナー！ 次の球に備えよう'],
  wait:['等球落地','Wait for the bounce','バウンドを待とう'],returned:['回球成功','Returned','返球成功'],air:['挥空 · 还能补拍','Early · Swing again','空振り · まだ打てます'],
  timing:['完美时机！','Perfect timing!','完璧！'],second:['补拍！','Second swing!','振り直し！'],swing:['挥拍！','Swing!','スイング！'],
- normal:['回击','Return','返球'],good:['好球','Good','好打'],perfect:['完美','Perfect','完璧'],now:['现在挥拍！','Swing now!','今だ！'],
- missed:['挥空后未补拍','Too early','空振り'],late:['没接到球','Missed return','返球ミス'],winner:['制胜球','Winner','ウィナー'],win:['打穿防线！','Past the AI!','抜いた！'],
+ normal:['普通','NORMAL','通常'],good:['GOOD','GOOD','グッド'],perfect:['PERFECT','PERFECT','パーフェクト'],now:['现在挥拍！','Swing now!','今だ！'],
+ missed:['挥空后未补拍','Too early','空振り'],late:['没接到球','Missed return','返球ミス'],winner:['WINNER 制胜球','WINNER','ウィナー'],win:['打穿防线！','Past the AI!','抜いた！'],
  tour:['球场游览','Arena tour','会場ツアー'],exitTour:['退出游览','Exit tour','ツアー終了'],
  open:['顶棚 · 开启','Roof open','屋根 · 開'],shut:['顶棚 · 闭合','Roof closed','屋根 · 閉'],hide:['顶棚 · 隐藏','Roof hidden','屋根 · 非表示'],
  day:['日场','Day','昼'],night:['夜场','Night','夜'],orbit:['环绕','Orbit','周回'],stop:['停止环绕','Stop orbit','周回停止'],clear:['清场','Clear court','無人'],restore:['恢复现场','Restore crowd','観客あり'],
@@ -1653,20 +1754,20 @@ function dialog(which,title,sub,summary,main,fn,second='',fn2=null){
  $('boardControls').hidden=which!=='rank'
  $('sharedStatus').hidden=which!=='end'
  $('modal').hidden=false;$('title').textContent=title;$('kicker').textContent=sub
- $('result').hidden=$('stats').hidden=which!=='end'
+ $('result').hidden=$('stats').hidden=$('ledger').hidden=which!=='end'
  $('rows').hidden=which!=='rank';$('home').hidden=state==='home'||which==='rank'
  $('summary').innerHTML=summary
  $('primary').textContent=main;$('primary').onclick=fn
  $('secondary').hidden=!second;$('secondary').textContent=second;$('secondary').onclick=fn2
  $('exit').onclick=which==='end'?goHome:closeDialog
  $('primary').focus({preventScroll:true})
+ $('primary').parentElement.scrollTop=0
 }
 function result(){
 
  let details=''
  if(before>score)details+=(details?' · ':'')+tr('behind',fmt(before-score))
  if(!hits)details=tr('retryHint')
- if(winners)details+=(details?' · ':'')+tr('winners',winners)
  details+=(details?'<br>':'')+report()
  if(rivalry){
  const r=rivalry.current
@@ -1675,7 +1776,11 @@ function result(){
  if(!persist)details+='<br>'+tr('temporary')
  dialog('end',tr(score>before?'newBest':hits?'end':'again'),playerName(currentName)+'　/　'+missReason,details,tr('replay'),startRound,tr('board'),rankings)
  $('result').textContent=fmt(score)
- $('stats').innerHTML=[['returns',hits],['perfects',perfects],['best',fmt(Math.max(before,score))]].map(([label,n])=>'<div>'+tr(label)+'<b'+(label==='best'?' id="personalBest"':'')+'>'+n+'</b></div>').join('')
+ $('stats').innerHTML=[['returns',hits],['perfects',perfects],['winners',winners],['best',fmt(Math.max(before,score))]].map(([label,n])=>'<div>'+tr(label)+'<b'+(label==='best'?' id="personalBest"':'')+'>'+n+'</b></div>').join('')
+ $('ledger').innerHTML=Object.entries({...breakdown,roundScore:score}).map(([key,n])=>{
+   const bonus=key.endsWith('Bonus')&&n>0
+   return '<div class="'+key+'">'+tr(key)+'<b>'+(bonus?'+':'')+fmt(n)+'</b></div>'
+ }).join('')
  renderFinish()
 }
 const boardURL='https://ace-rush-scores-kathyguomm.j7yzmpwrph.chatgpt.site/api/rally'
@@ -1775,7 +1880,7 @@ function rankings(){
 }
 function rules(){
  const rule=(label,desc)=>'<div class="rule">'+tr(label)+'<strong>'+desc+'</strong></div>'
- dialog('rules',tr('rules'),'ACE RUSH　/　'+tr('ai'),tr(tapLayout.matches?'tapHelp':'help')+'<p><strong>'+tr('nextUp')+'</strong> '+tr('rivalRules')+'</p>'+rule('scale',tr('pts','10 / 15 / 20'))+rule('every3',tr('mult'))+rule('every5',tr('double'))+'<p>'+tr('extra')+'</p>',tr('ok'),closeDialog)
+ dialog('rules',tr('rules'),'ACE RUSH　/　'+tr('ai'),tr(tapLayout.matches?'tapHelp':'help')+'<p>'+tr('timingRule')+'</p><p><strong>'+tr('nextUp')+'</strong> '+tr('rivalRules')+'</p>'+rule('scale',tr('pts','10 / 15 / 20'))+rule('every3',tr('mult'))+rule('every5',tr('double'))+'<p>'+tr('extra')+'</p>',tr('ok'),closeDialog)
 }
 function pauseGame(){
  if(!play||view)return
@@ -1989,7 +2094,7 @@ function paintRival(){
 }
 function introduceOpponent(){
  logStage('pass')
- phase='intro';phaseStart=time;flight=null;notice=null;bounce=null;trail=[];ball.visible=false
+ phase='intro';phaseStart=time;flight=null;bounce=null;trail=[];ball.visible=false
  freeSwing=-5
  for(const [i,a] of actors.entries()){
    moveTo(a,i?.6:0,.83);a.swung=-5;a.lift=0;a.hand=1
@@ -2011,7 +2116,7 @@ function stepForward(z,seconds){
  a.forwardPath={from:a.forward||0,to:z,start:time,seconds}
 }
 
-let phase='',time=0,flight=null,winners=0,missReason='',message='',notice=null,trail=[],bounce=null,phaseStart=0
+let phase='',time=0,flight=null,winners=0,missReason='',message='',trail=[],bounce=null,phaseStart=0
 const actors=[{s:1},{s:-1}]
 const radius=.078, reach=1.044
 const limit=(v,m)=>Math.min(m,Math.max(-m,v))
@@ -2021,15 +2126,34 @@ function tell(text,lit=false){
  if(message===text)return
  message=text;$('tip').textContent=text;$('tip').classList.toggle('ready',lit)
 }
+// The HUD looks ahead. Freeze the factors for the scored shot before incrementing hits.
+let breakdown
+const winnerPoints=30
+const multiplier=completed=>1+Math.min(4,Math.floor(completed/3))
+const doubleShot=number=>number>0&&number%5===0
+function showAward(choice,base,mult,gold,value){
+ const q=choice.quality
+ const grade=['normal','good','perfect'][q]
+ $('award').className=grade
+ $('grade').textContent=tr(grade)
+ $('gain').textContent='+'+fmt(value)
+ $('swingOffset').textContent=q===2?'':tr(choice.late?'swungLate':'swungEarly')
+ $('baseTerm').textContent=tr('baseTerm',base)
+ $('comboTerm').textContent=tr('comboTerm',mult)
+ $('doubleTerm').textContent=gold?tr('doubleTerm'):''
+ $('formula').hidden=mult===1&&!gold
+ $('winBonus').hidden=true
+ $('award').hidden=false
+}
 function hud(){
  updateChase()
- const mult=1+Math.min(4,Math.floor(hits/3)),gold=hits%5===4
+ const mult=multiplier(hits),gold=doubleShot(hits+1)
  $('total').textContent=fmt(score);$('best').textContent=fmt(Math.max(before,score))
  $('multi').textContent='×'+mult;$('streak').textContent=tr('streak',hits)
- $('shotNo').textContent=gold?tr('boost'):tr('count',hits+1)
- $('shotNo').style.color=gold?golden:lemon
+ $('multi').classList.toggle('raised',hits>0&&mult>multiplier(hits-1))
  paintRival()
- $('gold').textContent=gold?tr('boosted'):tr('toBoost',4-hits%5)
+ $('next').classList.toggle('double',gold)
+ $('gold').textContent=gold?'🔥 '+tr('nextDouble')+' ×2':tr('toBoost',4-hits%5)
  Array.from($('dots').children).forEach((e,i)=>e.classList.toggle('on',i<hits%5))
 }
 function moveTo(a,x,seconds,delay=0){
@@ -2044,7 +2168,15 @@ function run(a){
  a.x=nx;a.dir=Math.sign(shift)*a.s
  a.run=clamp(Math.abs(shift)/p.seconds*.32)*Math.sin(pi*t)
 }
+function cueIncoming(){
+ if(demo())return
+ const gold=doubleShot(hits+1)
+ $('shotNo').textContent=tr('count',hits+1)
+ $('shotNo').style.color=gold?golden:lemon
+ if(gold)$('gold').textContent='🔥 '+tr('boost')+' ×2'
+}
 function feed(initial,changed=false){
+ cueIncoming()
  phase='feed';phaseStart=time;flight=null;trail=[];bounce=null
  if(initial){
  actors.forEach((a,i)=>Object.assign(a,{forward:0,forwardPath:null,lift:0,x:i?.6:0,run:0,step:0,dir:1,hand:1,swung:-5,path:null}))
@@ -2062,7 +2194,9 @@ function resetGame(){
  clearRival()
 
  freeSwing=-5;swings=0;
- time=0;lastFrame=0;phaseStart=0;score=hits=winners=perfects=0;notice=null;missReason=''
+ time=0;lastFrame=0;phaseStart=0;score=hits=winners=perfects=0;missReason=''
+ breakdown={basePoints:0,comboBonus:0,doubleBonus:0,winnerBonus:0}
+ $('award').hidden=$('winBonus').hidden=true
  if(!demo()){rivalry={seen:new Set(),current:null};pickRival()}
  feed(true)
 }
@@ -2094,8 +2228,9 @@ function shootBall(incoming,x0,x1,pre,post,quality=0,plan=null){
  moveTo(receiver,dest,beaten?duration-delay:Math.min(duration-delay-.06,Math.max(.45,dist/(incoming?4.45:aiSpeed))),delay)
  sender.swung=time
  moveTo(sender,sender.x*(incoming?.66:.40),Math.min(.98,duration-.35),.33)
- flight={sign,x0,x1,y0,y1,z0,z1,kind:plan?.kind,pre,post,duration,drag,span,beaten,started:time,bounced:false,input:null,receiver,quality}
+ flight={sign,x0,x1,y0,y1,z0,z1,gold:!demo()&&doubleShot(incoming?hits+1:hits),kind:plan?.kind,pre,post,duration,drag,span,beaten,started:time,bounced:false,input:null,receiver,quality}
  phase=incoming?'receive':'return'
+ if(incoming)cueIncoming()
  ball.visible=true;ball.position.set(x0,y0,z0)
  trail=[];bounce=null
  impact(false,incoming)
@@ -2120,7 +2255,7 @@ function shoot(direction=0){
  // Practice swings animate immediately without committing this incoming shot.
  if(phase!=='receive'||time-flight.started<flight.pre){
  freeSwing=time;swings++
- if(phase==='receive'){flight.practice=true;tell(tr('air'))}
+ if(phase==='receive'){$('award').hidden=true;flight.practice=true;tell(tr('air'))}
  return
  }
  const f=flight,t=time-f.started
@@ -2128,7 +2263,7 @@ function shoot(direction=0){
  const progress=clamp((t-f.pre)/f.post),delta=Math.abs(progress-.64)
  const quality=delta<Math.min(.19,.078*skill.core)?2:delta<.25?1:0
  const prev=f.input
- f.input={at:t,direction,quality,wind:prev?Math.max(.045,prev.wind*(f.duration-t)/Math.max(.001,f.duration-prev.at)):.29}
+ f.input={at:t,direction,quality,late:progress>.64,wind:prev?Math.max(.045,prev.wind*(f.duration-t)/Math.max(.001,f.duration-prev.at)):.29}
  freeSwing=-5
  tell(tr(quality===2?'timing':prev?'second':'swing'),true)
 }
@@ -2137,15 +2272,19 @@ function playerStrike(){
  const direction=choice.direction||(Math.abs(bot.x)>.14?-Math.sign(bot.x):Math.random()<.5?-1:1)
  let width=[1.4,2.74,3.94][q]+(Math.random()-.5)*.42
  if(demo())width=1.35+Math.random()*2.35
- const gold=hits%5===4,mult=1+Math.min(4,Math.floor(hits/3))
- const value=[10,15,20][q]*mult*(gold?2:1)
  if(!demo()){
- if(matchUpload)matchUpload.shots.push(q)
- sample(true,q===2);score+=value;hits++;if(q===2)perfects++
- notice={at:time,word:(gold?'×2 · ':'')+tr(['normal','good','perfect'][q]),value}
- note(q===2?830:535)
- if(gold)note(1108,.09)
- hud()
+   const base=[10,15,20][q],mult=multiplier(hits),gold=f.gold
+   const combo=base*(mult-1),extra=gold?base*mult:0
+   const value=base+combo+extra
+   breakdown.basePoints+=base
+   breakdown.comboBonus+=combo
+   breakdown.doubleBonus+=extra
+   if(matchUpload)matchUpload.shots.push(q)
+   sample(true,q===2);score+=value;hits++;if(q===2)perfects++
+   showAward(choice,base,mult,gold,value)
+   if(gold){note(659);note(988,.075);note(1319,.15)}
+   else note(q===2?830:535)
+   hud()
  }
  shootBall(false,f.x1,direction*width,[1.26,1.12,.942][q],.31,q)
 }
@@ -2165,7 +2304,7 @@ function advance(){
    if(elapsed>=nextDuration){
      $('arrival').hidden=true
      $('hud').classList.remove('changing')
-     feed(true,true);hud()
+     $('award').hidden=true;feed(true,true);hud()
    }
    return
  }
@@ -2189,6 +2328,8 @@ function advance(){
  if(time-phaseStart>.36){if(readyForChange())introduceOpponent();else feed(false)}
  return
  }
+ // Give the swing cue priority before the next bounce, even on a fast return.
+ if(phase==='receive'&&!demo()&&t>=f.pre-.32&&!$('award').hidden)$('award').hidden=true
  if(t>=f.pre&&!f.bounced){
  f.bounced=true;impact(true,f.sign<0)
  bounce={at:time,x:mix(f.x0,f.x1,f.pre/f.span),z:mix(f.z0,f.z1,f.pre/f.span)}
@@ -2204,8 +2345,11 @@ function advance(){
  }
  }else if(f.beaten){
  if(matchUpload)matchUpload.shots[hits-1]+=3
- winners++;score+=30;phase='winner';phaseStart=time;hud()
- notice={at:time,word:tr('winner'),value:30};tell(tr('win'));note(780);note(1040,.11)
+ winners++;score+=winnerPoints;breakdown.winnerBonus+=winnerPoints
+ phase='winner';phaseStart=time;hud()
+ $('winBonus').textContent=tr('winner')+' +'+winnerPoints
+ $('winBonus').hidden=false
+ tell(tr('win'));note(780);note(1040,.11)
  }else if(readyForChange())introduceOpponent()
  else aiStrike()
 }
@@ -2232,26 +2376,31 @@ function pose(){
 }
 function overlays(){
  pen.clearRect(0,0,W(),H())
+ const gold=flight?.gold||(!demo()&&phase==='feed'&&doubleShot(hits+1))
  if(ball.visible){
  const [x,y]=project(...ball.position.toArray())
  if(phase!=='feed'&&!view){
- trail.push({x,y,t:time});trail=trail.filter(v=>time-v.t<.082)
+ trail.push({x,y,t:time});trail=trail.filter(v=>time-v.t<(gold ? .17 : .082))
  pen.save();pen.lineCap='round'
  for(let k=1;k<trail.length;k++){
  const a=trail[k-1],b=trail[k]
- pen.strokeStyle='rgba(241,255,121,'+(k/trail.length*.45)+')';pen.lineWidth=1+k/trail.length*4
+ const fade=k/trail.length
+ pen.strokeStyle=gold?'rgba(255,174,22,'+fade*.9+')':'rgba(241,255,121,'+fade*.45+')'
+ pen.lineWidth=1+fade*(gold?7:4)
  pen.beginPath();pen.moveTo(a.x,a.y);pen.lineTo(b.x,b.y);pen.stroke()
  }
  pen.restore()
  }
  const r=Math.max(3.3,Math.abs(project(ball.position.x+.077,ball.position.y,ball.position.z)[0]-x))
- pen.save();pen.shadowBlur=7;pen.shadowColor='#faff61'
- circle(x,y,r,'#edff45','#738533',.85);circle(x-r*.26,y-r*.33,r*.34,'#ffffbb');pen.restore()
+ pen.save();pen.shadowBlur=gold?14:7;pen.shadowColor=gold?'#ffac00':'#faff61'
+ if(gold)circle(x,y,r+3,null,'#ffcf58',1.5)
+ circle(x,y,r,gold?'#ffb317':'#edff45',gold?'#fff3ab':'#738533',.85)
+ circle(x-r*.26,y-r*.33,r*.34,'#ffffbb');pen.restore()
  }
  if(bounce&&time-bounce.at<.28){
  let u=(time-bounce.at)/.28,[x,y]=project(bounce.x,.06,bounce.z)
  pen.save();pen.globalAlpha=1-u;pen.translate(x,y);pen.scale(1,.41)
- circle(0,0,8+22*u,null,'white',2.6);pen.restore()
+ circle(0,0,8+22*u,null,gold?golden:'white',2.6);pen.restore()
  }
  if(demo())return
  if(phase==='receive'&&flight.bounced&&!flight.input){
@@ -2261,12 +2410,6 @@ function overlays(){
  pen.beginPath();pen.arc(0,0,rr,-pi/2,-pi/2+(1-u)*tau);pen.stroke()
  let zone=Math.min(.19,.078*skill.core)
  pen.strokeStyle='#ffbf31';pen.lineWidth=6;pen.beginPath();pen.arc(0,0,rr,-pi/2+(.36-zone)*tau,-pi/2+(.36+zone)*tau);pen.stroke();pen.restore()
- }
- if(notice&&time-notice.at<1.05){
- let t=(time-notice.at)/1.05
- pen.save();pen.textAlign='center';pen.shadowColor=ink;pen.shadowBlur=9;pen.globalAlpha=Math.min(1,(1-t)*4)
- pen.font='italic 900 '+Math.min(35,Math.max(19,W()*.025))+'px Arial';pen.fillStyle=lemon
- pen.fillText(notice.word+'  +'+fmt(notice.value),W()/2,H()*(.615-.047*t));pen.restore()
  }
 }
 function tick(dt){
