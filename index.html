@@ -468,6 +468,95 @@ html,body{overscroll-behavior:none}button{touch-action:manipulation}#touch{-webk
  #faces{grid-template-columns:repeat(10,minmax(0,1fr));gap:12px;padding:10px 15px}
  #faceDialog p{padding:4px 8px 8px}
 }
+/* Challenge entry occupies the same area as the ordinary pitch. */
+#incoming{display:flex;align-items:center;gap:10px;background:#072c57ef;border-left:4px solid var(--lime);border-radius:4px 12px 12px 4px;padding:10px 5px 10px 14px;margin-bottom:16px;max-width:min(39vw,470px);min-width:min(29vw,360px)}
+#incoming>div{flex:1;min-width:0}
+#raceNote{font-size:14px;color:var(--lime);overflow-wrap:anywhere}
+#raceTarget{display:block;font-size:17px;line-height:1.4;margin-top:4px;overflow-wrap:anywhere}
+#dismissRace,#closeInvite{width:40px;height:40px;font-size:24px;flex:none}
+#retryLink{font-size:14px;text-decoration:underline;min-height:40px}
+#startText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#start svg{flex:none}
+#start{min-width:0;width:min(23vw,310px);gap:10px}
+#chaseHud{position:absolute;top:calc(100% + 9px);left:0;display:flex;align-items:center;justify-content:center;gap:7px;max-width:29vw;width:max-content;padding:6px 10px;color:#fff;border-radius:7px;background:#03152ce6;line-height:1.3;font-size:14px;font-weight:700;text-shadow:none;font-variant-numeric:tabular-nums}
+#chaseWho{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#chaseGap{color:var(--lime);flex:none}
+#chaseGap:empty{display:none}
+#chaseHud.ahead{background:#063f49ed}
+#chaseHud.lit,#chaseHud.lit b{color:var(--ink);background:var(--lime)}
+#raceOutcome{font-size:17px;color:var(--lime);font-weight:800;line-height:1.35;overflow-wrap:anywhere;margin:6px auto}
+#challengeActions:has(#inviteFriend[hidden]){display:none}
+#shareHint{font-size:13px;color:#d6e7ff;margin:4px 0}
+#inviteFriend,#myLinks,#copyLink{width:100%;min-height:43px;border:1px solid #e4ff4980;border-radius:10px;color:var(--lime);font-size:16px}
+#inviteFriend:disabled{opacity:.54;cursor:default}
+#myLinks{font-size:14px;border:0;min-height:36px}
+#inviteDialog{width:min(410px,94vw);max-width:none;max-height:92dvh;overflow-y:auto;border:1px solid #ffffff35;border-radius:20px;background:linear-gradient(150deg,#0b3974,#051832 74%);color:white;text-align:center;padding:24px}
+#inviteDialog::backdrop{background:#03152cdd;backdrop-filter:blur(6px)}
+#inviteTitle{font-size:21px;margin:0 24px 18px;letter-spacing:0}
+#closeInvite{position:absolute;top:8px;right:8px}
+#shareTools>b{font-size:14px;color:#d6e7ff}
+#inviteScore{display:block;color:var(--lime);font:italic 900 38px/1.4 Arial}
+#inviteOwner{font-size:16px;font-weight:700;overflow-wrap:anywhere}
+#shareInfo p{font-size:14px;line-height:1.55;text-align:left;margin:16px 0}
+#nativeShare{width:100%;min-height:46px;margin-bottom:15px}
+#copyField{background:var(--ink);border-radius:6px;width:100%;padding:12px;user-select:text;-webkit-user-select:text}
+#sharedLinks>div{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid #ffffff30;font-size:14px;text-align:left;overflow-wrap:anywhere}
+#sharedLinks button,#revokeBox button{color:#ffa99e;font-size:14px;min-height:44px;flex:none}
+#shareMessage:not(:empty){font-size:14px;color:var(--lime);padding:8px 0}
+article:has(#challengeActions:not([hidden])){padding:18px 24px}
+#challengeActions~div .link{padding-top:9px}
+@media(orientation:portrait){
+ #incoming{max-width:none;margin-bottom:14px}
+ #start{width:65%}
+ #start:has(#startText:not(:empty)){font-size:clamp(15px,4.3vw,23px)}
+}
+@media(max-width:870px),(max-height:570px){
+ #incoming{padding:6px 3px 6px 9px;gap:4px}
+ #raceTarget{font-size:14px}
+ #raceNote{font-size:13px}
+ #chaseHud{top:calc(100% + 5px);font-size:12px;gap:5px;padding:4px 7px}
+}
+@media(orientation:portrait) and (max-width:760px){
+ #points{top:max(9px,env(safe-area-inset-top))}
+ #chaseHud{max-width:calc(100vw - 36px);top:calc(100% + 7px);font-size:13px}
+ #hud #clock{top:calc(max(9px,env(safe-area-inset-top)) + 80px);--diameter:32px;padding-block:5px}
+}
+@media(orientation:landscape) and (max-width:870px), (orientation:landscape) and (max-height:570px){
+ #chaseHud{max-width:38vw;font-size:12px}
+ #start{width:min(28vw,240px);padding-inline:12px;font-size:14px}
+ #incoming{margin-bottom:10px;max-width:44vw}
+ #incoming+div+.action #pb{margin-left:10px}
+ #raceTarget{font-size:13px}
+}
+@media(orientation:landscape) and (max-width:620px){
+ #hud #clock{top:max(6px,env(safe-area-inset-top))}
+ #chaseHud{max-width:44vw}
+}
+@media(max-height:740px){
+ #modal article:has(#challengeActions:not([hidden])){padding:13px 18px;max-height:94dvh}
+ article #finalPair{margin:2px auto;--diameter:33px}
+ #modal article h2{margin:3px auto 6px;font-size:19px}
+ #result{font-size:40px}
+ #stats{margin:7px 0}
+ #raceOutcome{font-size:15px}
+ #modal article .cta{margin:9px 0;min-height:40px}
+ #inviteFriend{min-height:38px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #modal article:has(#challengeActions:not([hidden])){width:min(650px,96vw);display:grid;grid-template-columns:1fr 1fr;align-content:center;column-gap:18px;grid-auto-flow:row;min-height:0;align-content:start}
+ #finalPair,#kicker,article #title,#result,#stats,#raceOutcome,#sharedStatus{grid-column:1}
+ #modal article:has(#challengeActions:not([hidden])) #summary{grid-column:2;grid-row:1/4;padding:10px 10px 0}
+ #modal article:has(#challengeActions:not([hidden])) #primary{grid-column:2;grid-row:4}
+ #challengeActions{grid-column:2;grid-row:5/7;align-self:center}
+ #challengeActions~div{grid-column:2;grid-row:7}
+ #modal article:has(#challengeActions:not([hidden])) #result{font-size:33px}
+ #sharedStatus{font-size:13px}
+ #summary{line-height:1.35}
+ article #exit{top:0;right:0}
+ #stageReport{font-size:12px}
+ #shareHint{margin:0 0 3px}
+ #challengeActions~div .link{padding:6px 6px 2px}
+}
 </style><meta name="theme-color" content="#051832"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
 <div id="load">正在准备球场…</div>
 <div id="wash"></div><canvas id="fx"></canvas>
@@ -482,16 +571,33 @@ html,body{overscroll-behavior:none}button{touch-action:manipulation}#touch{-webk
   <div id="five"></div>
  </div>
  <h1 aria-label="ACE RUSH">ACE<svg aria-hidden="true" viewBox="0 0 130 78"><path d="M0 39L78 30 75 46ZM25 18L79 15 75 23ZM22 60L79 55 82 64Z"/><g transform="rotate(-28 91 39)"><circle cx="91" cy="39" r="36"/><path d="M66 13Q108 39 66 65M116 13Q74 39 116 65" fill="none" stroke="#051832" stroke-width="5"/></g></svg><span>RUSH</span></h1>
-</div><div id="lobby"><h2 data-copy="challenge"></h2>
-<p id="intro"></p>
-<div class="action"><button class="cta" id="start"><span data-copy="start"></span><svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><div id="pb"><span data-copy="best"></span><b id="record">0</b></div></div>
+</div><div id="lobby">
+<div id="incoming" hidden><div role="status"><b id="raceNote"></b><strong id="raceTarget"></strong></div><button id="retryLink" data-copy="retryRace" hidden></button><button id="dismissRace">×</button></div>
+<div id="pitch"><h2 data-copy="challenge"></h2>
+<p id="intro"></p></div>
+<div class="action"><button class="cta" id="start"><span id="startText" data-copy="start"></span><svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><div id="pb"><span data-copy="best"></span><b id="record">0</b></div></div>
 <div id="namebox"><button id="editFace" type="button" aria-haspopup="dialog"><span id="homeFace" class="face"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 12-12 4 4L8 20l-5 1zM14 6l4 4"/></svg></button><label for="name" data-copy="name"></label><input id="name" maxlength="12" autocomplete="off" placeholder="玩家 1"><button type="button" id="rules" data-copy="rules"></button></div><label id="shareLine"><input type="checkbox" id="shareScore" checked><span data-copy="publishing"></span></label><div id="explore"><button id="tourBtn"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.7"/><path d="M12 4v4m-3-3 3 3 3-3M12 16v4"/></svg><span data-copy="tour"></span></button><span id="recent"></span></div></div></section>
+<dialog id="inviteDialog" aria-labelledby="inviteTitle">
+ <button id="closeInvite">×</button><h2 id="inviteTitle"></h2>
+ <div id="shareInfo">
+  <div id="shareTools" hidden>
+   <b data-copy="shareBest"></b><strong id="inviteScore"></strong><div id="inviteOwner"></div>
+   <p data-copy="privacyRace"></p>
+   <button class="cta" id="nativeShare" data-copy="shareNow"></button>
+   <button id="copyLink" data-copy="copyRace"></button>
+   <div id="revokeBox"></div>
+  </div>
+  <input id="copyField" aria-label="URL" readonly hidden>
+ </div>
+ <div id="sharedLinks" hidden></div>
+ <div id="shareMessage" role="status"></div>
+</dialog>
 <dialog id="faceDialog" aria-labelledby="faceTitle"><button type="button" id="faceExit">×</button><div class="pickerHead"><h2 id="faceTitle" data-copy="pickFace"></h2><span id="faceCount"></span></div><div id="faces"></div><p data-copy="faceNote"></p></dialog>
 <section id="tourPanel" hidden>
  <div id="arenaBar"><button id="roof"></button><button id="light"></button><button id="spin"></button><button id="freeze"></button><button id="clear"></button></div>
  <div id="tourFoot"><div data-copy="gesture"></div><div id="views"></div></div>
 </section>
-<section id="hud" hidden><div id="points"><span class="face" id="playerFace"></span><div><strong id="total">0</strong><span id="bestLabel" data-copy="best"></span> <span id="best">0</span></div></div><div id="clock"><span class="face" id="rivalFace"></span><div id="clockInfo"><div id="rivalLine"><b id="shotNo"></b><span id="rivalName"></span><span id="rivalCount"></span></div><div id="rivalTrack"></div></div></div>
+<section id="hud" hidden><div id="points"><span class="face" id="playerFace"></span><div><strong id="total">0</strong><span id="bestLabel" data-copy="best"></span> <span id="best">0</span></div><div id="chaseHud"><span id="chaseWho"></span><b id="chaseGap"></b></div></div><div id="clock"><span class="face" id="rivalFace"></span><div id="clockInfo"><div id="rivalLine"><b id="shotNo"></b><span id="rivalName"></span><span id="rivalCount"></span></div><div id="rivalTrack"></div></div></div>
 <div id="arrival" hidden role="status">
  <div id="arrivalBox">
   <div class="cardHeader"><span id="arrivalTitle"></span><span id="arrivalRound"></span></div>
@@ -506,7 +612,9 @@ html,body{overscroll-behavior:none}button{touch-action:manipulation}#touch{-webk
 </div>
 
 <div id="combo"><b id="multi">×1</b><span id="streak">0 连中</span></div><div id="tip">准备接球</div><div id="next"><div id="dots"><i></i><i></i><i></i><i></i><i></i></div><span id="gold"></span></div></section>
-<div id="modal" hidden><article role="dialog" aria-modal="true" aria-labelledby="title"><button id="exit" aria-label="关闭">×</button><div id="finalPair" hidden><span id="finalPlayer" class="face"></span><span class="versus">VS</span><span id="finalRival" class="face"></span></div><div class="mini" id="kicker"></div><h2 id="title"></h2><div id="result" hidden></div><div id="stats" hidden></div><div id="boardControls" hidden><button data-copy="publicTab" id="allTab"></button><button data-copy="deviceTab" id="localTab"></button><button data-copy="reloadBoard" id="refreshBoard"></button></div><div id="sharedStatus" role="status" hidden></div><div id="summary" aria-live="polite"></div><div id="rows" hidden></div><button class="cta" id="primary"></button><div><button class="link" id="secondary"></button><button class="link" id="home" data-copy="home"></button></div></article></div>
+<div id="modal" hidden><article role="dialog" aria-modal="true" aria-labelledby="title"><button id="exit" aria-label="关闭">×</button><div id="finalPair" hidden><span id="finalPlayer" class="face"></span><span class="versus">VS</span><span id="finalRival" class="face"></span></div><div class="mini" id="kicker"></div><h2 id="title"></h2><div id="result" hidden></div><div id="stats" hidden></div><div id="boardControls" hidden><button data-copy="publicTab" id="allTab"></button><button data-copy="deviceTab" id="localTab"></button><button data-copy="reloadBoard" id="refreshBoard"></button></div><div id="raceOutcome" hidden></div><div id="sharedStatus" role="status" hidden></div><div id="summary" aria-live="polite"></div><div id="rows" hidden></div><button class="cta" id="primary"></button>
+<div id="challengeActions" hidden><div id="shareHint"></div><button id="inviteFriend" data-copy="invite"></button></div>
+<button id="myLinks" data-copy="myLinks" hidden></button><div><button class="link" id="secondary"></button><button class="link" id="home" data-copy="home"></button></div></article></div>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
@@ -1284,6 +1392,46 @@ const languages=['zh-CN','en','ja']
 let locale=0
 try{locale=Math.max(0,languages.indexOf(localStorage.getItem('ace-language')))}catch{}
 const words={
+ friend:['好友追分','Friend challenge','フレンド対戦'],
+ topRace:['追赶前十','Top 10','トップ10'],
+ ownRace:['个人最佳','Best','自己ベスト'],
+ leadRace:['你已领先','You’re in front','トップに立った！'],
+ firstCatch:['先接住第一球','Return the first ball','まずは1球返そう'],
+ tieRace:['追平了！','Tied!','同点！'],
+ moreRace:['还差 {0} 分','{0} to tie','あと{0}点'],
+ aheadRace:['领先 {0} 分','Up by {0}','{0}点リード'],
+ passedRace:['超过 {0} 分！','Ahead by {0}!','{0}点逆転！'],
+ passedMany:['一次超过 {0} 人！','Passed {0} at once!','一気に{0}人抜き！'],
+ raceWon:['你赢了{0} {1} 分','You beat {0} by {1}','{0}に{1}点差で勝利！'],
+ raceLost:['还差 {1} 分追平{0}','{1} short of tying {0}','{0}まであと{1}点'],
+ raceTie:['追平{0}！','Tied with {0}!','{0}と同点！'],
+ playFriend:['挑战{0}','Beat {0}','{0}に挑戦'],
+ leaveRace:['退出挑战','Exit challenge','挑戦をやめる'],
+ newRecord:['{0}已刷新纪录','{0} set a new best','{0}が記録を更新'],
+ myself:['这是你的链接，本局追个人最佳','Your link · Chase your personal best','自分のリンクです。自己ベストに挑戦'],
+ invalidRace:['链接已失效或被撤回，可以正常开局。','This link is invalid or revoked. Play a regular rally.','リンクは無効か取り消されました。通常プレイできます。'],
+ noRace:['暂时读不到好友纪录，可先玩本地局。','Record unavailable. Try a local rally.','記録を取得できません。端末内で遊べます。'],
+ lookup:['正在读取好友纪录…','Checking the record…','記録を取得中…'],
+ preparing:['准备中…','Getting ready…','準備中…'],
+ localPlay:['本地开局','Play locally','端末でプレイ'],
+ retryRace:['重新读取','Try again','再取得'],
+ invite:['挑战好友','Challenge friends','友達に挑戦'],
+ myLinks:['我的挑战链接','My challenge links','自分の挑戦リンク'],
+ noLinks:['此浏览器还没有有效的挑战链接。','No active links from this browser.','このブラウザに有効なリンクはありません。'],
+ shareBest:['将分享共享榜最佳成绩','Sharing your global best','総合ランキングの最高得点を共有'],
+ shareHint:['本局 {0} 分，分享最佳 {1} 分','This rally {0} · Share best {1}','今回 {0}点 · 最高 {1}点を共有'],
+ privacyRace:['任何拿到链接的人都能看到你的昵称、最新最佳分和连回数。可在排行榜的「我的挑战链接」撤回。','Anyone with this link can see your nickname, latest best and returns. Revoke it under Leaderboard › My challenge links.','リンクを知る人は名前、最新の最高得点と連続返球数を確認できます。ランキングの「自分の挑戦リンク」から取り消せます。'],
+ shareText:['我在 ACE RUSH 拿了 {0} 分，你能超过我吗？','I scored {0} in ACE RUSH. Can you beat me?','ACE RUSH で{0}点！この記録を超えられる？'],
+ shareNow:['分享挑战','Share challenge','挑戦をシェア'],
+ copyRace:['复制链接','Copy link','リンクをコピー'],
+ copied:['链接已复制','Link copied','コピーしました'],
+ manualCopy:['长按下方链接复制','Select and copy the link below','下のリンクを長押ししてコピー'],
+ revoke:['撤回链接','Revoke link','取り消す'],
+ confirmRevoke:['确认撤回','Confirm removal','取り消しを確定'],
+ revoked:['链接已撤回','Link revoked','取り消しました'],
+ cannotRace:['暂时无法连接共享榜，请稍后再试。','Leaderboard unavailable. Please try again.','接続できません。もう一度お試しください。'],
+ needBest:['先在共享榜留下成绩，就能挑战好友。','Post a score to challenge friends.','得点を公開すると友達に挑戦できます。'],
+
  openRoster:['查看全部 {0} 个头像','Browse all {0} avatars','全{0}種類のアバターを見る'],
  pickFace:['选择头像','Choose your avatar','アバターを選択'],
  playerOption:['头像 {0}','Avatar {0}','アバター {0}'],
@@ -1362,7 +1510,7 @@ function translate(){
  showControlsHint()
  $('name').placeholder=alias
  $('pause').setAttribute('aria-label',tr('pause'));$('exit').setAttribute('aria-label',tr('close'))
- drawMyPortrait();soundIcon();refreshRecord();tourLabels()
+ drawMyPortrait();soundIcon();refreshRecord();tourLabels();renderInvite()
 }
 $('lang').onchange=()=>{
  locale=languages.indexOf($('lang').value)
@@ -1476,10 +1624,13 @@ function finish(){
  scores=scores.slice(0,10)
  bests['@'+currentName]=Math.max(score,before)
  }
- saveData();if(hits&&matchUpload)sendMatch(matchUpload);result()
+ saveData();finishRace();result()
 }
 function dialog(which,title,sub,summary,main,fn,second='',fn2=null){
  view=which
+ $('challengeActions').hidden=which!=='end'
+ $('myLinks').hidden=which!=='rank'
+ $('raceOutcome').hidden=true
  $('finalPair').hidden=which!=='end'
  $('boardControls').hidden=which!=='rank'
  $('sharedStatus').hidden=which!=='end'
@@ -1493,7 +1644,7 @@ function dialog(which,title,sub,summary,main,fn,second='',fn2=null){
  $('primary').focus({preventScroll:true})
 }
 function result(){
- $('sharedStatus').textContent=hits?(matchUpload?.message||tr('localOnly')):''
+
  let details=''
  if(before>score)details+=(details?' · ':'')+tr('behind',fmt(before-score))
  if(!hits)details=tr('retryHint')
@@ -1506,7 +1657,8 @@ function result(){
  if(!persist)details+='<br>'+tr('temporary')
  dialog('end',tr(score>before?'newBest':hits?'end':'again'),playerName(currentName)+'　/　'+missReason,details,tr('replay'),startRound,tr('board'),rankings)
  $('result').textContent=fmt(score)
- $('stats').innerHTML=[['returns',hits],['perfects',perfects],['best',fmt(Math.max(before,score))]].map(([label,n])=>'<div>'+tr(label)+'<b>'+n+'</b></div>').join('')
+ $('stats').innerHTML=[['returns',hits],['perfects',perfects],['best',fmt(Math.max(before,score))]].map(([label,n])=>'<div>'+tr(label)+'<b'+(label==='best'?' id="personalBest"':'')+'>'+n+'</b></div>').join('')
+ renderFinish()
 }
 const boardURL='https://ace-rush-scores-kathyguomm.j7yzmpwrph.chatgpt.site/api/rally'
 function makeKey(){return Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('')}
@@ -1523,36 +1675,41 @@ const guestAlias='ACE-'+makeKey().slice(0,5).toUpperCase()
 let alias=guestAlias
 try{alias=localStorage.getItem(gameId+'-alias')||guestAlias;localStorage.setItem(gameId+'-alias',alias)}catch{}
 function displayName(name){return name==='玩家 1'?alias:name}
-async function askBoard(payload){
+async function askBoard(payload,timeout=8500){
  const controller=new AbortController()
- const timer=setTimeout(()=>controller.abort(),8500)
+ const timer=setTimeout(()=>controller.abort(),timeout)
  try{
  const response=await fetch(boardURL,{method:payload?'POST':'GET',body:payload?JSON.stringify({...payload,key:playerKey}):undefined,signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})
- if(!response.ok)throw Error('board '+response.status)
+ if(!response.ok)throw Object.assign(Error('board '+response.status),{status:response.status})
  const data=await response.json()
- if(payload?.op==='start'? !data.ticket:!Array.isArray(data.top))throw Error('bad response')
+ if(payload?.op==='start'?!data.ticket:(!payload||['board','finish'].includes(payload.op))&&!Array.isArray(data.top))throw Error('bad response')
  return data
  }finally{clearTimeout(timer)}
 }
 let matchUpload=null,boardRequest=0,deviceView=false
-function openMatch(){
+function openMatch(local){
  const name=displayName(currentName)
- matchUpload=$('shareScore').checked?{name,shots:[],ticket:askBoard({op:'start',name}).then(r=>r.ticket).catch(()=>null),message:''}:null
+ matchUpload=!local&&$('shareScore').checked?{name,mode:race.mode,shots:[],ticket:askBoard({op:'start',name}).then(r=>r.ticket).catch(()=>null),message:''}:null
 }
 async function sendMatch(match){
  match.message=tr('syncing')
  try{
- const ticket=await match.ticket
- if(!ticket)throw Error('offline')
- const data=await askBoard({op:'finish',name:match.name,ticket,shots:match.shots.join('')})
- if(!data.me)throw Error('no rank')
- match.message=tr('sharedRank',data.me.rank,fmt(data.me.score))
- knownProfile=match.name
- try{localStorage.setItem(gameId+'-lastShared',match.name)}catch{}
+ let data
+ if(match.shots.length){
+  const ticket=await match.ticket
+  if(!ticket)throw Error('offline')
+  data=await askBoard({op:'finish',name:match.name,ticket,shots:match.shots.join('')})
+  if(!data.me)throw Error('no rank')
+  knownProfile=match.name
+  try{localStorage.setItem(gameId+'-lastShared',match.name)}catch{}
+ }else data=await askBoard({op:'board',name:match.name})
+ match.me=data.me
+ match.message=data.me?tr('sharedRank',data.me.rank,fmt(data.me.score)):tr('needBest')
  }catch{match.message=tr('notSent')}
+ if(match.shots.length)measure(match.mode,match.me?'sync':'fail')
  if(matchUpload===match&&state==='end'){
- if(view==='end')$('sharedStatus').textContent=match.message
- if(view==='rank'&&!deviceView)loadBoard()
+  if(view==='end')renderFinish()
+  if(view==='rank'&&!deviceView)loadBoard()
  }
 }
 function showRows(list,own){
@@ -1563,7 +1720,7 @@ function showRows(list,own){
  entries.forEach((v,i)=>{
  const el=document.createElement('div')
  el.className='row'+((deviceView?v.id===latest:v.mine)?' mine':'')+(i===list.length?' outside':'')
- const label=deviceView?playerName(v.name):v.name
+ const label=deviceView?playerName(v.name):rivalLabel(v)
  for(const [tag,t] of [['b',String(v.rank||i+1).padStart(2,'0')],['span',label+' · '+tr('streak',v.hits)],['span',fmt(v.score)]]){
  const e=document.createElement(tag);e.textContent=t;el.append(e)
  }
@@ -1621,7 +1778,7 @@ $('touch').onpointerdown=e=>{
 }
 $('modal').onclick=e=>{if(e.target===$('modal')&&view==='end')startRound()}
 addEventListener('keydown',e=>{
- if($('faceDialog').open)return
+ if($('faceDialog').open||sharePanel.open||starting)return
  if(e.isComposing||e.target===$('lang')||e.target===$('shareScore'))return
  if(state==='tour'){if(e.key==='Escape')leaveTour();return}
  if(e.target.tagName==='BUTTON'&&e.code==='Space'&&!play)return
@@ -1847,6 +2004,7 @@ function tell(text,lit=false){
  message=text;$('tip').textContent=text;$('tip').classList.toggle('ready',lit)
 }
 function hud(){
+ updateChase()
  const mult=1+Math.min(4,Math.floor(hits/3)),gold=hits%5===4
  $('total').textContent=fmt(score);$('best').textContent=fmt(Math.max(before,score))
  $('multi').textContent='×'+mult;$('streak').textContent=tr('streak',hits)
@@ -1891,11 +2049,12 @@ function resetGame(){
  feed(true)
 }
 function goHome(){
+ race=null
  state='home';play=false;resetGame();refreshRecord();toggleBase(true)
 }
-function startRound(){
+function beginRound(local){
  document.activeElement?.blur()
- currentName=nick();loadSkill();before=record();state='match';play=true;resetGame();openMatch();hud();toggleBase(false)
+ currentName=nick();loadSkill();before=record();state='match';play=true;resetGame();openMatch(local);hud();toggleBase(false)
 }
 // A shot travels from racket to bounce and from bounce to the opposite racket.
 // Friction reduces horizontal velocity after the bounce.
@@ -2093,6 +2252,9 @@ function overlays(){
  }
 }
 function tick(dt){
+ if(race?.flashUntil&&time>=race.flashUntil){
+  race.flashUntil=0;race.multi=0;updateChase()
+ }
  time+=dt
  for(let a of actors)run(a)
  const me=actors[0],p=me.forwardPath
@@ -2296,7 +2458,247 @@ $('faceDialog').onclick=e=>{
  const r=e.target.getBoundingClientRect()
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()
 }
-translate();goHome();requestAnimationFrame(frame)
+// One immutable target list per rally. The active target is derived from points only.
+function raceSnapshot(friend,board,best,self){
+ const top=self||friend?[]:board.filter(v=>!v.mine&&v.score>0).sort((a,b)=>a.score-b.score)
+ return {friend:friend&&!self?{...friend}:null,top,best,mode:friend&&!self?'friend':'normal',last:0,passed:0,won:false}
+}
+function raceAt(r,points){
+ if(r.friend)return {kind:'friend',target:r.friend,passed:0}
+ const passed=r.top.filter(v=>v.score<points).length
+ if(passed<r.top.length)return {kind:'topRace',target:r.top[passed],passed}
+ if(r.best>0&&r.best>=points)return {kind:'ownRace',target:{score:r.best},passed}
+ return {kind:points||r.best||r.top.length?'leadRace':'firstCatch',passed}
+}
+function rivalLabel(v){return v.name+(v.tag?' #'+v.tag:'')}
+function shortLabel(v,max=8){
+ const chars=Array.from(v.name)
+ return (chars.length>max?chars.slice(0,max-1).join('')+'…':v.name)+(v.tag?' #'+v.tag:'')
+}
+function raceResult(r,points){
+ const delta=points-r.friend.score
+ return tr(delta===0?'raceTie':delta>0?'raceWon':'raceLost',rivalLabel(r.friend),fmt(Math.abs(delta)))
+}
+function updateChase(){
+ if(!race||state!=='match')return
+ const {target,passed,kind}=raceAt(race,score)
+ const delta=target?score-target.score:0
+ const overtook=kind==='friend'&&delta>0&&!race.won
+ if(race.hit!==hits){race.hit=hits;race.priorPassed=race.passed}
+ const group=passed-race.priorPassed
+ const line=$('chaseHud')
+ const flash=group>1||overtook
+ if(overtook)race.won=true
+ if(score!==race.last){
+  race.passed=passed;race.last=score
+  if(flash)race.flashUntil=time+1.25
+  if(group>1)race.multi=group
+ }
+ const hot=time<race.flashUntil
+ line.classList.toggle('lit',hot)
+ line.classList.toggle('ahead',delta>0)
+ const label=kind==='friend'?shortLabel(target):kind==='topRace'?tr(kind)+' · '+shortLabel(target,4):tr(kind)
+ $('chaseWho').textContent=label
+ $('chaseGap').textContent=hot&&race.multi?tr('passedMany',race.multi):!target?'':!score?tr('pts',fmt(target.score)):
+   delta<0?tr('moreRace',fmt(-delta)):delta===0?tr('tieRace'):tr(hot?'passedRace':'aheadRace',fmt(delta))
+ line.title=target?[tr(kind),target.name?rivalLabel(target):'',tr('pts',fmt(target.score))].join(' '):label
+}
+const challengeId=new URLSearchParams(location.search).get('challenge')
+let incoming=challengeId,preview=null,linkState='',generation=0,starting=false,race=null,opened=false,accepted=false
+let lastFinish=null
+function measure(mode,event){
+ if(!$('shareScore').checked)return
+ fetch(boardURL,{method:'POST',body:JSON.stringify({op:'metric',mode,event}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})
+}
+function renderInvite(){
+ const active=incoming!==null,friend=active&&preview&&!preview.mine
+ $('incoming').hidden=!active
+ $('pitch').hidden=active
+ $('retryLink').hidden=linkState!=='noRace'
+ $('raceNote').textContent=linkState?tr(linkState):preview?.mine?tr('myself'):preview?.score>preview?.initial?tr('newRecord',shortLabel(preview)):tr('friend')
+ $('raceTarget').textContent=preview?rivalLabel(preview)+' · '+tr('pts',fmt(preview.score))+' · '+tr('streak',preview.hits):''
+ $('raceTarget').hidden=!preview
+ $('dismissRace').title=tr('leaveRace')
+ $('dismissRace').setAttribute('aria-label',tr('leaveRace'))
+ $('startText').textContent=starting?tr('preparing'):friend?tr('playFriend',shortLabel(preview,6)):tr(['noRace','lookup'].includes(linkState)?'localPlay':'start')
+ $('start').title=friend?tr('playFriend',rivalLabel(preview)):''
+}
+function leaveRace(){
+ generation++;incoming=null;preview=null;linkState=''
+ try{const url=new URL(location.href);url.searchParams.delete('challenge');history.replaceState(null,'',url)}catch{}
+ renderInvite()
+}
+$('dismissRace').onclick=leaveRace
+$('retryLink').onclick=loadInvite
+async function fetchTarget(){
+ if(!/^[a-f0-9]{32}$/.test(incoming||''))throw Object.assign(Error(),{status:404})
+ const {target}=await askBoard({op:'resolve',id:incoming},3600)
+ if(!target||!Number.isInteger(target.score))throw Error('record')
+ return target
+}
+function failedLink(error){
+ preview=null;linkState=error.status===404?'invalidRace':'noRace';renderInvite()
+}
+async function loadInvite(){
+ if(incoming===null){renderInvite();return}
+ const seq=++generation
+ preview=null;linkState='lookup';renderInvite()
+ try{
+  const target=await fetchTarget()
+  if(seq!==generation)return
+  preview=target;linkState=''
+  if(!target.mine&&!opened){opened=true;measure('friend','open')}
+  renderInvite()
+ }catch(error){if(seq===generation)failedLink(error)}
+}
+function setPreparing(value){
+ starting=value
+ $('start').disabled=$('primary').disabled=value
+ $('landing').inert=$('modal').inert=value
+ document.querySelector('header').inert=value
+ if(view==='end')$('primary').textContent=tr(value?'preparing':'replay')
+ renderInvite()
+}
+async function startRound(){
+ if(starting||state==='tour'||state==='match')return
+ const isReplay=state==='end'
+ const name=displayName(nick())
+ const local=['lookup','noRace'].includes(linkState)
+ let target=null,board=[],best=record()
+ setPreparing(true)
+ try{
+  if(incoming!==null&&!linkState){
+   target=await fetchTarget()
+   const changed=preview&&target.score!==preview.score
+   preview=target
+   if(changed&&!isReplay){renderInvite();return}
+   if(target.mine)best=Math.max(best,target.score)
+  }else if(!local){
+   const request=$('shareScore').checked||name===knownProfile?{op:'board',name}:null
+   try{
+    const data=await askBoard(request,2000)
+    board=data.top;best=Math.max(best,data.me?.score||0)
+   }catch{}
+  }
+ }catch(error){
+  if(isReplay)goHome()
+  failedLink(error);return
+ }finally{setPreparing(false)}
+ if(document.hidden)return
+ if(local&&linkState==='lookup'){generation++;linkState='noRace';renderInvite()}
+ race=raceSnapshot(target,board,best,target?.mine)
+ if(lastFinish&&Date.now()-lastFinish.at<=30000)measure(lastFinish.mode,'retry')
+ lastFinish=null
+ if(race.friend&&!accepted){accepted=true;measure('friend','accept')}
+ measure(race.mode,'start')
+ beginRound(local)
+}
+function finishRace(){
+ lastFinish={at:Date.now(),mode:race.mode}
+ measure(race.mode,'end')
+ if(race.won)measure(race.mode,'win')
+ if(matchUpload)sendMatch(matchUpload)
+}
+function renderFinish(){
+ $('personalBest').textContent=fmt(Math.max(before,score,matchUpload?.me?.score||0))
+ $('raceOutcome').hidden=!race?.friend
+ $('raceOutcome').textContent=race?.friend?raceResult(race,score):''
+ const ready=matchUpload?.me
+ $('shareHint').textContent=ready&&score<ready.score?tr('shareHint',fmt(score),fmt(ready.score)):''
+ $('shareHint').hidden=!$('shareHint').textContent
+ $('sharedStatus').textContent=matchUpload?.message||tr('localOnly')
+ $('inviteFriend').disabled=!ready
+ $('inviteFriend').hidden=!matchUpload
+}
+const sharePanel=$('inviteDialog')
+let outgoing=null,shareSeq=0
+function openPanel(manage){
+ const seq=++shareSeq
+ outgoing=null
+ $('inviteTitle').textContent=tr(manage?'myLinks':'invite')
+ $('shareInfo').hidden=manage
+ $('sharedLinks').hidden=!manage
+ $('sharedLinks').replaceChildren()
+ $('shareTools').hidden=$('copyField').hidden=true
+ $('shareMessage').textContent=tr('waiting')
+ $('closeInvite').setAttribute('aria-label',tr('close'))
+ sharePanel.showModal()
+ return seq
+}
+function addRevoke(container,id){
+ const button=document.createElement('button')
+ button.type='button';button.textContent=tr('revoke')
+ let armed=false
+ button.onclick=async()=>{
+  if(!armed){armed=true;button.textContent=tr('confirmRevoke');return}
+  const seq=shareSeq
+  button.disabled=true
+  try{
+   await askBoard({op:'revoke',id})
+   if(seq!==shareSeq)return
+   if(incoming===id){preview=null;linkState='invalidRace';renderInvite()}
+   if(outgoing?.id===id){outgoing=null;$('shareTools').hidden=$('copyField').hidden=true}
+   else container.remove()
+   $('shareMessage').textContent=tr('revoked')
+  }catch{if(seq===shareSeq)$('shareMessage').textContent=tr('cannotRace');button.disabled=false}
+ }
+ container.append(button)
+}
+$('myLinks').onclick=async()=>{
+ const seq=openPanel(true)
+ try{
+  const {links}=await askBoard({op:'links'})
+  if(seq!==shareSeq)return
+  $('shareMessage').textContent=links.length?'':tr('noLinks')
+  for(const item of links){
+   const row=document.createElement('div'),label=document.createElement('span')
+   label.textContent=rivalLabel(item)+' · '+tr('pts',fmt(item.initial))+' · #'+item.id.slice(-5)
+   row.append(label);addRevoke(row,item.id);$('sharedLinks').append(row)
+  }
+ }catch{if(seq===shareSeq)$('shareMessage').textContent=tr('cannotRace')}
+}
+$('inviteFriend').onclick=async()=>{
+ if(!matchUpload?.me||!$('shareScore').checked)return
+ const seq=openPanel(false)
+ try{
+  const {invite}=await askBoard({op:'invite',name:matchUpload.name})
+  if(seq!==shareSeq)return
+  if(!invite||!/^[a-f0-9]{32}$/.test(invite.id))throw Error('invite')
+  outgoing={...invite,url:'https://kathyguomm.github.io/ace-rush/?challenge='+invite.id}
+  $('shareMessage').textContent=''
+  $('shareTools').hidden=false
+  $('inviteOwner').textContent=rivalLabel(invite)+' · '+tr('streak',invite.hits)
+  $('inviteScore').textContent=tr('pts',fmt(invite.score))
+  $('nativeShare').hidden=!navigator.share
+  $('copyField').value=outgoing.url
+  $('revokeBox').replaceChildren();addRevoke($('revokeBox'),invite.id)
+ }catch{if(seq===shareSeq)$('shareMessage').textContent=tr('cannotRace')}
+}
+function countShare(){
+ if(race.won&&!race.sent){race.sent=true;measure('friend','send')}
+}
+$('nativeShare').onclick=async()=>{
+ if(!outgoing)return
+ try{
+  await navigator.share({title:'ACE RUSH',text:tr('shareText',fmt(outgoing.score)),url:outgoing.url})
+  countShare()
+ }catch(e){if(e.name!=='AbortError')manualCopy()}
+}
+function manualCopy(){
+ $('copyField').hidden=false;$('copyField').focus();$('copyField').select()
+ $('shareMessage').textContent=tr('manualCopy')
+}
+$('copyLink').onclick=async()=>{
+ if(!outgoing)return
+ try{
+  await navigator.clipboard.writeText(outgoing.url)
+  $('copyField').hidden=false;$('shareMessage').textContent=tr('copied');countShare()
+ }catch{manualCopy()}
+}
+$('closeInvite').onclick=()=>sharePanel.close()
+sharePanel.onclose=()=>{shareSeq++;outgoing=null}
+
+translate();goHome();loadInvite();requestAnimationFrame(frame)
 
 })()
 </script></body></html>
