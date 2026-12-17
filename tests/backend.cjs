@@ -103,7 +103,15 @@ if (require.main === module)
     const first = await resolve(B)
     assert.equal(first.score, 155)
     assert(first.tag && first.tag !== reply.tag)
-    assert.deepEqual(Object.keys(first).sort(), ['hits', 'initial', 'mine', 'name', 'score', 'tag'])
+    assert.deepEqual(Object.keys(first).sort(), [
+      'gameMode',
+      'hits',
+      'initial',
+      'mine',
+      'name',
+      'score',
+      'tag',
+    ])
     await play(A, '222225')
     assert.equal((await resolve(B)).score, 250)
     assert.equal((await resolve(B)).initial, 155)
@@ -117,6 +125,44 @@ if (require.main === module)
     assert.equal((await api(B, 'resolve', { id: newer.id })).target.score, 250)
     await api(A, 'metric', { mode: 'friend', event: 'accept' })
     await api(B, 'metric', { mode: 'other', event: 'bad' }, 400)
+    assert.equal(first.gameMode, 'casual')
+    const master = { gameMode: 'master' }
+    assert.deepEqual((await api(A, 'board', master)).top, [])
+    await api(A, 'start', { gameMode: 'invalid' }, 400)
+    const duel = { name: 'Mia' }
+    const round = await api(A, 'start', { ...duel, ...master })
+    sql.exec('UPDATE rallies SET started=started-180000')
+    const submit = { ...duel, ticket: round.ticket, shots: '11111' }
+    await api(A, 'finish', submit, 409)
+    const score = await api(A, 'finish', { ...submit, ...master })
+    assert.equal(score.me.rank, 1)
+    assert.equal(score.me.score, 135)
+    const match = await api(A, 'start', { ...duel, ...master })
+    sql.exec('UPDATE rallies SET started=started-180000')
+    const updated = await api(A, 'finish', {
+      ...submit,
+      ...master,
+      ticket: match.ticket,
+      shots: '21121',
+    })
+    assert.equal(updated.me.score, 150)
+    const invitation = (await api(A, 'invite', { ...duel, ...master })).invite
+    assert.equal(invitation.gameMode, 'master')
+    await api(B, 'resolve', { id: invitation.id }, 409)
+    const target = (await api(B, 'resolve', { id: invitation.id, supportsMaster: true })).target
+    assert.equal(target.score, 150)
+    assert.equal(target.gameMode, 'master')
+    assert.equal((await play(A, '22222', 'Mia')).score, 180)
+    assert.equal((await play(A, '222122', 'Mia')).score, 210)
+    assert.equal((await api(A, 'board', { ...duel, ...master })).me.score, 150)
+    assert.equal((await api(A, 'links', master)).links.length, 1)
+    assert.equal((await api(A, 'links')).links.length, 1)
+    const publicMaster = await GET(new Request('https://example.org/api/rally?gameMode=master'))
+    assert.deepEqual(
+      (await publicMaster.json()).top.map((r) => r.score),
+      [150]
+    )
+    console.log('PASS separate leaderboards, invitations, one-use mode-bound tickets and legacy records')
     const C = 'c'.repeat(64)
     await play(C, '22', 'Amy')
     await play(C, '0000', 'Ben')

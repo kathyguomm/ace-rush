@@ -57,14 +57,20 @@ function addRevoke(container, id) {
 $('myLinks').onclick = async () => {
   const seq = openPanel(true)
   try {
-    const { links } = await askBoard({ op: 'links' })
+    const { links } = await askBoard({ op: 'links', gameMode: challenge.boardMode })
     if (seq !== shareSeq) return
     $('shareMessage').textContent = links.length ? '' : tr('noLinks')
     for (const item of links) {
       const row = document.createElement('div'),
         label = document.createElement('span')
       label.textContent =
-        rivalLabel(item) + ' · ' + tr('pts', fmt(item.initial)) + ' · #' + item.id.slice(-5)
+        tr(item.gameMode || 'casual') +
+        ' · ' +
+        rivalLabel(item) +
+        ' · ' +
+        tr('pts', fmt(item.initial)) +
+        ' · #' +
+        item.id.slice(-5)
       row.append(label)
       addRevoke(row, item.id)
       $('sharedLinks').append(row)
@@ -77,13 +83,16 @@ $('inviteFriend').onclick = async () => {
   if (!challenge.matchUpload?.me || !$('shareScore').checked) return
   const seq = openPanel(false)
   try {
-    const { invite } = await askBoard({ op: 'invite', name: challenge.matchUpload.name })
+    const gameMode = challenge.matchUpload.gameMode || 'casual'
+    const { invite } = await askBoard({ op: 'invite', gameMode, name: challenge.matchUpload.name })
     if (seq !== shareSeq) return
-    if (!invite || !/^[a-f0-9]{32}$/.test(invite.id)) throw Error('invite')
+    if (!invite || (invite.gameMode || 'casual') !== gameMode || !/^[a-f0-9]{32}$/.test(invite.id))
+      throw Error('invite')
     outgoing = { ...invite, url: 'https://kathyguomm.github.io/ace-rush/?challenge=' + invite.id }
     $('shareMessage').textContent = ''
     $('shareTools').hidden = false
-    $('inviteOwner').textContent = rivalLabel(invite) + ' · ' + tr('streak', invite.hits)
+    $('inviteOwner').textContent =
+      tr(gameMode) + ' · ' + rivalLabel(invite) + ' · ' + tr('streak', invite.hits)
     $('inviteScore').textContent = tr('pts', fmt(invite.score))
     $('nativeShare').hidden = !navigator.share
     $('copyField').value = outgoing.url
@@ -104,7 +113,7 @@ $('nativeShare').onclick = async () => {
   try {
     await navigator.share({
       title: 'ACE RUSH',
-      text: tr('shareText', fmt(outgoing.score)),
+      text: tr('shareMode', fmt(outgoing.score), tr(outgoing.gameMode || 'casual')),
       url: outgoing.url,
     })
     countShare()

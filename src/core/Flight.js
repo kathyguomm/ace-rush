@@ -4,6 +4,7 @@ import { limit } from '../core/math.js'
 import { trajectory, positionAt } from '../gameplay/BallPhysics.js'
 import { reach } from '../config/gameplay.js'
 import { difficulty } from '../gameplay/Difficulty.js'
+import { approach, contactSide } from '../modes/MasterMode.js'
 import { casualMode } from '../modes/CasualMode.js'
 import { doubleShot } from '../config/scoring.js'
 import { cueIncoming, tell } from '../ui/HUD.js'
@@ -20,7 +21,10 @@ function shootBall(incoming, x0, x1, pre, post, quality = 0, plan = null) {
   stepForward(plan?.step || 0, incoming ? duration - 0.08 : 0.84)
   const receiver = match.actors[incoming ? 0 : 1],
     sender = match.actors[incoming ? 1 : 0]
-  const side = Math.sign(x1 - receiver.x) || 1,
+  const side =
+      incoming && match.mode === 'master'
+        ? contactSide(receiver.x, x1)
+        : Math.sign(x1 - receiver.x) || 1,
     goal = x1 - side * reach
   const dist = Math.abs(goal - receiver.x),
     aiSpeed =
@@ -33,7 +37,10 @@ function shootBall(incoming, x0, x1, pre, post, quality = 0, plan = null) {
   let beaten = !demo() && !incoming && !long && dist > budget + 0.11
   let dest = beaten ? receiver.x + limit(goal - receiver.x, budget) : goal
   receiver.hand = side * receiver.s
-  if (long) {
+  const master = match.mode === 'master'
+  const lane = master && incoming ? approach(receiver.x, goal, duration, delay) : null
+  if (lane) receiver.path = null
+  else if (long) {
     receiver.path = null
     receiver.run = 0
   } else if (incoming) casualMode.approach(receiver, goal, duration, delay)
@@ -45,10 +52,14 @@ function shootBall(incoming, x0, x1, pre, post, quality = 0, plan = null) {
       delay
     )
   sender.swung = match.time
-  if (!incoming) casualMode.recover(sender, duration)
-  else moveTo(sender, sender.x * 0.66, Math.min(0.98, duration - 0.35), 0.33)
+  if (!incoming) {
+    if (master) sender.path = null
+    else casualMode.recover(sender, duration)
+  } else moveTo(sender, sender.x * 0.66, Math.min(0.98, duration - 0.35), 0.33)
   match.flight = {
     ...path,
+    lane,
+    moved: 0,
     gold: !demo() && doubleShot(match.hits + 1),
     beaten,
     started: match.time,

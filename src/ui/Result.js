@@ -9,7 +9,9 @@ import { rankings } from './Leaderboard.js'
 import { raceResult } from '../social/FriendChase.js'
 
 function result() {
-  let details = match.missAdvice ? '<div id="missAdvice">' + tr(match.missAdvice) + '</div>' : ''
+  let details = match.missAdvice
+    ? '<div id="missAdvice">' + tr(match.missAdvice, Math.max(0.1, match.gap).toFixed(1)) + '</div>'
+    : ''
   if (!match.hits && !match.missAdvice) details += tr('retryHint') + '<br>'
   else if (match.before > match.score) details += tr('behind', fmt(match.before - match.score)) + '<br>'
   details += report()
@@ -21,7 +23,7 @@ function result() {
   dialog(
     'end',
     tr(match.score > match.before ? 'newBest' : match.hits ? 'end' : 'again'),
-    playerName(profile.currentName) + '　/　' + match.missReason,
+    tr(match.mode) + ' · ' + playerName(profile.currentName) + '　/　' + match.missReason,
     details,
     tr('replay'),
     startRound,

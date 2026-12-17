@@ -2,6 +2,7 @@ import { match, profile, demo } from '../core/State.js'
 import { difficulty } from '../gameplay/Difficulty.js'
 import { reach } from '../config/gameplay.js'
 import { delivery } from './Strategy.js'
+import { masterDelivery } from '../modes/MasterMode.js'
 import { shootBall } from '../core/Flight.js'
 export function aiStrike(opening = false) {
   const ai = match.actors[1],
@@ -24,5 +25,9 @@ export function aiStrike(opening = false) {
   }
   if (!demo()) post = Math.min(0.49, Math.max(0.207, post * profile.skill.scale))
   const plan = demo() ? null : delivery(match.rivalry.current, match.hits % 10, opening, pre)
+  if (match.mode === 'master') {
+    const shot = masterDelivery(me.x, from, match.hits, dir * width, plan.pre, post, plan.drag)
+    return shootBall(true, from, shot.target, shot.pre, shot.post, 0, plan)
+  }
   shootBall(true, from, dir * width, plan?.pre ?? pre, post, 0, plan)
 }

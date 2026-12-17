@@ -1,3 +1,4 @@
+import { footwork } from './Footwork.js'
 import { pen } from '../ui/Canvas.js'
 import { tau, pi, clamp } from '../core/math.js'
 import { project } from './Camera.js'
@@ -134,6 +135,7 @@ function overlays() {
     pen.restore()
   }
   if (demo()) return
+  if (match.mode === 'master' && match.phase === 'receive') footwork()
   if (match.press && match.press.ms >= tapMs) drawChargeArc(match.press.ms)
   if (match.phase === 'receive' && match.flight.bounced && (!match.flight.input || match.press)) {
     let [x, y] = project(match.actors[0].x, 0.03, 12.92 - match.actors[0].forward),

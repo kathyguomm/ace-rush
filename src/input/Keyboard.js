@@ -11,6 +11,7 @@ export function bindKeyboard() {
   })
   addEventListener('keydown', (e) => {
     if ($('faceDialog').open || sharePanel.open || challenge.starting) return
+    if (app.state === 'practice' || app.view === 'calibration') return
     if (e.isComposing || e.target === $('lang') || e.target === $('shareScore')) return
     if (app.state === 'tour') {
       if (e.key === 'Escape') leaveTour()

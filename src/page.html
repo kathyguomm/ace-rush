@@ -75,6 +75,26 @@
           <h2 data-copy="challenge"></h2>
           <p id="intro"></p>
         </div>
+        <div class="modeSwitch" id="modePick" hidden>
+          <button id="chooseCasual">
+            <svg viewBox="0 0 24 24">
+              <path d="M2 6h6M4 11h3M3 16h5" />
+              <circle cx="15" cy="12" r="7" />
+              <path d="M12 6q6 6 0 12" /></svg
+            ><span><b data-copy="casual"></b><small data-copy="autoRun"></small></span>
+          </button>
+          <button id="chooseMaster">
+            <svg viewBox="0 0 24 24">
+              <g transform="rotate(22 12 12)">
+                <rect x="6" y="2" width="12" height="20" rx="3" />
+                <path d="M11 19h2" />
+              </g>
+              <path d="M2 11q0-5 3-8m17 10q0 5-3 8" /></svg
+            ><span><b data-copy="master"></b><small data-copy="tiltRun"></small></span>
+          </button>
+        </div>
+        <button id="copyIncoming" data-copy="copyChallenge" hidden></button>
+        <input readonly id="incomingUrl" hidden />
         <div class="action">
           <button class="cta" id="start">
             <span id="startText" data-copy="start"></span
@@ -108,6 +128,21 @@
         </div>
       </div>
     </section>
+    <aside id="tiltPanel" hidden>
+      <div id="tiltBest"></div>
+      <h2 id="tiltTitle"></h2>
+      <p id="tiltMessage" role="status"></p>
+      <div id="tiltBar"><i></i></div>
+      <div class="tiltActions">
+        <button class="cta" id="tiltStart" data-copy="start" hidden></button>
+        <button id="tiltRetry" hidden></button>
+        <button id="tiltCasual" data-copy="playCasual" hidden></button>
+        <button id="tiltBack"></button>
+      </div>
+      <button id="tiltCopy" data-copy="copyChallenge" hidden></button>
+      <input id="fallbackLink" readonly hidden />
+    </aside>
+    <div id="tiltCount" hidden></div>
     <dialog id="inviteDialog" aria-labelledby="inviteTitle">
       <button id="closeInvite">×</button>
       <h2 id="inviteTitle"></h2>
@@ -214,6 +249,10 @@
         <div id="result" hidden></div>
         <div id="stats" hidden></div>
         <div id="ledger" hidden></div>
+        <div class="modeSwitch" id="boardModes" hidden>
+          <button id="boardCasual" data-copy="casual"></button
+          ><button id="boardMaster" data-copy="master"></button>
+        </div>
         <div id="boardControls" hidden>
           <button data-copy="publicTab" id="allTab"></button
           ><button data-copy="deviceTab" id="localTab"></button

@@ -20,7 +20,7 @@ function logStage(outcome) {
   const returns = match.hits - r.base,
     passed = outcome === 'pass'
   try {
-    const key = gameId + '-next-v1-' + profile.currentName
+    const key = gameId + (match.mode === 'master' ? '-master' : '') + '-next-v1-' + profile.currentName
     const data = JSON.parse(localStorage.getItem(key) || 'null') || {
       stages: {},
       players: {},

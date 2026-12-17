@@ -1,0 +1,244 @@
+.modeSwitch {
+  display: flex;
+  pointer-events: auto;
+  background: #04172acf;
+  border: 1px solid #78b8ff66;
+  border-radius: 12px;
+  padding: 3px;
+  margin: 0 0 14px;
+  gap: 4px;
+}
+.modeSwitch button {
+  flex: 1;
+  min-height: 44px;
+  font-size: 15px;
+  border-radius: 8px;
+  color: #dfecff;
+  line-height: 1.2;
+  padding: 4px;
+}
+.modeSwitch button[aria-pressed='true'] {
+  background: #124886;
+  box-shadow: inset 0 0 0 1px #98ccff66;
+  color: var(--lime);
+}
+.modeSwitch span {
+  text-align: left;
+}
+.modeSwitch small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #d2e6ff;
+}
+.modeSwitch svg {
+  width: 24px;
+  height: 24px;
+}
+#boardModes {
+  margin: 12px 0 0;
+}
+#boardModes button {
+  min-height: 36px;
+}
+#copyIncoming,
+#tiltCopy {
+  pointer-events: auto;
+  font-size: 14px;
+  color: var(--lime);
+  padding: 8px 0 12px;
+}
+#incomingUrl,
+#fallbackLink {
+  max-width: 95%;
+  pointer-events: auto;
+  background: #062447;
+  user-select: text;
+}
+#tiltPanel {
+  position: fixed;
+  z-index: 6;
+  width: min(92vw, 405px);
+  left: 50%;
+  top: max(10dvh, env(safe-area-inset-top));
+  transform: translateX(-50%);
+  padding: 20px;
+  background: linear-gradient(122deg, #082d60f7, #031a38f7);
+  border: 1px solid #abe0ff75;
+  border-top: 3px solid var(--lime);
+  border-radius: 16px;
+  box-shadow: 0 12px 42px #00183777;
+  text-align: center;
+  max-height: 85dvh;
+  overflow-y: auto;
+}
+#tiltBest {
+  color: var(--lime);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.07em;
+}
+#tiltPanel h2 {
+  font-size: 24px;
+  margin: 6px 0;
+}
+#tiltMessage {
+  margin: 0;
+  line-height: 1.5;
+  font-size: 16px;
+  text-wrap: balance;
+}
+#tiltBar {
+  height: 6px;
+  position: relative;
+  background: #80baff4d;
+  margin: 22px 4%;
+  border-radius: 8px;
+}
+#tiltBar:before {
+  content: '';
+  display: block;
+  background: #71bee9;
+  border-radius: 8px;
+  width: var(--fill, 0%);
+  height: 100%;
+}
+#tiltBar i {
+  position: absolute;
+  top: -6px;
+  left: var(--axis, 50%);
+  margin-left: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 4px #071f41;
+}
+.tiltActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.tiltActions button {
+  min-height: 44px;
+  font-size: 14px;
+  padding: 6px 12px;
+}
+#tiltStart,
+.failed #tiltRetry {
+  flex-basis: 100%;
+  background: var(--lime);
+  color: var(--ink);
+  border-radius: 8px;
+  font-size: 17px;
+  justify-content: center;
+}
+.failed .tiltActions {
+  margin-top: 12px;
+}
+#tiltCount {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  font: italic 900 96px Arial;
+  color: var(--lime);
+  text-shadow: 0 5px 0 #051832;
+  background: #0518324d;
+}
+@media (orientation: portrait) {
+  #landing:has(#modePick:not([hidden])) #intro {
+    margin-bottom: 1dvh;
+  }
+  #landing:has(#modePick:not([hidden])) #cover {
+    width: min(95vw, 58dvh);
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #tiltPanel {
+    left: max(3vw, env(safe-area-inset-left));
+    width: min(41vw, 355px);
+    transform: translateY(-50%);
+    top: 50%;
+    padding: 12px;
+    max-height: 95dvh;
+  }
+  #tiltPanel h2 {
+    font-size: 19px;
+  }
+  #tiltPanel p {
+    font-size: 14px;
+  }
+  #tiltBar {
+    margin: 15px 5%;
+  }
+  .tiltActions button {
+    padding: 5px 8px;
+    min-height: 38px;
+  }
+  #modePick {
+    margin-bottom: 9px;
+  }
+  #modePick button {
+    min-height: 38px;
+    font-size: 14px;
+  }
+  #modePick svg {
+    width: 18px;
+  }
+  #landing:has(#modePick:not([hidden])) h2 {
+    display: none;
+  }
+}
+@media (max-height: 365px) and (orientation: landscape) {
+  #landing:has(#modePick:not([hidden])) #intro {
+    display: none;
+  }
+}
+@media (orientation: landscape) {
+  #hud.master #tip,
+  #hud.master #charge {
+    left: auto;
+    right: max(10px, env(safe-area-inset-right));
+    bottom: 33%;
+    transform: none;
+    min-width: 0;
+    max-width: 23vw;
+    white-space: normal;
+    text-align: center;
+  }
+  #hud.master #chargeLine {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  #hud.master #chargeCue {
+    margin: auto;
+  }
+}
+@media (orientation: portrait) and (max-height: 710px) {
+  #tiltPanel {
+    top: max(50px, env(safe-area-inset-top));
+    padding: 10px 12px;
+  }
+  #tiltPanel h2 {
+    font-size: 19px;
+    margin: 4px;
+  }
+  #tiltMessage {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  #tiltBar {
+    margin: 15px 4%;
+  }
+  .tiltActions button {
+    min-height: 38px;
+  }
+  #hud.master #charge {
+    bottom: 58px;
+    padding: 5px 10px 8px;
+  }
+}

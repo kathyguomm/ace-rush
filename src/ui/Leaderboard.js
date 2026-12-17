@@ -3,6 +3,7 @@ import { challenge, profile, app } from '../core/State.js'
 import { playerName, displayName, askBoard } from '../services/API.js'
 import { rivalLabel } from '../social/FriendChase.js'
 import { tr } from '../services/i18n.js'
+import { scoresFor } from '../services/Storage.js'
 import { nick } from '../services/Profile.js'
 import { rememberBoardOrigin, dialog, closeDialog } from './Dialogs.js'
 
@@ -32,6 +33,11 @@ function showRows(list, own) {
   })
 }
 async function loadBoard(local = false) {
+  const mode = challenge.boardMode,
+    scores = scoresFor(mode).scores
+  $('boardCasual').setAttribute('aria-pressed', String(mode === 'casual'))
+  $('boardMaster').setAttribute('aria-pressed', String(mode === 'master'))
+  $('kicker').textContent = 'ACE RUSH / ' + tr(mode) + ' · TOP 10'
   const serial = ++boardRequest
   challenge.deviceView = local
   $('localTab').setAttribute('aria-pressed', String(local))
@@ -39,15 +45,15 @@ async function loadBoard(local = false) {
   $('refreshBoard').hidden = local
   $('refreshBoard').disabled = !local
   $('title').textContent = tr(local ? 'local' : 'global')
-  $('summary').textContent = tr(local ? (profile.scores.length ? 'boardInfo' : 'noScores') : 'waiting')
+  $('summary').textContent = tr(local ? (scores.length ? 'boardInfo' : 'noScores') : 'waiting')
   $('rows').replaceChildren()
   if (local) {
-    showRows(profile.scores)
+    showRows(scores)
     return
   }
   const name = displayName(nick())
   try {
-    const data = await askBoard(profile.knownProfile === name ? { op: 'board', name } : null)
+    const data = await askBoard(profile.knownProfile === name ? { op: 'board', name } : null, 8500, mode)
     if (serial !== boardRequest || app.view !== 'rank') return
     $('summary').textContent = tr(data.top.length ? 'info' : 'noScores')
     showRows(data.top, data.me)
@@ -61,6 +67,7 @@ $('allTab').onclick = () => loadBoard()
 $('localTab').onclick = () => loadBoard(true)
 $('refreshBoard').onclick = () => loadBoard()
 function rankings(onReturn) {
+  challenge.boardMode = app.mode
   rememberBoardOrigin(typeof onReturn === 'function' ? onReturn : null)
   dialog(
     'rank',
@@ -73,4 +80,12 @@ function rankings(onReturn) {
   loadBoard()
 }
 
+for (const [id, mode] of [
+  ['boardCasual', 'casual'],
+  ['boardMaster', 'master'],
+])
+  $(id).onclick = () => {
+    challenge.boardMode = mode
+    loadBoard(challenge.deviceView)
+  }
 export { rankings, loadBoard }

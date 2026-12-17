@@ -1,3 +1,4 @@
+import { isPhone } from '../input/Tilt.js'
 import { points, comboStep, comboCap, doubleEvery, winnerPoints } from '../config/scoring.js'
 import { app, match } from '../core/State.js'
 import { $, tapLayout, fmt } from './dom.js'
@@ -6,6 +7,8 @@ import { tr } from '../services/i18n.js'
 import { powerColors } from '../config/gameplay.js'
 import { powerRule } from './HUD.js'
 import { cancelPress } from '../input/Swing.js'
+import { prepare } from './Master.js'
+import { stopTilt } from '../input/Tilt.js'
 import { volume } from '../services/Audio.js'
 
 let returnFromBoard = null
@@ -18,6 +21,7 @@ function dialog(which, title, sub, summary, main, fn, second = '', fn2 = null) {
   $('myLinks').hidden = which !== 'rank'
   $('raceOutcome').hidden = true
   $('finalPair').hidden = which !== 'end'
+  $('boardModes').hidden = which !== 'rank'
   $('boardControls').hidden = which !== 'rank'
   $('sharedStatus').hidden = which !== 'end'
   $('modal').hidden = false
@@ -52,6 +56,7 @@ function rules() {
     tr('rules'),
     'ACE RUSH　/　' + tr('ai'),
     tr(tapLayout.matches ? 'tapHelp' : 'help') +
+      (isPhone() ? '<p><strong>' + tr('master') + '</strong> ' + tr('masterGuide') + '</p>' : '') +
       guide +
       '<p>' +
       tr('timingRule') +
@@ -70,17 +75,21 @@ function rules() {
     closeDialog
   )
 }
-function pauseGame() {
+function pauseGame(reason) {
   if (!app.play || app.view) return
   cancelPress()
   app.play = false
+  if (match.mode === 'master') stopTilt()
   volume()
   dialog(
     'pause',
     tr('paused'),
-    'ACE RUSH',
-    tr('pts', fmt(match.score)) + ' · ' + tr('streak', match.hits),
-    tr('resume'),
+    'ACE RUSH / ' + tr(match.mode),
+    (reason === 'signal' ? tr('noSignal') + '<br>' : '') +
+      tr('pts', fmt(match.score)) +
+      ' · ' +
+      tr('streak', match.hits),
+    tr(match.mode === 'master' ? 'calibrateResume' : 'resume'),
     closeDialog
   )
 }
@@ -93,6 +102,13 @@ function closeDialog() {
     goHome()
     return
   }
+  if (app.view === 'calibration') return
+  if (app.view === 'pause' && match.mode === 'master') {
+    $('modal').hidden = true
+    app.view = 'calibration'
+    prepare(true)
+    return
+  }
   if (app.view === 'pause') {
     app.play = true
     app.lastFrame = 0
@@ -103,4 +119,10 @@ function closeDialog() {
   document.activeElement?.blur()
 }
 
+export function resumeMaster() {
+  app.view = ''
+  app.play = true
+  app.lastFrame = 0
+  volume()
+}
 export { rules, rememberBoardOrigin, dialog, closeDialog, pauseGame }

@@ -1,18 +1,26 @@
 import { gameId, nick } from './Profile.js'
-import { profile } from '../core/State.js'
+import { profile, app } from '../core/State.js'
 import { $, fmt } from '../ui/dom.js'
 import { loadSkill, report } from '../gameplay/Difficulty.js'
 
-function boardKey() {
-  return gameId + '-adaptive'
+export function scoresFor(mode = app.mode) {
+  return mode === 'master' ? profile.master : profile
+}
+function boardKey(mode) {
+  return gameId + (mode === 'master' ? '-master' : '-adaptive')
 }
 
 function readData() {
   try {
-    const data = JSON.parse(localStorage.getItem(boardKey()) || '{}')
-    profile.scores = Array.isArray(data.top) ? data.top : []
-    profile.bests = data.bests || {}
-    let name = data.name
+    let name
+    for (const mode of ['master', 'casual']) {
+      const data = JSON.parse(localStorage.getItem(boardKey(mode)) || '{}')
+      const store = scoresFor(mode)
+      store.scores = Array.isArray(data.top) ? data.top : []
+      store.bests = data.bests || {}
+      name = data.name ?? name
+    }
+    name = localStorage.getItem(gameId + '-name') || name
     if (name == null) {
       const prev = 'ace-rush-rally-v2'
       const key = prev + (localStorage.getItem(prev + '-mode') === 'fixed' ? '-fixed' : '-adaptive')
@@ -23,19 +31,21 @@ function readData() {
     profile.persist = false
   }
 }
-function saveData() {
+function saveData(mode = app.mode) {
+  const store = scoresFor(mode)
   try {
     localStorage.setItem(
-      boardKey(),
-      JSON.stringify({ top: profile.scores, bests: profile.bests, name: profile.currentName })
+      boardKey(mode),
+      JSON.stringify({ top: store.scores, bests: store.bests, name: profile.currentName })
     )
+    localStorage.setItem(gameId + '-name', profile.currentName)
   } catch {
     profile.persist = false
   }
 }
 
-function record() {
-  return profile.bests['@' + nick()] || 0
+function record(mode = app.mode) {
+  return scoresFor(mode).bests['@' + nick()] || 0
 }
 function refreshRecord() {
   loadSkill()

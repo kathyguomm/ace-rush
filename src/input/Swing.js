@@ -69,7 +69,7 @@ function shoot(direction = 0, at = match.time, ms = 0) {
   const prev = f.input
   f.input = {
     at: t,
-    direction,
+    direction: match.mode === 'master' ? 0 : direction,
     quality,
     band: powerBand(ms),
     late: progress > timing.ideal,

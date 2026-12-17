@@ -1,5 +1,6 @@
 const app = {
   state: 'home',
+  mode: 'casual',
   play: false,
   view: '',
   redraw: true,
@@ -23,6 +24,7 @@ const tour = {
 }
 const profile = {
   currentName: '玩家 1',
+  master: { scores: [], bests: {} },
   scores: [],
   bests: {},
   persist: true,
@@ -32,6 +34,7 @@ const profile = {
   skill: null,
 }
 const match = {
+  mode: 'casual',
   score: 0,
   hits: 0,
   perfects: 0,
@@ -55,6 +58,7 @@ const challenge = {
   race: null,
   matchUpload: null,
   lastFinish: null,
+  boardMode: 'casual',
   deviceView: false,
   preview: null,
   linkState: '',

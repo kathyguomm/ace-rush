@@ -17,6 +17,8 @@ import { clamp } from './math.js'
 import { nextDuration } from '../config/opponents.js'
 import { beyondLine } from '../gameplay/LineJudge.js'
 import { creditReturn, creditWinner } from './Rewards.js'
+import { tilt } from '../input/Tilt.js'
+import { moveMaster, distanceOff } from '../modes/MasterMode.js'
 import { casualMode } from '../modes/CasualMode.js'
 import { winnerPoints } from '../config/scoring.js'
 import { updateChase } from '../social/FriendChase.js'
@@ -47,7 +49,7 @@ function feed(initial, changed = false) {
   } else {
     stepForward(0, 0.78)
     match.actors.forEach((a, i) => {
-      moveTo(a, i ? 0.6 : 0, 0.78)
+      if (i || match.mode !== 'master') moveTo(a, i ? 0.6 : 0, 0.78)
       a.hand = 1
       a.lift = 0
     })
@@ -60,6 +62,8 @@ function feed(initial, changed = false) {
 }
 function resetGame() {
   cancelPress()
+  match.mode = demo() ? 'casual' : app.mode
+  match.gap = 0
   match.missAdvice = ''
   $('outCall').hidden = true
   clearRival()
@@ -180,14 +184,23 @@ function advance(stamp) {
   if (remain > 0) return
   if (f.sign === 1) {
     const held = resolveHeld(stamp + remain * 1000) || f.heldLate
-    if (f.input && casualMode.canReach(match.actors[0], f)) playerStrike()
+    const master = match.mode === 'master',
+      actor = match.actors[0]
+    match.gap = master ? distanceOff(actor.x, f.lane) : 0
+    if (f.input && (master ? !match.gap : casualMode.canReach(actor, f))) playerStrike()
     else {
       sample(false, false)
       match.phase = 'miss'
       match.phaseStart = match.time
       if (held) match.missAdvice = 'holdAdvice'
       match.missReason = tr(held ? 'notReleased' : f.practice ? 'missed' : 'late')
-      tell(held ? tr(match.missAdvice) : match.missReason)
+      if (match.gap) {
+        match.missReason = tr('footMiss')
+        match.missAdvice = actor.x < f.lane.goal ? 'leanRight' : 'leanLeft'
+      } else if (master && !held) match.missAdvice = 'tapAfter'
+      tell(
+        match.missAdvice ? tr(match.missAdvice, Math.max(0.1, match.gap).toFixed(1)) : match.missReason
+      )
       note(164)
       note(106, 0.12)
     }
@@ -212,7 +225,9 @@ function tick(dt) {
     updateChase()
   }
   match.time += dt
+  if (match.mode === 'master') match.actors[0].run = 0
   advanceMovement()
+  if (match.mode === 'master') moveMaster(match, dt, tilt.steer)
 
   const stamp = app.lastFrame || match.time * 1000
   advance(stamp)

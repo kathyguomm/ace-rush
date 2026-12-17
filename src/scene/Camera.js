@@ -35,6 +35,14 @@ function resize() {
       H()
     )
   else if (portrait) cam.setViewOffset(W(), H(), 0, H() * 0.051, W(), H())
+  if (!home && app.mode === 'master') {
+    if (!portrait) {
+      cam.fov = Math.max(cam.fov, 32)
+      cam.setViewOffset(W(), H(), app.state === 'practice' ? -W() * 0.2 : 0, H() * 0.022, W(), H())
+    } else if (H() < 710 && app.state === 'match') {
+      cam.setViewOffset(W(), H(), 0, H() * 0.104, W(), H())
+    }
+  }
   cam.updateProjectionMatrix()
   cam.updateMatrixWorld()
   app.rebuild = app.redraw = true

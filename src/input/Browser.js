@@ -1,14 +1,27 @@
 import { resize } from '../scene/Camera.js'
 import { app } from '../core/State.js'
-import { pauseGame, rules } from '../ui/Dialogs.js'
+import { pauseGame, rules, resumeMaster } from '../ui/Dialogs.js'
 import { canvas } from '../scene/Renderer.js'
 import { $ } from '../ui/dom.js'
 import { rankings } from '../ui/Leaderboard.js'
-import { startRound } from '../social/Challenges.js'
-import { goHome } from '../core/Game.js'
+import { bindMaster, interruptSetup } from '../ui/Master.js'
+import { startRound, leaveRace } from '../social/Challenges.js'
+import { goHome, practice } from '../core/Game.js'
 import { bindPointer } from './Pointer.js'
 import { bindKeyboard } from './Keyboard.js'
 export function bindControls() {
+  bindMaster({
+    practice,
+    home: goHome,
+    start: startRound,
+    pause: pauseGame,
+    resume: resumeMaster,
+    casual: leaveRace,
+  })
+  const interrupt = () => {
+    interruptSetup()
+    pauseGame()
+  }
   bindPointer()
   bindKeyboard()
   let queuedResize
@@ -16,12 +29,10 @@ export function bindControls() {
     cancelAnimationFrame(queuedResize)
     queuedResize = requestAnimationFrame(resize)
   })
-  addEventListener('orientationchange', () => {
-    if (app.play) pauseGame()
-  })
-  matchMedia('(orientation:portrait)').addEventListener?.('change', () => {
-    if (app.play) pauseGame()
-  })
+  addEventListener('orientationchange', interrupt)
+  screen.orientation?.addEventListener?.('change', interrupt)
+  matchMedia('(orientation:portrait)').addEventListener?.('change', interrupt)
+  addEventListener('pagehide', interrupt)
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault()
     if (app.play) pauseGame()
@@ -40,7 +51,9 @@ export function bindControls() {
     if (e.target === $('modal') && app.view === 'end') startRound()
   }
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) pauseGame()
+    if (document.hidden) interrupt()
   })
-  window.addEventListener('blur', pauseGame)
+  window.addEventListener('blur', () => {
+    if (app.play || app.view === 'calibration') interrupt()
+  })
 }

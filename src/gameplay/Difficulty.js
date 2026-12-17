@@ -1,11 +1,11 @@
 import { gameId, nick } from '../services/Profile.js'
-import { profile, demo, match } from '../core/State.js'
+import { app, profile, demo, match } from '../core/State.js'
 import { tr } from '../services/i18n.js'
 import { clamp } from '../core/math.js'
 
 let logName
 function loadSkill() {
-  logName = gameId + '-coach-a-' + nick()
+  logName = gameId + (app.mode === 'master' ? '-coach-m-' : '-coach-a-') + nick()
   let saved
   try {
     saved = JSON.parse(localStorage.getItem(logName))

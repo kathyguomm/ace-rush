@@ -6,6 +6,7 @@ const $ = fakeBrowser()
 const code = '9'.repeat(32),
   name = 'Mia'
 location.search = '?challenge=' + code
+let requestedMode
 let requests = [],
   events = [],
   gotLocal,
@@ -25,7 +26,7 @@ const goHome = () => {
   challenge.race = null
 }
 mock.module('../src/core/Game.js', { exports: { goHome, beginRound } })
-mock.module('../src/services/Storage.js', { exports: { record: () => 40 } })
+mock.module('../src/services/Storage.js', { exports: { record: () => 40, refreshRecord() {} } })
 $('name').value = name
 challenge.matchUpload = { me: { score: 215 }, name }
 Object.defineProperty(navigator, 'clipboard', {
@@ -49,7 +50,9 @@ const askBoard = async (payload) => {
   requests.push(payload)
   if (fault) throw Object.assign(Error(), { status: fault })
   if (payload?.op === 'resolve')
-    return { target: { name: '小林', initial: 145, score: latest, hits: 5, mine: own } }
+    return {
+      target: { gameMode: requestedMode, name: '小林', initial: 145, score: latest, hits: 5, mine: own },
+    }
   if (payload?.op === 'invite') return { invite: { name, score: 215, hits: 6, id: code } }
   return {
     top: [
@@ -114,4 +117,20 @@ test('Challenge lifecycle', async () => {
   console.log(
     'PASS replay refresh, mid-round lock, copy format, revoked, offline, own link and double tap'
   )
+})
+
+test('A desktop may leave a master challenge but never beat its target in casual', async () => {
+  goHome()
+  requestedMode = 'master'
+  latest = 180
+  await loadInvite()
+  assert.equal(app.mode, 'master')
+  assert.match($('raceTarget').textContent, /大师/)
+  assert.equal($('copyIncoming').hidden, false)
+  const before = events.filter((e) => e.event === 'accept').length
+  await startRound()
+  assert.equal(app.mode, 'casual')
+  assert.equal(challenge.race.friend, null)
+  assert.notEqual(raceAt(challenge.race, 210).kind, 'friend')
+  assert.equal(events.filter((e) => e.event === 'accept').length, before)
 })
