@@ -659,6 +659,48 @@ article:has(#challengeActions:not([hidden])){padding:18px 24px}
  #modal article:has(#ledger:not([hidden])) #summary{font-size:12px;line-height:1.35}
  #modal article #stageReport,#modal #sharedStatus,#modal #raceOutcome{margin:3px 0;font-size:13px}
 }
+/* The power gauge shares the swing cue's footprint. */
+#charge,#outCall{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font-weight:800;white-space:nowrap;border-radius:12px;box-shadow:0 3px 18px #03152e55}
+#charge{width:clamp(224px,22vw,314px);padding:9px 14px 11px;background:#031831f5;border:1px solid var(--band);color:var(--band)}
+#chargeLine{display:flex;align-items:center;gap:8px;font-size:clamp(14px,1.22vw,18px)}
+#chargePercent{font:italic 900 1.14em Arial;font-variant-numeric:tabular-nums}
+#chargeCue{margin-left:auto;color:white;font-size:.91em}
+#charge.ready #chargeCue{color:var(--lime)}
+#chargeScale{position:relative;margin:8px 0 0;height:6px;border-radius:3px;background:linear-gradient(90deg,#fff 30%,#51beff 30% 70%,#47ed99 70% 90%,#ffcf38 90%)}
+#chargeScale:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,#031831 30% calc(30% + 2px),transparent 0 70%,#031831 70% calc(70% + 2px),transparent 0 90%,#031831 90% calc(90% + 2px),transparent 0)}
+#chargeScale i{position:absolute;left:var(--level);top:50%;transform:translate(-50%,-50%);background:var(--band);width:6px;height:14px;border-radius:2px;box-shadow:0 0 0 2px #031831,0 0 0 3px white}
+#charge.over #chargeScale{background:#ff534f}
+#charge:not([hidden])~#tip,#charge:not([hidden])~#award,#outCall:not([hidden])~#tip,#outCall:not([hidden])~#award{display:none}
+#outCall{padding:8px 22px;background:#af1f30;border:2px solid #ff9389;font-size:clamp(20px,2.2vw,34px);font-style:italic}
+#missAdvice{font-weight:800;color:#ffb88d;margin:5px auto;line-height:1.45}
+#summary .powerGuide{background:#031831a6;text-align:left;margin:10px auto;padding:10px 12px;border-radius:10px;line-height:1.5}
+.powerGuide div{border-left:3px solid var(--band);padding-left:9px;margin-top:6px;color:var(--band)}
+@media(max-width:760px) and (orientation:portrait),(max-width:540px){
+ #charge,#outCall{bottom:calc(52px + max(14px,env(safe-area-inset-bottom)))}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #charge,#outCall{bottom:max(7px,env(safe-area-inset-bottom))}
+ #charge{width:min(225px,47vw);padding:4px 10px 8px}
+ #chargeLine{font-size:12px;gap:5px}
+ #chargeScale{margin-top:6px;height:5px}
+ #chargeScale i{height:9px;width:5px}
+}
+@media(orientation:landscape) and (max-height:440px){
+ #charge{padding:2px 9px 6px;bottom:max(4px,env(safe-area-inset-bottom))}
+ #chargeLine{line-height:1.05}
+ #chargeScale{margin-top:4px;height:4px}
+ #chargeScale i{height:7px}
+ #modal article:has(#ledger:not([hidden])) #summary{padding:3px 7px 0;line-height:1.24}
+ #missAdvice{margin:3px 0}
+}
+@media(orientation:landscape) and (max-height:370px){
+ #modal article:has(#ledger:not([hidden])) #summary{font-size:12px}
+ #modal article:has(#ledger:not([hidden])) #primary{min-height:36px;margin:4px 0}
+ #modal article:has(#ledger:not([hidden])) #ledger{align-self:start}
+}
+@media(orientation:landscape) and (min-height:541px) and (max-height:740px){
+ #charge{bottom:1.2%;padding:5px 12px 8px}
+}
 </style><meta name="theme-color" content="#051832"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
 <div id="load"></div>
 <div id="wash"></div><canvas id="fx"></canvas>
@@ -713,6 +755,11 @@ article:has(#challengeActions:not([hidden])){padding:18px 24px}
  </div>
 </div>
 
+<div id="charge" hidden>
+ <div id="chargeLine"><b id="chargeLabel"></b><strong id="chargePercent"></strong><span id="chargeCue"></span></div>
+ <div id="chargeScale"><i></i></div>
+</div>
+<div id="outCall" role="status" hidden></div>
 <div id="award" role="status" aria-atomic="true" hidden>
  <div id="awardLine"><strong id="grade"></strong><b id="gain"></b><span id="swingOffset"></span></div>
  <div id="formula"><span id="baseTerm"></span><span id="comboTerm"></span><span id="doubleTerm"></span></div>
@@ -1561,9 +1608,24 @@ const words={
  language:['语言','Language','言語'],
  name:['昵称','Name','名前'],guest:['玩家 1','Player 1','プレイヤー1'],
  start:['上场接球','Play','対戦する'],challenge:['连回 10 球，换下一个对手！','10 returns. A new rival.','10球返すたびに次の相手へ！'],
- tapIntro:['球弹起后，轻点屏幕任意位置挥拍。','Tap anywhere after the bounce to swing.','バウンド後に画面をタップして返球。'],
+ tapIntro:['轻点稳回，长按蓄力，球弹起后松手。','Tap to return, or hold and release after the bounce.','タップで返球。長押しでためてバウンド後に離そう。'],
+ chargeGuide:['轻点稳回。按住屏幕、鼠标左键或空格蓄力，球弹起后松手。蓄力越足，回球越快、越深。压线算界内，出界立即结束本局。','Tap for a safe return. Hold the screen, left mouse button or Space, then release after the bounce. More power adds speed and depth. Lines count as in. A long shot ends the run.','タップで安全に返球。画面・左クリック・スペースの長押しでため、バウンド後に離そう。強いほど速く深い球に。ライン上はセーフ、アウトで終了。'],
+ safeGuide:['白、蓝、绿都安全。绿区 70–89% 适合强攻。','White, blue and green are safe. Attack in green at 70–89%.','白・青・緑は安全。緑の70〜89%で強打。'],
+ riskGuide:['黄色 90–100% 至少需要 GOOD。','Yellow at 90–100% needs Good or better.','黄の90〜100%はグッド以上が必要。'],
+ overGuide:['超过 0.8 秒进入红区。只有 PERFECT 能救回，球速降到蓝档。','Red after 0.8 s. Only Perfect saves it, at blue speed.','0.8秒を超えると赤。パーフェクトのみセーフで球速は青と同じ。'],
+ softShot:['轻击','Touch','軽打'],driveShot:['进攻','Drive','攻撃'],sweetShot:['甜蜜区','Sweet spot','スイート'],
+ riskyShot:['需要好球','Need Good','グッド必須'],overShot:['仅完美可救','Perfect only','完璧のみ'],
+ aimCue:['看内环','Aim','内側の輪'],holdCue:['等落地','Wait','待とう'],releaseCue:['松手！','Release!','離そう！'],
+ watching:['看落点…','Watch the line…','落下点に注目…'],
+ driveHit:['进攻回球','Drive','ドライブ'],sweetHit:['绿区强攻','Power shot','強打'],limitHit:['极限强攻','Full power','全力ショット'],
+ rescued:['完美救回！','Perfect save!','完璧なリカバリー！'],
+ outLong:['出界 OUT','OUT','アウト OUT'],notReleased:['未松手','Held too long','離し忘れ'],
+ holdAdvice:['没来得及挥拍，下次早点松手。','No swing in time. Release sooner after the bounce.','振り遅れ。次はもう少し早く離そう。'],
+ outEarly:['松早了，下一拍等球再靠近一点。','Released early. Let the ball come closer.','離すのが早すぎた。次はもう少し引きつけよう。'],
+ outLate:['松晚了，下一拍早点松手。','Released late. Let go a little earlier.','離すのが遅すぎた。次は少し早く離そう。'],
+ outOver:['蓄力过头了。下次晚一点开始按，尽量在绿色区松手。','Overcharged. Start holding later and release in green.','ためすぎ。次は押し始めを遅らせて緑で離そう。'],
  tapHelp:['你操控近端的橙衣球员。系统自动跑位、选择正反手和回球落点。球弹起后，点屏幕任意位置挥拍。挥早了可以再点，触球前最后一次挥拍决定回球质量。','You play in orange. Movement, forehand or backhand, and aim are automatic. Tap anywhere after the bounce. If you swing early, tap again. Your last swing before contact determines the quality of your return.','手前のオレンジの選手が自動で移動し、フォアかバックか、打つコースも自動で選びます。バウンド後に画面のどこかをタップ。早すぎたらもう一度タップできます。打球直前の最後のスイングで返球の質が決まります。'],
- intro:['球弹起后按空格回击，或点击左右半屏选落点。','After the bounce, press Space or click left or right to aim.','バウンド後にスペースで返球。左右クリックでコース選択。'],
+ intro:['轻点稳回。按住空格或鼠标蓄力，球弹起后松手。','Tap to return. Hold Space or click and hold, then release after the bounce.','軽く押して返球。スペースか左クリックを長押しし、バウンド後に離そう。'],
  home:['返回首页','Home','ホーム'],rules:['玩法与计分','How to play','遊び方'],best:['个人纪录','Personal best','自己ベスト'],board:['排行榜','Leaderboard','ランキング'],close:['关闭','Close','閉じる'],
  soundOn:['开启音效','Turn sound on','音をオンにする'],soundOff:['关闭音效','Mute','音をオフにする'],
  stats:['近 {0} 球　成功 {1}　完美 {2}','Last {0} · {1} back · {2} perfect','直近{0}球　成功 {1}　完璧 {2}'],
@@ -1722,6 +1784,7 @@ function resize(){
 let queuedResize
 addEventListener('resize',()=>{cancelAnimationFrame(queuedResize);queuedResize=requestAnimationFrame(resize)})
 addEventListener('orientationchange',()=>{if(play)pauseGame()})
+matchMedia('(orientation:portrait)').addEventListener?.('change',()=>{if(play)pauseGame()})
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(play)pauseGame()})
 canvas.addEventListener('webglcontextrestored',()=>{resize();rebuild=redraw=true})
 function project(x,y,z){
@@ -1765,10 +1828,10 @@ function dialog(which,title,sub,summary,main,fn,second='',fn2=null){
 }
 function result(){
 
- let details=''
- if(before>score)details+=(details?' · ':'')+tr('behind',fmt(before-score))
- if(!hits)details=tr('retryHint')
- details+=(details?'<br>':'')+report()
+ let details=missAdvice?'<div id="missAdvice">'+tr(missAdvice)+'</div>':''
+ if(!hits&&!missAdvice)details+=tr('retryHint')+'<br>'
+ else if(before>score)details+=tr('behind',fmt(before-score))+'<br>'
+ details+=report()
  if(rivalry){
  const r=rivalry.current
  details+='<div id="stageReport">'+tr('cleared',r.stage,r.name,hits-r.base)+'</div>'
@@ -1880,11 +1943,12 @@ function rankings(){
 }
 function rules(){
  const rule=(label,desc)=>'<div class="rule">'+tr(label)+'<strong>'+desc+'</strong></div>'
- dialog('rules',tr('rules'),'ACE RUSH　/　'+tr('ai'),tr(tapLayout.matches?'tapHelp':'help')+'<p>'+tr('timingRule')+'</p><p><strong>'+tr('nextUp')+'</strong> '+tr('rivalRules')+'</p>'+rule('scale',tr('pts','10 / 15 / 20'))+rule('every3',tr('mult'))+rule('every5',tr('double'))+'<p>'+tr('extra')+'</p>',tr('ok'),closeDialog)
+ const guide='<div class="powerGuide">'+tr('chargeGuide')+['safeGuide','riskGuide','overGuide'].map((k,i)=>'<div style="--band:'+powerColors[i+2]+'">'+tr(k)+'</div>').join('')+'</div>'
+ dialog('rules',tr('rules'),'ACE RUSH　/　'+tr('ai'),tr(tapLayout.matches?'tapHelp':'help')+guide+'<p>'+tr('timingRule')+'</p><p><strong>'+tr('nextUp')+'</strong> '+tr('rivalRules')+'</p>'+rule('scale',tr('pts','10 / 15 / 20'))+rule('every3',tr('mult'))+rule('every5',tr('double'))+'<p>'+tr('extra')+'</p>',tr('ok'),closeDialog)
 }
 function pauseGame(){
  if(!play||view)return
- play=false;volume();dialog('pause',tr('paused'),'ACE RUSH',tr('pts',fmt(score))+' · '+tr('streak',hits),tr('resume'),closeDialog)
+ cancelPress();play=false;volume();dialog('pause',tr('paused'),'ACE RUSH',tr('pts',fmt(score))+' · '+tr('streak',hits),tr('resume'),closeDialog)
 }
 function closeDialog(){
  if(view==='rank'&&state==='end'){result();return}
@@ -1893,12 +1957,17 @@ function closeDialog(){
  view='';$('modal').hidden=true;document.activeElement?.blur()
 }
 $('rules').onclick=rules;$('rank').onclick=rankings;$('start').onclick=startRound;$('home').onclick=goHome;$('pause').onclick=pauseGame
-$('touch').onpointerdown=e=>{
- if(e.button!==0&&e.pointerType!=='touch')return
+const pad=$('touch')
+pad.oncontextmenu=e=>e.preventDefault()
+pad.onpointerdown=e=>{
+ if(e.button!==0||e.isPrimary===false)return
  e.preventDefault()
- if(tapLayout.matches||e.pointerType!=='mouse')shoot()
- else shoot(e.clientX<W()/2?-1:1)
+ const aim=tapLayout.matches||e.pointerType!=='mouse'?0:e.clientX<W()/2?-1:1
+ if(startPress(e.pointerId,aim,e.timeStamp))pad.setPointerCapture(e.pointerId)
 }
+pad.onpointerup=e=>releasePress(e.pointerId,e.timeStamp)
+pad.onpointercancel=pad.onlostpointercapture=e=>cancelPress(e.pointerId)
+addEventListener('keyup',e=>{if(e.code==='Space')releasePress('space',e.timeStamp)})
 $('modal').onclick=e=>{if(e.target===$('modal')&&view==='end')startRound()}
 addEventListener('keydown',e=>{
  if($('faceDialog').open||sharePanel.open||starting)return
@@ -1907,12 +1976,14 @@ addEventListener('keydown',e=>{
  if(e.target.tagName==='BUTTON'&&e.code==='Space'&&!play)return
  if(e.target===$('name')){if(e.key==='Enter'){e.preventDefault();startRound()}return}
  if(e.key==='Escape'){view?closeDialog():pauseGame();return}
- if(play&&!view&&!e.repeat&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();shoot(e.key==='ArrowLeft'?-1:1);return}
+ if(play&&!view&&!e.repeat&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();if(!press)shoot(e.key==='ArrowLeft'?-1:1);return}
  if(e.code!=='Space'&&e.key!=='Enter')return
  if(e.target.tagName==='BUTTON'&&e.key==='Enter')return
  e.preventDefault();if(e.repeat)return
  if(view){$('primary').click();return}
- if(state==='home')startRound();else shoot()
+ if(state==='home')startRound()
+ else if(e.code==='Space')startPress('space',0,e.timeStamp)
+ else if(!press)shoot()
 })
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()})
 window.addEventListener('blur',pauseGame)
@@ -2093,6 +2164,7 @@ function paintRival(){
  $('rivalTrack').style.setProperty('--progress',progress*10+'%')
 }
 function introduceOpponent(){
+ cancelPress()
  logStage('pass')
  phase='intro';phaseStart=time;flight=null;bounce=null;trail=[];ball.visible=false
  freeSwing=-5
@@ -2135,7 +2207,7 @@ function showAward(choice,base,mult,gold,value){
  const q=choice.quality
  const grade=['normal','good','perfect'][q]
  $('award').className=grade
- $('grade').textContent=tr(grade)
+ $('grade').textContent=tr(choice.band===4?'rescued':grade)
  $('gain').textContent='+'+fmt(value)
  $('swingOffset').textContent=q===2?'':tr(choice.late?'swungLate':'swungEarly')
  $('baseTerm').textContent=tr('baseTerm',base)
@@ -2191,6 +2263,8 @@ function feed(initial,changed=false){
  }else tell(tr(initial?'feed':'restart'))
 }
 function resetGame(){
+ cancelPress()
+ missAdvice='';$('outCall').hidden=true
  clearRival()
 
  freeSwing=-5;swings=0;
@@ -2212,29 +2286,35 @@ function beginRound(local){
 // Friction reduces horizontal velocity after the bounce.
 function shootBall(incoming,x0,x1,pre,post,quality=0,plan=null){
  const step=plan?.step||0
- const z0=incoming?-12.4:12.4-actors[0].forward,z1=incoming?12.4-step:-12.4
+ const z0=incoming?-12.4:12.4-actors[0].forward
+ let z1=incoming?12.4-step:-12.4
  const y0=incoming?1.01:1.01+actors[0].lift,y1=plan?.height??1.01
  if(incoming)actors[0].lift=y1-1.01
  stepForward(step,incoming?pre+post-.08:.84)
  const sign=incoming?1:-1,drag=plan?.drag??.77,span=pre+drag*post,receiver=actors[incoming?0:1],sender=actors[incoming?1:0]
+ // Extrapolate through the chosen first contact, using the same drag model as positionBall.
+ if(plan?.longDepth)z1=z0+(-plan.longDepth-z0)*span/pre
+ const landing={x:mix(x0,x1,pre/span),z:mix(z0,z1,pre/span)}
+ const long=!incoming&&beyondLine(landing.z)
  const side=Math.sign(x1-receiver.x)||1,goal=x1-side*reach
  const dist=Math.abs(goal-receiver.x),aiSpeed=3.72+difficulty()*.96+(rivalry?.current.type==='counter'&&!rivalry.current.surprise ? .94 : 0)
  let delay=incoming?.065:.135+.075*quality
  const duration=pre+post
  const budget=(duration-delay-.06)*aiSpeed
- let beaten=!demo()&&!incoming&&dist>budget+.11
+ let beaten=!demo()&&!incoming&&!long&&dist>budget+.11
  let dest=beaten?receiver.x+limit(goal-receiver.x,budget):goal
  receiver.hand=side*receiver.s
- moveTo(receiver,dest,beaten?duration-delay:Math.min(duration-delay-.06,Math.max(.45,dist/(incoming?4.45:aiSpeed))),delay)
+ if(long){receiver.path=null;receiver.run=0}
+ else moveTo(receiver,dest,beaten?duration-delay:Math.min(duration-delay-.06,Math.max(.45,dist/(incoming?4.45:aiSpeed))),delay)
  sender.swung=time
  moveTo(sender,sender.x*(incoming?.66:.40),Math.min(.98,duration-.35),.33)
- flight={sign,x0,x1,y0,y1,z0,z1,gold:!demo()&&doubleShot(incoming?hits+1:hits),kind:plan?.kind,pre,post,duration,drag,span,beaten,started:time,bounced:false,input:null,receiver,quality}
+ flight={sign,x0,x1,y0,y1,z0,z1,landing,long,gold:!demo()&&doubleShot(hits+1),kind:plan?.kind,pre,post,duration,drag,span,beaten,started:time,bounced:false,input:null,receiver,quality}
  phase=incoming?'receive':'return'
  if(incoming)cueIncoming()
  ball.visible=true;ball.position.set(x0,y0,z0)
  trail=[];bounce=null
  impact(false,incoming)
- tell(tr(incoming?'wait':'returned'))
+ tell(tr(incoming?'wait':plan?.cue||'returned'))
 }
 function aiStrike(opening=false){
  const ai=actors[1],me=actors[0],level=difficulty()
@@ -2250,43 +2330,133 @@ function aiStrike(opening=false){
  const plan=demo()?null:delivery(rivalry.current,hits%10,opening,pre)
  shootBall(true,from,dir*width,plan?.pre??pre,post,0,plan)
 }
-function shoot(direction=0){
- if(!play||view||phase==='intro'||phase==='miss'||phase==='done')return
+// Use input timestamps for power and the simulation clock for ball position.
+// Only a release commits a swing, except for a tap still down at contact.
+const powerColors=['#ffffff','#70c8ff','#56efa2','#ffd34c','#ff7470']
+const powerLabels=['softShot','driveShot','sweetShot','riskyShot','overShot']
+const powerBand=ms=>ms<240?0:ms<560?1:ms<720?2:ms<=800?3:4
+const requiredQuality=[0,0,0,1,2]
+function swingQuality(progress){
+ const delta=Math.abs(progress-.64)
+ return delta<Math.min(.19,.078*skill.core)?2:delta<.25?1:0
+}
+const baselineEdge=11.84+.09/2 // Outer edge of the 9 cm stripe used by the court mesh.
+const beyondLine=z=>z<-(baselineEdge+radius)
+let press=null,missAdvice=''
+// Avoid float subtraction moving an exact threshold (e.g. 720 ms) into the previous band.
+const elapsedMs=(end,start)=>Math.max(0,Math.round((end-start)*1e6)/1e6)
+function inputTime(stamp){
+ return lastFrame?time+Math.min(.085,(stamp-lastFrame)/1000):time
+}
+function canSwing(){
+ return play&&!view&&['feed','receive','return','winner'].includes(phase)
+}
+function startPress(source,direction,stamp){
+ if(press||!canSwing())return false
+ press={source,direction,stamp,at:inputTime(stamp)}
+ return true
+}
+function cancelPress(source){
+ if(!press||(source!==undefined&&source!==press.source))return
+ press=null
+ $('charge').hidden=true
+}
+function releasePress(source,stamp){
+ if(!press||press.source!==source)return
+ const p=press,ms=elapsedMs(stamp,p.stamp)
+ const at=inputTime(stamp)
+ // A release delivered between animation frames may be past racket contact.
+ if(phase==='receive'&&at>=flight.started+flight.duration){
+   const contact=flight.started+flight.duration
+   flight.heldLate=resolveHeld(stamp-(at-contact)*1000)
+   return
+ }
+ cancelPress()
+ shoot(p.direction,ms<150?p.at:at,ms)
+}
+function resolveHeld(contactStamp){
+ if(!press)return false
+ const p=press,ms=elapsedMs(contactStamp,p.stamp)
+ cancelPress()
+ if(contactStamp>=p.stamp&&ms<150)shoot(p.direction,p.at,ms)
+ return ms>=150
+}
+function refreshCharge(stamp){
+ const ms=elapsedMs(stamp,press.stamp),band=powerBand(ms)
+ press.ms=ms
+ if(ms<150)return
+ const bounced=phase==='receive'&&flight.bounced
+ const ready=bounced&&swingQuality((time-flight.started-flight.pre)/flight.post)>=requiredQuality[band]
+ const gauge=$('charge')
+ gauge.hidden=false
+ gauge.classList.toggle('ready',ready)
+ gauge.classList.toggle('over',band===4)
+ gauge.style.setProperty('--band',powerColors[band])
+ gauge.style.setProperty('--level',Math.min(100,ms/8)+'%')
+ $('chargeLabel').textContent=tr(powerLabels[band])
+ $('chargePercent').textContent=band===4?'100%+':Math.floor(ms/8)+'%'
+ $('chargeCue').textContent=tr(ready?'releaseCue':bounced?'aimCue':'holdCue')
+}
+function shoot(direction=0,at=time,ms=0){
+ if(!canSwing())return
  // Practice swings animate immediately without committing this incoming shot.
- if(phase!=='receive'||time-flight.started<flight.pre){
+ if(phase!=='receive'||at-flight.started<flight.pre){
  freeSwing=time;swings++
  if(phase==='receive'){$('award').hidden=true;flight.practice=true;tell(tr('air'))}
  return
  }
- const f=flight,t=time-f.started
+ const f=flight,t=at-f.started
  if(t>=f.duration)return
- const progress=clamp((t-f.pre)/f.post),delta=Math.abs(progress-.64)
- const quality=delta<Math.min(.19,.078*skill.core)?2:delta<.25?1:0
+ const progress=clamp((t-f.pre)/f.post),quality=swingQuality(progress)
  const prev=f.input
- f.input={at:t,direction,quality,late:progress>.64,wind:prev?Math.max(.045,prev.wind*(f.duration-t)/Math.max(.001,f.duration-prev.at)):.29}
+ f.input={at:t,direction,quality,band:powerBand(ms),late:progress>.64,wind:prev?Math.max(.045,prev.wind*(f.duration-t)/Math.max(.001,f.duration-prev.at)):.29}
  freeSwing=-5
  tell(tr(quality===2?'timing':prev?'second':'swing'),true)
+}
+function returnPlan(q,band){
+ // Overload can only be saved by perfect timing, and falls back to blue speed.
+ const long=q<requiredQuality[band]
+ const speed=band===4&&!long?1:Math.min(3,band)
+ return {
+   pre:[1.26,1.12,.942][q]*[1,.93,.86,.80][speed],
+   post:[.31,.28,.24,.20][speed],drag:[.77,.685,.59,.49][speed],
+   longDepth:long?(band===4?13.95:13.2):0,
+   cue:band>=3?'watching':['returned','driveHit','sweetHit'][band]
+ }
 }
 function playerStrike(){
  const f=flight,choice=f.input,bot=actors[1],q=choice.quality
  const direction=choice.direction||(Math.abs(bot.x)>.14?-Math.sign(bot.x):Math.random()<.5?-1:1)
  let width=[1.4,2.74,3.94][q]+(Math.random()-.5)*.42
  if(demo())width=1.35+Math.random()*2.35
- if(!demo()){
-   const base=[10,15,20][q],mult=multiplier(hits),gold=f.gold
-   const combo=base*(mult-1),extra=gold?base*mult:0
-   const value=base+combo+extra
-   breakdown.basePoints+=base
-   breakdown.comboBonus+=combo
-   breakdown.doubleBonus+=extra
-   if(matchUpload)matchUpload.shots.push(q)
-   sample(true,q===2);score+=value;hits++;if(q===2)perfects++
-   showAward(choice,base,mult,gold,value)
-   if(gold){note(659);note(988,.075);note(1319,.15)}
-   else note(q===2?830:535)
-   hud()
- }
- shootBall(false,f.x1,direction*width,[1.26,1.12,.942][q],.31,q)
+ const plan=returnPlan(q,choice.band||0)
+ shootBall(false,f.x1,direction*width,plan.pre,plan.post,q,plan)
+ flight.shot=choice
+}
+function creditReturn(f){
+ const choice=f.shot,q=choice.quality
+ const base=[10,15,20][q],mult=multiplier(hits),gold=f.gold
+ const combo=base*(mult-1),extra=gold?base*mult:0
+ const value=base+combo+extra
+ breakdown.basePoints+=base
+ breakdown.comboBonus+=combo
+ breakdown.doubleBonus+=extra
+ if(matchUpload)matchUpload.shots.push(q)
+ sample(true,q===2);score+=value;hits++;if(q===2)perfects++
+ showAward(choice,base,mult,gold,value)
+ if(gold){note(659);note(988,.075);note(1319,.15)}
+ else note(q===2?830:535)
+ hud()
+}
+function callOut(f){
+ cancelPress()
+ phase='out';phaseStart=time
+ missReason=tr('outLong')
+ missAdvice=f.shot.band===4?'outOver':f.shot.late?'outLate':'outEarly'
+ $('outCall').textContent=missReason;$('outCall').hidden=false
+ $('award').hidden=true
+ sample(false,false)
+ note(210);note(124,.13)
 }
 function positionBall(f,t){
  let b=t-f.pre
@@ -2297,7 +2467,7 @@ function positionBall(f,t){
 function readyForChange(){
  return !demo()&&hits===rivalry.current.base+10
 }
-function advance(){
+function advance(stamp){
  if(phase==='intro'){
    const elapsed=time-phaseStart
    $('arrivalBar').style.transform='scaleX('+clamp(1-elapsed/nextDuration)+')'
@@ -2319,6 +2489,12 @@ function advance(){
  return
  }
  let f=flight,t=time-f.started,remain=f.duration-t
+ if(phase==='out'){
+   // Slow the rebound so the mark remains visible during the line call.
+   positionBall(f,f.pre+(time-phaseStart)*.27)
+   if(time-phaseStart>=.8){ball.visible=false;phase='done';$('outCall').hidden=true;finish()}
+   return
+ }
  positionBall(f,t)
  if(phase==='miss'){
  if(time-phaseStart>.53){ball.visible=false;phase='done';finish()}
@@ -2329,18 +2505,26 @@ function advance(){
  return
  }
  // Give the swing cue priority before the next bounce, even on a fast return.
- if(phase==='receive'&&!demo()&&t>=f.pre-.32&&!$('award').hidden)$('award').hidden=true
+ if(phase==='receive'&&!demo()&&t>=f.pre-.20&&!$('award').hidden)$('award').hidden=true
  if(t>=f.pre&&!f.bounced){
  f.bounced=true;impact(true,f.sign<0)
- bounce={at:time,x:mix(f.x0,f.x1,f.pre/f.span),z:mix(f.z0,f.z1,f.pre/f.span)}
+ bounce={at:time,...f.landing}
+ if(!demo()&&f.sign===-1){
+   if(beyondLine(bounce.z)){positionBall(f,f.pre);callOut(f);return}
+   creditReturn(f)
+ }
  if(f.sign===1&&!f.input)tell(tr('now'),true)
  }
  if(demo()&&f.sign===1&&!f.input&&remain<.20)f.input={at:t,direction:0,quality:1}
  if(remain>0)return
  if(f.sign===1){
+ const held=resolveHeld(stamp+remain*1000)||f.heldLate
  if(f.input)playerStrike()
  else{
- sample(false,false);phase='miss';phaseStart=time;missReason=tr(f.practice?'missed':'late');tell(missReason)
+ sample(false,false);phase='miss';phaseStart=time
+ if(held)missAdvice='holdAdvice'
+ missReason=tr(held?'notReleased':f.practice?'missed':'late')
+ tell(held?tr(missAdvice):missReason)
  note(164);note(106,.12)
  }
  }else if(f.beaten){
@@ -2359,20 +2543,54 @@ function pose(){
  if(phase==='feed'&&i===1)swing=time-phaseStart-1.15
  if((phase==='receive'||phase==='return')&&flight.receiver===a){
  let t=time-flight.started,left=flight.duration-t
- if(i===1)swing=flight.beaten?Math.min(-.14,-left):-left
+ if(i===1)swing=flight.long?-1:flight.beaten?Math.min(-.14,-left):-left
  else if(!flight.input)swing=Math.min(-left,-.29)
  else{
  let span=Math.max(.001,flight.duration-flight.input.at)
  swing=-left*Math.max(1,(flight.input.wind||.29)/span)
  }
  }
- if(i===0&&time-freeSwing<.39){
+ if(i===1&&phase==='out')swing=-1
+ if(i===0&&press&&phase==='receive'&&!flight.input){
+   swing=mix(swing,-.34,ease((press.ms||0)/240))
+ }else if(i===0&&time-freeSwing<.39){
  let u=(time-freeSwing)/.39
  const air=u<.30?mix(-.28,0,ease(u/.30)):mix(0,.84,(u-.30)/.70)
  swing=mix(air,swing,ease((u-.77)/.23))
  }
  players[i](a.x,swing,a.hand,a.run,a.step,ball.position.x,ball.position.z,a.dir,a.forward,a.lift)
  }
+}
+function drawChargeArc(ms){
+ const [x,y]=project(actors[0].x,.03,12.92-actors[0].forward)
+ const r=Math.min(W()*.067,H()*.077)+(H()<440?8:11)
+ const angle=u=>pi*(.04+.92*u)
+ pen.save();pen.translate(x,y);pen.scale(1,H()<440?.45:.52)
+ pen.lineCap='round'
+ pen.lineWidth=11;pen.strokeStyle='#051832cc'
+ pen.beginPath();pen.arc(0,0,r,angle(0),angle(1));pen.stroke()
+ pen.lineWidth=7;pen.strokeStyle=powerColors[powerBand(ms)]
+ pen.beginPath();pen.arc(0,0,r,angle(0),angle(clamp(ms/800)));pen.stroke()
+ pen.lineWidth=2;pen.strokeStyle='#031328'
+ for(const u of [.3,.7,.9]){
+   const a=angle(u),dx=Math.cos(a),dy=Math.sin(a)
+   pen.beginPath();pen.moveTo(dx*(r-5),dy*(r-5));pen.lineTo(dx*(r+5),dy*(r+5));pen.stroke()
+ }
+ pen.restore()
+}
+function drawLineCall(){
+ const [x,y]=project(bounce.x,.02,bounce.z)
+ const [u,v]=project(-5.485,.02,-11.84),[w,h]=project(5.485,.02,-11.84)
+ pen.save()
+ pen.lineWidth=3;pen.strokeStyle='#ff5047'
+ pen.shadowColor='#591125';pen.shadowBlur=5
+ pen.beginPath();pen.moveTo(u,v);pen.lineTo(w,h);pen.stroke()
+ const size=Math.min(16,Math.max(5,W()*.013),Math.max(5,(v-y)*1.25))
+ pen.translate(x,y);pen.scale(1,.56)
+ circle(0,0,size,'#ff312c88','#fff',2)
+ circle(0,0,size+3,'#0000','#ff584f',2)
+ circle(0,0,3,'#fff')
+ pen.restore()
 }
 function overlays(){
  pen.clearRect(0,0,W(),H())
@@ -2397,13 +2615,15 @@ function overlays(){
  circle(x,y,r,gold?'#ffb317':'#edff45',gold?'#fff3ab':'#738533',.85)
  circle(x-r*.26,y-r*.33,r*.34,'#ffffbb');pen.restore()
  }
+ if(phase==='out'){drawLineCall();return}
  if(bounce&&time-bounce.at<.28){
  let u=(time-bounce.at)/.28,[x,y]=project(bounce.x,.06,bounce.z)
  pen.save();pen.globalAlpha=1-u;pen.translate(x,y);pen.scale(1,.41)
  circle(0,0,8+22*u,null,gold?golden:'white',2.6);pen.restore()
  }
  if(demo())return
- if(phase==='receive'&&flight.bounced&&!flight.input){
+ if(press&&press.ms>=150)drawChargeArc(press.ms)
+ if(phase==='receive'&&flight.bounced&&(!flight.input||press)){
  let [x,y]=project(actors[0].x,.03,12.92-actors[0].forward),u=clamp((time-flight.started-flight.pre)/flight.post)
  pen.save();pen.translate(x,y);pen.scale(1,.38);pen.lineWidth=3;pen.strokeStyle=lemon
  let rr=Math.min(W()*.067,H()*.077)
@@ -2427,7 +2647,10 @@ function tick(dt){
    me.run=Math.max(me.run,clamp(Math.abs(p.to-p.from)/p.seconds*.33)*Math.sin(pi*t))
    if(t>=1)me.forwardPath=null
  }
- advance();pose()
+ const stamp=lastFrame||time*1000
+ advance(stamp)
+ if(press)refreshCharge(stamp)
+ pose()
 }
 function frame(now){
  let dt=lastFrame?Math.min(.085,(now-lastFrame)/1000):0;lastFrame=now
