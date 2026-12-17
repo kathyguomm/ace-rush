@@ -227,7 +227,7 @@
   "master": "大师",
   "autoRun": "自动跑位",
   "tiltRun": "倾斜跑位",
-  "tiltReady": "手机往哪边倾，球员就往哪边跑。球弹起后，轻点或松手击球。",
+  "tiltReady": "朝来球方向轻倾，球员到位会自动减速。看到 ✓ 就能接，球弹起后轻点或松手。",
   "holdSteady": "用舒服的姿势握住手机，保持一秒。",
   "calibration": "校准中立位置",
   "tiltReadyTitle": "试试左右倾斜",
@@ -249,7 +249,8 @@
   "moveLeft": "向左倾",
   "moveRight": "向右倾",
   "inReach": "已到位",
-  "masterGuide": "系统帮跑 70%，倾斜补足剩下的距离。到位后扶正，回球后自动回中。",
+  "masterGuide": "系统帮跑 70%。朝来球轻倾，到位自动刹车。绿勾可正常回击，橙勾可跨步救球。正反手自动切换，击球后扶正回中。",
   "copyChallenge": "复制挑战链接",
-  "insecure": "请通过 HTTPS 游戏链接开启手机感应。"
+  "insecure": "请通过 HTTPS 游戏链接开启手机感应。",
+  "stretchSave": "跨步可接"
 }

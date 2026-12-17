@@ -3,7 +3,10 @@ import assert from 'node:assert/strict'
 import { fakeBrowser, fakeCourt } from './environment.js'
 import { tilt, velocity, lateral, isPhone } from '../src/input/Tilt.js'
 import {
-  contactSide,
+  updateStroke,
+  moveMaster,
+  maxReach,
+  approachSide,
   approach,
   track,
   masterDelivery,
@@ -50,18 +53,17 @@ test('Telephones only, screen-relative axes, dead zone and maximum velocity', ()
 })
 test('4m left and right, exact 2.8m cap and 1.2m correction, reversal and no drift', () => {
   for (const dir of [-1, 1]) {
-    const lane = approach(0, dir * 4, 1.8),
-      actor = { x: 0, step: 0, run: 0 }
+    const actor = { x: -dir, step: 0, run: 0 }
+    const lane = approach(actor.x, dir * (3 + reach), 1.8)
     for (let i = 1; i <= 90; i++) track(actor, lane, i / 100, 0.01, 0)
-    near(actor.x, dir * 2.8)
+    near(actor.x, dir * 1.8)
     assert(distanceOff(actor.x, lane) > 0)
     track(actor, lane, 1, 0.1, -dir)
     track(actor, lane, 1.1, 0.1, dir)
-    for (let i = 0; i < 10; i++)
-      track(actor, lane, 1.1 + 0.05 * i, 0.05, i % 2 ? (dir * 1.2) / (speed * 0.25 * 2) : 0)
-    near(actor.x, dir * 3.4)
-    track(actor, lane, 1.8, 0.2, (dir * 0.6) / (speed * 0.2))
-    near(actor.x, dir * 4)
+    near(actor.x, dir * 1.8)
+    // Alternate tilt and neutral, without generating any additional assist.
+    for (let i = 111; i <= 180; i++) track(actor, lane, i / 100, 0.01, i % 7 === 0 ? 0 : dir)
+    near(actor.x, dir * 3)
     near(lane.spent, dir * 2.8)
     near(distanceOff(actor.x, lane), 0)
   }
@@ -72,7 +74,7 @@ test('Fast changes of direction stay reachable, first bounce inside singles', ()
       for (const d of [-4, 4, -1, 1]) {
         const x = i / 10
         const { pre, post, target } = masterDelivery(x, from, 35, d, 0.85, 0.207, 0.83)
-        const goal = target - contactSide(x, target) * reach
+        const goal = target - approachSide(x, target) * reach
         assert(Math.abs(goal) <= sideline + 1e-8)
         assert((pre + post - 0.36) * speed + 1e-7 >= Math.abs(goal - x) * (1 - assist))
         assert(Math.abs(from + ((target - from) * pre) / (pre + 0.83 * post)) <= 4.081)
@@ -179,7 +181,7 @@ test('Same stance at contact keeps shot, grade and points independent of tilt', 
     shoot(dir)
     until(() => match.time - f.started >= f.duration - 0.01)
     const dt = f.duration - (match.time - f.started)
-    match.actors[0].x = -dir * dt * speed
+    match.actors[0].x = 0 // Planted: a last-frame tilt must not move the player.
     tilt.steer = dir
     tick(dt + 1e-7)
     const next = match.flight
@@ -188,4 +190,88 @@ test('Same stance at contact keeps shot, grade and points independent of tilt', 
     return [next.x1, next.quality, match.score]
   }
   assert.deepEqual(play(-1), play(1))
+})
+
+test('Early tilt, full hold, late correction, reversing and no tilt on the same wide ball', () => {
+  for (const hz of [20, 30, 60, 120])
+    for (const dir of [-1, 1]) {
+      function run(steer) {
+        const actor = { x: 0, step: 0, run: 0 },
+          lane = approach(0, dir * 4.04, 1.7)
+        for (let i = 1; i <= 1.7 * hz; i++) track(actor, lane, i / hz, 1 / hz, dir * steer(i / hz))
+        return { x: actor.x * dir, miss: distanceOff(actor.x, lane) }
+      }
+      assert(run(() => 0).miss > 0)
+      assert(run(() => -1).miss > 0)
+      for (const curve of [
+        (t) => (t < 0.4 ? 0.6 : 0),
+        () => 1,
+        () => 0.4,
+        (t) => (t < 1.35 ? 0 : 0.55),
+        (t) => (t < 0.28 ? -1 : 1),
+        (t) => (t < 0.65 ? 1 : 0.15),
+      ]) {
+        const r = run(curve)
+        assert.equal(r.miss, 0)
+        assert(r.x <= 3.55, 'Overshot the optimal stance by more than a normal swing')
+      }
+    }
+})
+
+test('Leveling and deliberately leaning again permits crossing. The racket follows the new side.', () => {
+  for (const dir of [-1, 1]) {
+    const actor = { x: 0, step: 0, run: 0, hand: dir }
+    const lane = approach(0, dir * 2, 1.7)
+    for (let i = 1; i <= 170; i++) {
+      track(actor, lane, i / 100, 0.01, i < 55 || i > 70 ? dir : 0)
+      updateStroke(actor, lane, i === 170)
+    }
+    assert(actor.x * dir > 2)
+    assert.equal(actor.hand, -dir)
+    assert.equal(distanceOff(actor.x, lane), 0)
+    near(actor.x + actor.hand * reach + actor.adjust, lane.target)
+  }
+})
+
+test('Contact chooses either stroke after release, including body shots, reaches and misses', () => {
+  for (const target of [-1.9, 1.9])
+    for (const side of [-1, 1])
+      for (const distance of [0.02, reach, reach + 0.69, maxReach - 0.0001, maxReach + 0.01]) {
+        start()
+        until(() => match.phase === 'receive' && match.flight.bounced)
+        const f = match.flight,
+          me = match.actors[0]
+        f.x1 = target
+        f.lane = approach(target + side * reach, target, f.duration)
+        shoot()
+        const before = match.score
+        until(() => match.time - f.started >= f.duration - 0.01)
+        me.x = target - side * distance
+        me.hand = -side
+        tick(0.012)
+        assert.equal(me.hand, side)
+        if (distance > maxReach) {
+          assert.equal(match.phase, 'miss')
+          assert.equal(match.missAdvice, side === 1 ? 'leanRight' : 'leanLeft')
+          assert.equal(match.score, before)
+        } else {
+          assert.equal(match.phase, 'return')
+          near(me.x + me.hand * reach + me.adjust, match.flight.x0)
+          until(() => match.hits === 1)
+          assert.equal(match.score, 10)
+        }
+      }
+})
+test('Follow-through ignores old lean, then accepts renewed input', () => {
+  const actor = { x: 3, step: 0, run: 0 }
+  const round = { phase: 'return', actors: [actor], time: 0, flight: { started: 0, carry: 1 } }
+  for (let i = 1; i <= 50; i++) {
+    round.time = i * 0.01
+    moveMaster(round, 0.01, 1)
+  }
+  near(actor.x, 3 - 0.5 * 3.25)
+  moveMaster(round, 0.01, 0)
+  const x = actor.x
+  moveMaster(round, 0.01, 1)
+  assert(actor.x > x)
 })

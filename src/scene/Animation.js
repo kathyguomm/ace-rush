@@ -35,7 +35,8 @@ function pose() {
       ball.position.z,
       a.dir,
       a.forward,
-      a.lift
+      a.lift,
+      i === 0 && match.mode === 'master' ? a.adjust : 0
     )
   }
 }

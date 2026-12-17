@@ -227,7 +227,7 @@
   "master": "Master",
   "autoRun": "Auto run",
   "tiltRun": "Tilt to run",
-  "tiltReady": "Tilt to run left or right. Tap or release after the bounce.",
+  "tiltReady": "Tilt toward the ball. Your player brakes automatically. Look for ✓ and tap or release after the bounce.",
   "holdSteady": "Hold your phone still in a comfortable position for one second.",
   "calibration": "Set your resting angle",
   "tiltReadyTitle": "Try tilting both ways",
@@ -249,7 +249,8 @@
   "moveLeft": "Tilt left",
   "moveRight": "Tilt right",
   "inReach": "In reach",
-  "masterGuide": "Auto-run covers 70%. Tilt to cover the rest. Level off to stop and return to center after the shot.",
+  "masterGuide": "Auto-run covers 70%. Tilt toward the ball. Green ✓ means in reach, orange ✓ means a stretch. Your player brakes and switches strokes automatically. Level off after the shot.",
   "copyChallenge": "Copy challenge link",
-  "insecure": "Use the HTTPS game link to enable motion."
+  "insecure": "Use the HTTPS game link to enable motion.",
+  "stretchSave": "Stretch"
 }

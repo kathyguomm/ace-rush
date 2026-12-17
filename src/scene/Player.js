@@ -407,11 +407,13 @@ function player(s, skin, shirt, shorts, accent) {
     oval(hand, skin, -d * 0.02, 0.017, -0.03, 0.029, 0.013, 0.014)
     let joint = oval(g, skin, 0, 0, 0, 0.043, 0.045, 0.044)
     shoe.name = 'tennis shoe'
-    limbs.push((H, top, grip, sw, side, run, phase, twist, dir, time) => {
+    limbs.push((H, top, grip, sw, side, run, phase, twist, dir, time, offset) => {
       let gait = phase + (d > 0 ? 0 : pi),
         plant = Math.max(0, Math.sin(gait))
       let foot = P(
-        d * (0.317 + 0.081 * sw) - dir * run * 0.24 * Math.cos(gait),
+        d * (0.317 + 0.081 * sw) +
+          (d * offset > 0 ? 0.62 : 0.11) * offset -
+          dir * run * 0.24 * Math.cos(gait),
         0.096 + plant * run * 0.173,
         0.055 + d * side * 0.148 * sw + 0.068 * d + 0.067 * run * Math.sin(gait)
       )
@@ -463,7 +465,9 @@ function player(s, skin, shirt, shorts, accent) {
     )(P(0.484 - 0.185 * v, 0.139 * q, 0), P(0.484 + 0.185 * v, 0.139 * q, 0))
   }
   let stroke = 0
-  return (x, time, side, run, phase, bx, bz, dir, forward = 0, liftAtContact = 0) => {
+  return (x, time, side, run, phase, bx, bz, dir, forward = 0, liftAtContact = 0, adjust = 0) => {
+    // Step toward a wide ball or make space for a body shot, then recover on follow-through.
+    const offset = adjust * (1 - ease(Math.abs(time) / 0.28))
     stroke = 1 - ease((Math.abs(time) - 0.34) / 0.45)
     let sw = Math.exp(-((time / 0.34) ** 2)),
       turn = ease((time + 0.32) / 0.62)
@@ -475,15 +479,19 @@ function player(s, skin, shirt, shorts, accent) {
     let load = Math.exp(-(((time + 0.14) / 0.28) ** 2)),
       transfer = side * (0.09 - 0.18 * turn) * stroke
     let H = P(
-      transfer + 0.02 * run * Math.sin(phase),
-      0.867 - 0.072 * load + 0.043 * run * Math.abs(Math.sin(phase)) + 0.039 * sw,
+      transfer + offset * 0.46 + 0.02 * run * Math.sin(phase),
+      0.867 -
+        Math.abs(offset) * 0.15 -
+        0.072 * load +
+        0.043 * run * Math.abs(Math.sin(phase)) +
+        0.039 * sw,
       0.075
     )
     let twist =
       side * mix(-1.04, 0.86, turn) * stroke +
       0.14 * run * Math.sin(phase) +
       (side < 0 ? 0.94 : 0.06) * sw
-    let lean = side * (side < 0 ? 0.209 : 0.114) * sw + 0.06 * dir * run
+    let lean = offset * 0.2 + side * (side < 0 ? 0.209 : 0.114) * sw + 0.06 * dir * run
     let along = P(lean, 0.514, -0.208 + 0.063 * turn * stroke).normalize()
     let top = H.clone().addScaledVector(along, 0.508)
     pelvis.position.copy(H)
@@ -496,6 +504,7 @@ function player(s, skin, shirt, shorts, accent) {
     h.rotation.x = -0.115 - 0.18 * sw
     neck(top, h.position)
     let grip = P(side * (0.56 * Math.cos(swing * 0.72)), 1.01 + lift, -0.52 - 0.136 * Math.sin(swing))
+    grip.x += offset
     grip.y += liftAtContact * sw
     grip.lerp(P(0.04, 1.136, -0.565), 1 - stroke)
     rac.position.copy(grip)
@@ -505,7 +514,7 @@ function player(s, skin, shirt, shorts, accent) {
       mix(0.79, lift * 1.25, stroke),
       'YXZ'
     )
-    for (let pose of limbs) pose(H, top, grip, sw, side, run, phase, twist, dir, time)
+    for (let pose of limbs) pose(H, top, grip, sw, side, run, phase, twist, dir, time, offset)
   }
 }
 players.push(

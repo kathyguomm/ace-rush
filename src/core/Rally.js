@@ -42,6 +42,7 @@ function feed(initial, changed = false) {
         step: 0,
         dir: 1,
         hand: 1,
+        adjust: 0,
         swung: -5,
         path: null,
       })
@@ -96,6 +97,7 @@ function playerStrike() {
   const plan = returnPlan(q, choice.band || 0)
   shootBall(false, f.x1, direction * width, plan.pre, plan.post, q, plan)
   match.flight.shot = choice
+  if (match.mode === 'master') match.flight.carry = Math.sign(tilt.steer)
 }
 
 function callOut(f) {
@@ -196,7 +198,7 @@ function advance(stamp) {
       match.missReason = tr(held ? 'notReleased' : f.practice ? 'missed' : 'late')
       if (match.gap) {
         match.missReason = tr('footMiss')
-        match.missAdvice = actor.x < f.lane.goal ? 'leanRight' : 'leanLeft'
+        match.missAdvice = actor.x < f.lane.target ? 'leanRight' : 'leanLeft'
       } else if (master && !held) match.missAdvice = 'tapAfter'
       tell(
         match.missAdvice ? tr(match.missAdvice, Math.max(0.1, match.gap).toFixed(1)) : match.missReason
