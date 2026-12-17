@@ -224,6 +224,31 @@ html,body{overscroll-behavior:none}button{touch-action:manipulation}#touch{-webk
  #intro{font-size:11px}
  #explore{font-size:11px;gap:6px}
 }
+#shareLine{display:flex;gap:8px;align-items:center;pointer-events:auto;cursor:pointer;color:#d6e7ff;font-size:13px;padding:6px 0;line-height:20px}
+#namebox input{width:108px}
+#shareLine input{width:17px;height:17px;margin:0;accent-color:var(--lime)}
+#explore{margin-top:5px}
+#boardControls{display:flex;background:#041c3f;border-radius:12px;padding:4px;margin:0 0 12px;gap:2px}
+#boardControls button{flex:1;min-height:40px;padding:0 4px;color:#d6e7ff;font-size:14px;white-space:nowrap;border-radius:9px}
+#boardControls button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+#boardControls button:disabled{opacity:.5}
+#sharedStatus{font-size:15px;font-weight:bold;margin:8px 0;color:var(--lime)}
+#sharedStatus:empty{display:none}
+.row{grid-template-columns:minmax(36px,auto) 1fr auto;column-gap:6px}
+.row.outside{margin-top:14px}
+#rows:empty{margin:0}
+@media(max-height:570px) and (orientation:landscape){
+ #shareLine{padding:2px 0;font-size:12px}
+ #landing #explore{margin-top:1px}
+ #landing h1{display:flex;gap:.15em}
+ #landing p{margin-bottom:5px}
+ #landing #namebox{margin-top:6px}
+}
+@media(max-height:360px) and (orientation:landscape){
+ #landing #recent{display:none}
+ #landing #explore{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}
+}
+@media(max-width:370px){#boardControls button{font-size:12px}#namebox input{width:102px}#namebox{gap:4px}}
 </style><meta name="theme-color" content="#051832"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
 <div id="load">正在准备球场…</div>
 <div id="wash"></div><canvas id="fx"></canvas>
@@ -235,14 +260,14 @@ html,body{overscroll-behavior:none}button{touch-action:manipulation}#touch{-webk
 <section id="landing"><h1>ACE<span>RUSH</span></h1><h2 data-copy="challenge"></h2>
 <p id="intro"></p>
 <div class="action"><button class="cta" id="start"><span data-copy="start"></span><svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><div id="pb"><span data-copy="best"></span><b id="record">0</b></div></div>
-<div id="namebox"><label for="name" data-copy="name"></label><input id="name" maxlength="12" autocomplete="off" placeholder="玩家 1"><button type="button" id="rules" data-copy="rules"></button></div><div id="explore"><button id="tourBtn"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.7"/><path d="M12 4v4m-3-3 3 3 3-3M12 16v4"/></svg><span data-copy="tour"></span></button><span id="recent"></span></div></section>
+<div id="namebox"><label for="name" data-copy="name"></label><input id="name" maxlength="12" autocomplete="off" placeholder="玩家 1"><button type="button" id="rules" data-copy="rules"></button></div><label id="shareLine"><input type="checkbox" id="shareScore" checked><span data-copy="publishing"></span></label><div id="explore"><button id="tourBtn"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.7"/><path d="M12 4v4m-3-3 3 3 3-3M12 16v4"/></svg><span data-copy="tour"></span></button><span id="recent"></span></div></section>
 <section id="tourPanel" hidden>
  <div id="arenaBar"><button id="roof"></button><button id="light"></button><button id="spin"></button><button id="freeze"></button><button id="clear"></button></div>
  <div id="tourFoot"><div data-copy="gesture"></div><div id="views"></div></div>
 </section>
 <section id="hud" hidden><div id="points"><strong id="total">0</strong><span data-copy="best"></span>　<span id="best">0</span></div><div id="clock"></div>
 <div id="combo"><b id="multi">×1</b><span id="streak">0 连中</span></div><div id="tip">准备接球</div><div id="next"><div id="dots"><i></i><i></i><i></i><i></i><i></i></div><span id="gold"></span></div></section>
-<div id="modal" hidden><article role="dialog" aria-modal="true" aria-labelledby="title"><button id="exit" aria-label="关闭">×</button><div class="mini" id="kicker"></div><h2 id="title"></h2><div id="result" hidden></div><div id="stats" hidden></div><div id="summary"></div><div id="rows" hidden></div><button class="cta" id="primary"></button><div><button class="link" id="secondary"></button><button class="link" id="home" data-copy="home"></button></div></article></div>
+<div id="modal" hidden><article role="dialog" aria-modal="true" aria-labelledby="title"><button id="exit" aria-label="关闭">×</button><div class="mini" id="kicker"></div><h2 id="title"></h2><div id="result" hidden></div><div id="stats" hidden></div><div id="boardControls" hidden><button data-copy="publicTab" id="allTab"></button><button data-copy="deviceTab" id="localTab"></button><button data-copy="reloadBoard" id="refreshBoard"></button></div><div id="sharedStatus" role="status" hidden></div><div id="summary" aria-live="polite"></div><div id="rows" hidden></div><button class="cta" id="primary"></button><div><button class="link" id="secondary"></button><button class="link" id="home" data-copy="home"></button></div></article></div>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
@@ -1006,6 +1031,17 @@ const languages=['zh-CN','en','ja']
 let locale=0
 try{locale=Math.max(0,languages.indexOf(localStorage.getItem('ace-language')))}catch{}
 const words={
+ global:['共享排行榜','Global leaderboard','総合ランキング'],publicTab:['共享榜','Global','総合'],deviceTab:['本机榜','On device','端末内'],
+ publishing:['公开昵称和最佳成绩','Share nickname and best score','名前と最高得点を公開'],
+ info:['每位玩家只取最高分，同分看连回次数。','One best per player. More returns break ties.','自己ベストのみ掲載。同点の場合は連続返球数順。'],
+ waiting:['正在读取共享榜…','Loading scores…','ランキングを取得中…'],
+ syncing:['正在提交成绩…','Posting score…','スコア送信中…'],
+ sharedRank:['共享榜第 {0} 名 · 最佳 {1} 分','Global #{0} · Best {1}','総合 {0} 位 · 最高 {1} 点'],
+ offline:['未能连接共享榜，可查看本机榜。','Could not connect. Device scores are available.','接続できません。端末内の記録をご覧ください。'],
+ notSent:['本局未同步，成绩仅保存在本机。','Not synced. Saved on this device only.','同期できませんでした。端末内にのみ保存しました。'],
+ localOnly:['本局仅记录在本机','Saved on this device only','端末内にのみ保存しました'],
+ reloadBoard:['刷新','Refresh','更新'],tie:['同分同连回时，先达成者在前。','Earlier scores win exact ties.','得点も返球数も同じ場合は先着順です。'],
+
  language:['语言','Language','言語'],
  name:['昵称','Name','名前'],guest:['玩家 1','Player 1','プレイヤー1'],
  start:['上场接球','Play','対戦する'],challenge:['AI 对打挑战','Rally challenge','AI ラリーチャレンジ'],
@@ -1046,7 +1082,7 @@ const words={
  gesture:['拖动旋转 · 双指或滚轮缩放','Drag to rotate · Pinch or scroll to zoom','ドラッグで回転 · ピンチやスクロールでズーム']
 }
 const tr=(k,...args)=>words[k][locale].replace(/\{(\d+)\}/g,(_,i)=>args[i])
-const playerName=v=>v==='玩家 1'?tr('guest'):v
+const playerName=v=>displayName(v)
 const tapLayout=matchMedia('(pointer:coarse), (max-width:760px), (max-height:540px)')
 function showControlsHint(){
  $('intro').innerHTML=tr(tapLayout.matches?'tapIntro':'intro')
@@ -1061,7 +1097,7 @@ function translate(){
  $('lang').value=languages[locale];$('lang').setAttribute('aria-label',tr('language'))
  document.querySelectorAll('[data-copy]').forEach(e=>e.textContent=tr(e.dataset.copy))
  showControlsHint()
- $('name').placeholder=tr('guest')
+ $('name').placeholder=alias
  $('pause').setAttribute('aria-label',tr('pause'));$('exit').setAttribute('aria-label',tr('close'))
  soundIcon();refreshRecord();tourLabels()
 }
@@ -1176,10 +1212,12 @@ function finish(){
  scores=scores.slice(0,10)
  bests['@'+currentName]=Math.max(score,before)
  }
- saveData();result()
+ saveData();if(hits&&matchUpload)sendMatch(matchUpload);result()
 }
 function dialog(which,title,sub,summary,main,fn,second='',fn2=null){
  view=which
+ $('boardControls').hidden=which!=='rank'
+ $('sharedStatus').hidden=which!=='end'
  $('modal').hidden=false;$('title').textContent=title;$('kicker').textContent=sub
  $('result').hidden=$('stats').hidden=which!=='end'
  $('rows').hidden=which!=='rank';$('home').hidden=state==='home'||which==='rank'
@@ -1190,27 +1228,106 @@ function dialog(which,title,sub,summary,main,fn,second='',fn2=null){
  $('primary').focus({preventScroll:true})
 }
 function result(){
- let rank=scores.findIndex(v=>v.id===latest)+1
- let details=rank?tr('rank',rank):''
+ $('sharedStatus').textContent=hits?(matchUpload?.message||tr('localOnly')):''
+ let details=''
  if(before>score)details+=(details?' · ':'')+tr('behind',fmt(before-score))
  if(!hits)details=tr('retryHint')
  if(winners)details+=(details?' · ':'')+tr('winners',winners)
- details+='<br>'+report()
+ details+=(details?'<br>':'')+report()
  if(!persist)details+='<br>'+tr('temporary')
  dialog('end',tr(score>before?'newBest':hits?'end':'again'),playerName(currentName)+'　/　'+missReason,details,tr('replay'),startRound,tr('board'),rankings)
  $('result').textContent=fmt(score)
  $('stats').innerHTML=[['returns',hits],['perfects',perfects],['best',fmt(Math.max(before,score))]].map(([label,n])=>'<div>'+tr(label)+'<b>'+n+'</b></div>').join('')
 }
-function rankings(){
- dialog('rank',tr('local'),'ACE RUSH　/　TOP 10',tr(scores.length?'boardInfo':'noScores'),tr(state==='end'?'backResult':'home'),closeDialog)
- $('rows').replaceChildren()
- scores.forEach((v,i)=>{
- let el=document.createElement('div');el.className='row'+(v.id===latest?' mine':'')
- for(let [tag,t] of [['b',String(i+1).padStart(2,'0')],['span',playerName(v.name)+' · '+tr('streak',v.hits)],['span',fmt(v.score)]]){
- let e=document.createElement(tag);e.textContent=t;el.append(e)
+const boardURL='https://ace-rush-scores-kathyguomm.j7yzmpwrph.chatgpt.site/api/rally'
+function makeKey(){return Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('')}
+let playerKey=makeKey(),knownProfile=''
+try{
+ const saved=localStorage.getItem(gameId+'-player')
+ if(saved&&/^[a-f0-9]{64}$/.test(saved))playerKey=saved
+ else localStorage.setItem(gameId+'-player',playerKey)
+ knownProfile=localStorage.getItem(gameId+'-lastShared')||''
+ $('shareScore').checked=localStorage.getItem(gameId+'-sharing')!=='off'
+}catch{}
+$('shareScore').onchange=()=>{try{localStorage.setItem(gameId+'-sharing',$('shareScore').checked?'on':'off')}catch{}}
+const guestAlias='ACE-'+makeKey().slice(0,5).toUpperCase()
+let alias=guestAlias
+try{alias=localStorage.getItem(gameId+'-alias')||guestAlias;localStorage.setItem(gameId+'-alias',alias)}catch{}
+function displayName(name){return name==='玩家 1'?alias:name}
+async function askBoard(payload){
+ const controller=new AbortController()
+ const timer=setTimeout(()=>controller.abort(),8500)
+ try{
+ const response=await fetch(boardURL,{method:payload?'POST':'GET',body:payload?JSON.stringify({...payload,key:playerKey}):undefined,signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})
+ if(!response.ok)throw Error('board '+response.status)
+ const data=await response.json()
+ if(payload?.op==='start'? !data.ticket:!Array.isArray(data.top))throw Error('bad response')
+ return data
+ }finally{clearTimeout(timer)}
+}
+let matchUpload=null,boardRequest=0,deviceView=false
+function openMatch(){
+ const name=displayName(currentName)
+ matchUpload=$('shareScore').checked?{name,shots:[],ticket:askBoard({op:'start',name}).then(r=>r.ticket).catch(()=>null),message:''}:null
+}
+async function sendMatch(match){
+ match.message=tr('syncing')
+ try{
+ const ticket=await match.ticket
+ if(!ticket)throw Error('offline')
+ const data=await askBoard({op:'finish',name:match.name,ticket,shots:match.shots.join('')})
+ if(!data.me)throw Error('no rank')
+ match.message=tr('sharedRank',data.me.rank,fmt(data.me.score))
+ knownProfile=match.name
+ try{localStorage.setItem(gameId+'-lastShared',match.name)}catch{}
+ }catch{match.message=tr('notSent')}
+ if(matchUpload===match&&state==='end'){
+ if(view==='end')$('sharedStatus').textContent=match.message
+ if(view==='rank'&&!deviceView)loadBoard()
  }
- $('rows').append(el)
+}
+function showRows(list,own){
+ const container=$('rows')
+ container.replaceChildren()
+ const entries=list.slice()
+ if(own&&own.rank>list.length)entries.push(own)
+ entries.forEach((v,i)=>{
+ const el=document.createElement('div')
+ el.className='row'+((deviceView?v.id===latest:v.mine)?' mine':'')+(i===list.length?' outside':'')
+ const label=deviceView?playerName(v.name):v.name
+ for(const [tag,t] of [['b',String(v.rank||i+1).padStart(2,'0')],['span',label+' · '+tr('streak',v.hits)],['span',fmt(v.score)]]){
+ const e=document.createElement(tag);e.textContent=t;el.append(e)
+ }
+ container.append(el)
  })
+}
+async function loadBoard(local=false){
+ const serial=++boardRequest
+ deviceView=local
+ $('localTab').setAttribute('aria-pressed',String(local))
+ $('allTab').setAttribute('aria-pressed',String(!local))
+ $('refreshBoard').hidden=local
+ $('refreshBoard').disabled=!local
+ $('title').textContent=tr(local?'local':'global')
+ $('summary').textContent=tr(local?(scores.length?'boardInfo':'noScores'):'waiting')
+ $('rows').replaceChildren()
+ if(local){showRows(scores);return}
+ const name=displayName(nick())
+ try{
+ const data=await askBoard(knownProfile===name?{op:'board',name}:null)
+ if(serial!==boardRequest||view!=='rank')return
+ $('summary').textContent=tr(data.top.length?'info':'noScores')
+ showRows(data.top,data.me)
+ }catch{
+ if(serial===boardRequest&&view==='rank')$('summary').textContent=tr('offline')
+ }finally{if(serial===boardRequest)$('refreshBoard').disabled=false}
+}
+$('allTab').onclick=()=>loadBoard()
+$('localTab').onclick=()=>loadBoard(true)
+$('refreshBoard').onclick=()=>loadBoard()
+function rankings(){
+ dialog('rank',tr('global'),'ACE RUSH　/　TOP 10','',tr(state==='end'?'backResult':'home'),closeDialog)
+ loadBoard()
 }
 function rules(){
  const rule=(label,desc)=>'<div class="rule">'+tr(label)+'<strong>'+desc+'</strong></div>'
@@ -1235,7 +1352,7 @@ $('touch').onpointerdown=e=>{
 }
 $('modal').onclick=e=>{if(e.target===$('modal')&&view==='end')startRound()}
 addEventListener('keydown',e=>{
- if(e.isComposing||e.target===$('lang'))return
+ if(e.isComposing||e.target===$('lang')||e.target===$('shareScore'))return
  if(state==='tour'){if(e.key==='Escape')leaveTour();return}
  if(e.target.tagName==='BUTTON'&&e.code==='Space'&&!play)return
  if(e.target===$('name')){if(e.key==='Enter'){e.preventDefault();startRound()}return}
@@ -1304,7 +1421,7 @@ function goHome(){
 }
 function startRound(){
  document.activeElement?.blur()
- currentName=nick();loadSkill();before=record();state='match';play=true;resetGame();hud();toggleBase(false)
+ currentName=nick();loadSkill();before=record();state='match';play=true;resetGame();openMatch();hud();toggleBase(false)
 }
 // A shot travels from racket to bounce and from bounce to the opposite racket.
 // Friction reduces horizontal velocity after the bounce.
@@ -1366,6 +1483,7 @@ function playerStrike(){
  const gold=hits%5===4,mult=1+Math.min(4,Math.floor(hits/3))
  const value=[10,15,20][q]*mult*(gold?2:1)
  if(!demo()){
+ if(matchUpload)matchUpload.shots.push(q)
  sample(true,q===2);score+=value;hits++;if(q===2)perfects++
  notice={at:time,word:(gold?'×2 · ':'')+tr(['normal','good','perfect'][q]),value}
  note(q===2?830:535)
@@ -1415,6 +1533,7 @@ function advance(){
  note(164);note(106,.12)
  }
  }else if(f.beaten){
+ if(matchUpload)matchUpload.shots[hits-1]+=3
  winners++;score+=30;phase='winner';phaseStart=time;hud()
  notice={at:time,word:tr('winner'),value:30};tell(tr('win'));note(780);note(1040,.11)
  }else aiStrike()
