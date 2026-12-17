@@ -1,7 +1,6 @@
 import { displayName, askBoard, measure } from './API.js'
 import { profile, challenge, match } from '../core/State.js'
-import { $, fmt } from '../ui/dom.js'
-import { tr } from './i18n.js'
+import { $ } from '../ui/dom.js'
 import { gameId } from './Profile.js'
 
 function openMatch(local) {
@@ -17,12 +16,11 @@ function openMatch(local) {
           ticket: askBoard({ op: 'start', name, gameMode })
             .then((r) => r.ticket)
             .catch(() => null),
-          message: '',
+          status: 'syncing',
         }
       : null
 }
 async function sendMatch(match) {
-  match.message = tr('syncing')
   try {
     let data
     if (match.shots.length) {
@@ -41,10 +39,11 @@ async function sendMatch(match) {
         localStorage.setItem(gameId + '-lastShared', match.name)
       } catch {}
     } else data = await askBoard({ op: 'board', gameMode: match.gameMode, name: match.name })
+    if (data.me && (!Number.isSafeInteger(data.me.rank) || data.me.rank < 1)) throw Error('bad rank')
     match.me = data.me
-    match.message = data.me ? tr('sharedRank', data.me.rank, fmt(data.me.score)) : tr('needBest')
+    match.status = data.me ? 'ranked' : 'unranked'
   } catch {
-    match.message = tr('notSent')
+    match.status = 'notSent'
   }
   if (match.shots.length) measure(match.mode, match.me ? 'sync' : 'fail', match.gameMode)
 }

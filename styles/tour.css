@@ -332,15 +332,6 @@
 #boardControls button:disabled {
   opacity: 0.5;
 }
-#sharedStatus {
-  font-size: 15px;
-  font-weight: bold;
-  margin: 8px 0;
-  color: var(--lime);
-}
-#sharedStatus:empty {
-  display: none;
-}
 .row {
   grid-template-columns: minmax(36px, auto) 1fr auto;
   column-gap: 6px;

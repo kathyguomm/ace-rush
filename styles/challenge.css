@@ -100,15 +100,11 @@
   overflow-wrap: anywhere;
   margin: 6px auto;
 }
-#challengeActions:has(#inviteFriend[hidden]) {
-  display: none;
-}
 #shareHint {
   font-size: 13px;
   color: #d6e7ff;
   margin: 4px 0;
 }
-#inviteFriend,
 #myLinks,
 #copyLink {
   width: 100%;
@@ -117,10 +113,6 @@
   border-radius: 10px;
   color: var(--lime);
   font-size: 16px;
-}
-#inviteFriend:disabled {
-  opacity: 0.54;
-  cursor: default;
 }
 #myLinks {
   font-size: 14px;
@@ -208,11 +200,8 @@
   color: var(--lime);
   padding: 8px 0;
 }
-article:has(#challengeActions:not([hidden])) {
+[data-view='details'] article {
   padding: 18px 24px;
-}
-#challengeActions ~ div .link {
-  padding-top: 9px;
 }
 @media (orientation: portrait) {
   #incoming {
@@ -290,7 +279,7 @@ article:has(#challengeActions:not([hidden])) {
   }
 }
 @media (max-height: 740px) {
-  #modal article:has(#challengeActions:not([hidden])) {
+  [data-view='details'] article {
     padding: 13px 18px;
     max-height: 94dvh;
   }
@@ -302,9 +291,6 @@ article:has(#challengeActions:not([hidden])) {
     margin: 3px auto 6px;
     font-size: 19px;
   }
-  #result {
-    font-size: 40px;
-  }
   #stats {
     margin: 7px 0;
   }
@@ -315,12 +301,9 @@ article:has(#challengeActions:not([hidden])) {
     margin: 9px 0;
     min-height: 40px;
   }
-  #inviteFriend {
-    min-height: 38px;
-  }
 }
 @media (orientation: landscape) and (max-height: 500px) {
-  #modal article:has(#challengeActions:not([hidden])) {
+  [data-view='details'] article {
     width: min(650px, 96vw);
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -330,38 +313,22 @@ article:has(#challengeActions:not([hidden])) {
     min-height: 0;
     align-content: start;
   }
-  #finalPair,
-  #kicker,
-  article #title,
-  #result,
-  #stats,
-  #raceOutcome,
-  #sharedStatus {
+  [data-view='details'] :is(#finalPair, #kicker, #title, #stats, #ledger, #raceOutcome) {
     grid-column: 1;
   }
-  #modal article:has(#challengeActions:not([hidden])) #summary {
+  [data-view='details'] #summary {
     grid-column: 2;
-    grid-row: 1/4;
+    grid-row: 1/5;
+    align-self: center;
     padding: 10px 10px 0;
   }
-  #modal article:has(#challengeActions:not([hidden])) #primary {
+  [data-view='details'] #primary {
     grid-column: 2;
-    grid-row: 4;
+    grid-row: 5;
   }
-  #challengeActions {
+  [data-view='details'] #dialogLinks {
     grid-column: 2;
-    grid-row: 5/7;
-    align-self: center;
-  }
-  #challengeActions ~ div {
-    grid-column: 2;
-    grid-row: 7;
-  }
-  #modal article:has(#challengeActions:not([hidden])) #result {
-    font-size: 33px;
-  }
-  #sharedStatus {
-    font-size: 13px;
+    grid-row: 6;
   }
   #summary {
     line-height: 1.35;
@@ -375,8 +342,5 @@ article:has(#challengeActions:not([hidden])) {
   }
   #shareHint {
     margin: 0 0 3px;
-  }
-  #challengeActions ~ div .link {
-    padding: 6px 6px 2px;
   }
 }

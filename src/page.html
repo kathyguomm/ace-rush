@@ -150,6 +150,7 @@
         <div id="shareTools" hidden>
           <b data-copy="shareBest"></b><strong id="inviteScore"></strong>
           <div id="inviteOwner"></div>
+          <div id="shareHint" hidden></div>
           <p data-copy="privacyRace"></p>
           <button class="cta" id="nativeShare" data-copy="shareNow"></button>
           <button id="copyLink" data-copy="copyRace"></button>
@@ -246,7 +247,19 @@
         </div>
         <div class="mini" id="kicker"></div>
         <h2 id="title"></h2>
-        <div id="result" hidden></div>
+        <div id="finishScore" hidden>
+          <div id="result"></div>
+          <button id="rankLink">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2v1a6 6 0 0 0 5 6m11-7h4v1a6 6 0 0 1-5 6m-5 3v6m-4 0h8"
+              />
+            </svg>
+            <span id="rankLabel"></span>
+            <strong id="sharedStatus" role="status"></strong>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </button>
+        </div>
         <div id="stats" hidden></div>
         <div id="ledger" hidden></div>
         <div class="modeSwitch" id="boardModes" hidden>
@@ -259,18 +272,14 @@
           ><button data-copy="reloadBoard" id="refreshBoard"></button>
         </div>
         <div id="raceOutcome" hidden></div>
-        <div id="sharedStatus" role="status" hidden></div>
         <div id="summary" aria-live="polite"></div>
         <div id="rows" hidden></div>
         <button class="cta" id="primary"></button>
-        <div id="challengeActions" hidden>
-          <div id="shareHint"></div>
-          <button id="inviteFriend" data-copy="invite"></button>
-        </div>
         <button id="myLinks" data-copy="myLinks" hidden></button>
-        <div>
-          <button class="link" id="secondary"></button
-          ><button class="link" id="home" data-copy="home"></button>
+        <div id="dialogLinks">
+          <button class="link" id="secondary"></button>
+          <button class="link" id="inviteFriend" data-copy="invite" hidden></button>
+          <button class="link" id="home" data-copy="home"></button>
         </div>
       </article>
     </div>

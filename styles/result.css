@@ -1,0 +1,100 @@
+/* Keep the score, ranking and replay in one glance, even on short screens. */
+#modal[data-view='end'] article {
+  width: min(390px, calc(100vw - 32px));
+  padding: 34px clamp(18px, 6vw, 30px) 12px;
+  background: radial-gradient(ellipse at top, #104784 0%, #092b56 45%, #061a35 90%);
+}
+#modal[data-view='end'] #title {
+  margin: 0 30px;
+  color: #d6e7ff;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+}
+#modal[data-view='end'] #exit {
+  width: 44px;
+  height: 44px;
+  top: 5px;
+  right: 5px;
+  color: #b7cfe9;
+}
+#finishScore {
+  container-type: inline-size;
+}
+#result {
+  margin: 6px 0 20px;
+  font:
+    italic 900 min(88px, 24vw) / 1.08 Arial,
+    sans-serif;
+  font-size: min(88px, calc(176cqw / var(--digits)));
+  letter-spacing: -0.055em;
+  padding-right: 0.06em;
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+#rankLink {
+  width: 100%;
+  padding: 0 4px;
+  min-height: 62px;
+  border-block: 1px solid #adcdff38;
+  color: #d6e7ff;
+  font-size: clamp(14px, 4vw, 16px);
+  gap: 8px;
+  text-align: left;
+}
+#rankLink svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.8;
+}
+#rankLink.ranked svg:first-child {
+  color: #ffda52;
+}
+#rankLink svg:last-child {
+  width: 16px;
+  color: #abc7e8;
+}
+#sharedStatus {
+  margin-left: auto;
+  font-size: 14px;
+  text-align: right;
+}
+#rankLink.ranked #sharedStatus {
+  font-size: clamp(19px, 6vw, 26px);
+  line-height: 1.2;
+  color: white;
+  font-weight: 900;
+  white-space: nowrap;
+}
+#modal[data-view='end'] #primary {
+  margin: 24px 0 10px;
+  min-height: 52px;
+  font-size: 19px;
+}
+[data-view='end'] #dialogLinks {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+[data-view='end'] .link {
+  padding: 0 8px;
+  min-height: 44px;
+  color: #c0d6ef;
+}
+@media (max-height: 430px) {
+  #modal[data-view='end'] article {
+    padding-block: 15px 4px;
+  }
+  #result {
+    font-size: min(16dvh, calc(176cqw / var(--digits)));
+    margin: 2px 0 9px;
+  }
+  #rankLink {
+    min-height: 48px;
+  }
+  #modal[data-view='end'] #primary {
+    margin: 15px 0 6px;
+    min-height: 44px;
+  }
+}

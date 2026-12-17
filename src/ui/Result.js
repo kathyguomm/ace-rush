@@ -1,4 +1,4 @@
-import { match, profile, challenge } from '../core/State.js'
+import { app, match, profile, challenge } from '../core/State.js'
 import { tr } from '../services/i18n.js'
 import { fmt, $ } from './dom.js'
 import { report } from '../gameplay/Difficulty.js'
@@ -9,6 +9,16 @@ import { rankings } from './Leaderboard.js'
 import { raceResult } from '../social/FriendChase.js'
 
 function result() {
+  dialog('end', tr('rallyScore'), '', '', tr('replay'), startRound, tr('roundDetails'), showDetails)
+  const score = fmt(match.score)
+  $('result').textContent = score
+  $('result').style.setProperty('--digits', Math.max(6, score.length))
+  $('rankLink').onclick = () => rankings(result)
+  $('rankLabel').textContent = tr(match.mode === 'master' ? 'masterRank' : 'casualRank')
+  renderFinish()
+}
+
+function showDetails() {
   let details = match.missAdvice
     ? '<div id="missAdvice">' + tr(match.missAdvice, Math.max(0.1, match.gap).toFixed(1)) + '</div>'
     : ''
@@ -21,16 +31,13 @@ function result() {
   }
   if (!profile.persist) details += '<br>' + tr('temporary')
   dialog(
-    'end',
+    'details',
     tr(match.score > match.before ? 'newBest' : match.hits ? 'end' : 'again'),
     tr(match.mode) + ' · ' + playerName(profile.currentName) + '　/　' + match.missReason,
     details,
-    tr('replay'),
-    startRound,
-    tr('board'),
-    () => rankings(result)
+    tr('backResult'),
+    result
   )
-  $('result').textContent = fmt(match.score)
   $('stats').innerHTML = [
     ['returns', match.hits],
     ['perfects', match.perfects],
@@ -54,22 +61,24 @@ function result() {
       return '<div class="' + key + '">' + tr(key) + '<b>' + (bonus ? '+' : '') + fmt(n) + '</b></div>'
     })
     .join('')
+  $('raceOutcome').hidden = !challenge.race?.friend
+  $('raceOutcome').textContent = challenge.race?.friend ? raceResult(challenge.race, match.score) : ''
   renderFinish()
 }
 
 function renderFinish() {
-  $('personalBest').textContent = fmt(
-    Math.max(match.before, match.score, challenge.matchUpload?.me?.score || 0)
-  )
-  $('raceOutcome').hidden = !challenge.race?.friend
-  $('raceOutcome').textContent = challenge.race?.friend ? raceResult(challenge.race, match.score) : ''
-  const ready = challenge.matchUpload?.me
-  $('shareHint').textContent =
-    ready && match.score < ready.score ? tr('shareHint', fmt(match.score), fmt(ready.score)) : ''
-  $('shareHint').hidden = !$('shareHint').textContent
-  $('sharedStatus').textContent = challenge.matchUpload?.message || tr('localOnly')
-  $('inviteFriend').disabled = !ready
-  $('inviteFriend').hidden = !challenge.matchUpload
+  const upload = challenge.matchUpload
+  if (app.view === 'details') {
+    $('personalBest').textContent = fmt(Math.max(match.before, match.score, upload?.me?.score || 0))
+    return
+  }
+  const rank = upload?.me?.rank
+  const ranked = Number.isSafeInteger(rank) && rank > 0
+  $('rankLink').classList.toggle('ranked', ranked)
+  $('sharedStatus').textContent = ranked
+    ? tr('sharedRank', fmt(rank))
+    : tr(upload ? upload.status || 'syncing' : 'localOnly')
+  $('inviteFriend').hidden = !ranked
 }
 
 export { result, renderFinish }

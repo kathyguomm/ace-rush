@@ -250,22 +250,8 @@
     padding-top: 3px;
   }
   #stats,
-  #raceOutcome,
-  #sharedStatus {
+  #raceOutcome {
     margin: 3px 0;
-  }
-  #modal article:has(#challengeActions:not([hidden])) #summary {
-    grid-row: 1/5;
-    align-self: center;
-  }
-  #modal article:has(#challengeActions:not([hidden])) #primary {
-    grid-row: 5;
-  }
-  #challengeActions {
-    grid-row: 6;
-  }
-  #challengeActions ~ div {
-    grid-row: 7/9;
   }
 }
 @media (max-width: 360px), (orientation: landscape) and (max-width: 630px) {
@@ -314,13 +300,9 @@
   #modal #stats b {
     margin: 1px 0;
   }
-  #modal #raceOutcome,
-  #modal #sharedStatus {
+  #modal #raceOutcome {
     margin: 1px 0;
     font-size: 13px;
-  }
-  #modal article:has(#ledger:not([hidden])) #result {
-    font-size: 28px;
   }
 }
 @media (orientation: portrait) and (max-height: 610px) {
@@ -339,7 +321,6 @@
     line-height: 1.35;
   }
   #modal article #stageReport,
-  #modal #sharedStatus,
   #modal #raceOutcome {
     margin: 3px 0;
     font-size: 13px;

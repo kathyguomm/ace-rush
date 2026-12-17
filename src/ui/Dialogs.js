@@ -12,24 +12,31 @@ import { stopTilt } from '../input/Tilt.js'
 import { volume } from '../services/Audio.js'
 
 let returnFromBoard = null
+let returnFromDetails = null
 function rememberBoardOrigin(fn) {
   returnFromBoard = fn
 }
 function dialog(which, title, sub, summary, main, fn, second = '', fn2 = null) {
   app.view = which
-  $('challengeActions').hidden = which !== 'end'
+  const end = which === 'end'
+  const details = which === 'details'
+  returnFromDetails = details ? fn : null
+  $('modal').dataset.view = which
+  $('inviteFriend').hidden = true
+  $('exit').setAttribute('aria-label', tr(end ? 'home' : 'close'))
   $('myLinks').hidden = which !== 'rank'
   $('raceOutcome').hidden = true
-  $('finalPair').hidden = which !== 'end'
+  $('finalPair').hidden = !details
   $('boardModes').hidden = which !== 'rank'
   $('boardControls').hidden = which !== 'rank'
-  $('sharedStatus').hidden = which !== 'end'
+  $('finishScore').hidden = !end
   $('modal').hidden = false
   $('title').textContent = title
   $('kicker').textContent = sub
-  $('result').hidden = $('stats').hidden = $('ledger').hidden = which !== 'end'
+  $('kicker').hidden = $('summary').hidden = end
+  $('stats').hidden = $('ledger').hidden = !details
   $('rows').hidden = which !== 'rank'
-  $('home').hidden = app.state === 'home' || which === 'rank'
+  $('home').hidden = end || app.state === 'home' || which === 'rank'
   $('summary').innerHTML = summary
   $('primary').textContent = main
   $('primary').onclick = fn
@@ -94,6 +101,10 @@ function pauseGame(reason) {
   )
 }
 function closeDialog() {
+  if (app.view === 'details') {
+    returnFromDetails?.()
+    return
+  }
   if (app.view === 'rank' && app.state === 'end') {
     returnFromBoard?.()
     return

@@ -57,6 +57,18 @@ async function loadBoard(local = false) {
     if (serial !== boardRequest || app.view !== 'rank') return
     $('summary').textContent = tr(data.top.length ? 'info' : 'noScores')
     showRows(data.top, data.me)
+    // Only refresh the result for the finished match, even when viewing both boards.
+    const upload = challenge.matchUpload
+    if (
+      app.state === 'end' &&
+      upload?.gameMode === mode &&
+      upload.name === name &&
+      upload.me &&
+      Number.isSafeInteger(data.me?.rank) &&
+      data.me.rank > 0
+    ) {
+      upload.me = data.me
+    }
   } catch {
     if (serial === boardRequest && app.view === 'rank') $('summary').textContent = tr('offline')
   } finally {

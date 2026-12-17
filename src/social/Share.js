@@ -1,7 +1,7 @@
 import { $, fmt } from '../ui/dom.js'
 import { tr } from '../services/i18n.js'
 import { askBoard, measure } from '../services/API.js'
-import { challenge } from '../core/State.js'
+import { challenge, match } from '../core/State.js'
 import { renderInvite } from './Challenges.js'
 import { rivalLabel } from './FriendChase.js'
 
@@ -93,6 +93,8 @@ $('inviteFriend').onclick = async () => {
     $('shareTools').hidden = false
     $('inviteOwner').textContent =
       tr(gameMode) + ' · ' + rivalLabel(invite) + ' · ' + tr('streak', invite.hits)
+    $('shareHint').hidden = match.score >= invite.score
+    $('shareHint').textContent = tr('shareHint', fmt(match.score), fmt(invite.score))
     $('inviteScore').textContent = tr('pts', fmt(invite.score))
     $('nativeShare').hidden = !navigator.share
     $('copyField').value = outgoing.url

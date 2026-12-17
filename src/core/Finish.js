@@ -41,7 +41,7 @@ function finishRace() {
   if (upload)
     sendMatch(upload).then(() => {
       if (challenge.matchUpload !== upload || app.state !== 'end') return
-      if (app.view === 'end') renderFinish()
+      if (app.view === 'end' || app.view === 'details') renderFinish()
       if (app.view === 'rank' && !challenge.deviceView) loadBoard()
     })
 }
