@@ -1,5 +1,18 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ACE RUSH · AI 对打</title>
+<script>
+(()=>{
+ // An explicit invitation language wins for this visit without overwriting preferences.
+ const code=new URLSearchParams(location.search).get('lang')?.toLowerCase()
+ let lang=code==='zh'||code==='zh-cn'?'zh-CN':code
+ if(!['zh-CN','en','ja'].includes(lang)){
+  try{lang=localStorage.getItem('ace-language')}catch{}
+  if(!['zh-CN','en','ja'].includes(lang))lang='zh-CN'
+ }
+ document.documentElement.lang=lang
+ if(lang!=='zh-CN')document.title=lang==='en'?'ACE RUSH · AI rally':'ACE RUSH · AI 対戦'
+})()
+</script>
 <style>
 :root{--ink:#051832;--blue:#0756ab;--lime:#e4ff49;--coral:#ff6855;--gap:clamp(18px,4vw,78px)}
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:var(--ink);color:white;font:15px 'PingFang SC','Microsoft YaHei',Arial,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -558,7 +571,7 @@ article:has(#challengeActions:not([hidden])){padding:18px 24px}
  #challengeActions~div .link{padding:6px 6px 2px}
 }
 </style><meta name="theme-color" content="#051832"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
-<div id="load">正在准备球场…</div>
+<div id="load"></div>
 <div id="wash"></div><canvas id="fx"></canvas>
 <div id="touch" hidden></div>
 <header><div class="tag" id="brand"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14"/><path d="M5 7Q22 16 5 25M27 7Q10 16 27 25"/></svg>ROD LAVER ARENA</div>
@@ -626,8 +639,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 <script>
 (()=>{
 const load=document.getElementById('load')
-let lang
-try{lang=localStorage.getItem('ace-language')}catch{}
+const lang=document.documentElement.lang
 load.textContent=lang==='en'?'Preparing the court…':lang==='ja'?'コートを準備中…':'正在准备球场…'
 window.onerror=(m)=>{load.hidden=false;load.textContent=(lang==='en'?'Could not load the arena. Use a WebGL browser. ':lang==='ja'?'読み込めません。WebGL 対応ブラウザをお使いください。':'球场加载出错，请使用支持 WebGL 的浏览器。 ')+m}
 })()
@@ -1389,8 +1401,7 @@ function impact(bounce,far){
 let fill=new T.DirectionalLight(0xffefe8,1.06);fill.position.set(5,7,-11);live.add(fill)
 
 const languages=['zh-CN','en','ja']
-let locale=0
-try{locale=Math.max(0,languages.indexOf(localStorage.getItem('ace-language')))}catch{}
+let locale=Math.max(0,languages.indexOf(document.documentElement.lang))
 const words={
  friend:['好友追分','Friend challenge','フレンド対戦'],
  topRace:['追赶前十','Top 10','トップ10'],
@@ -1515,6 +1526,13 @@ function translate(){
 $('lang').onchange=()=>{
  locale=languages.indexOf($('lang').value)
  try{localStorage.setItem('ace-language',languages[locale])}catch{}
+ try{
+  const url=new URL(location.href)
+  if(url.searchParams.has('lang')){
+   url.searchParams.set('lang',['zh','en','ja'][locale])
+   history.replaceState(history.state,'',url)
+  }
+ }catch{}
  translate();$('lang').blur()
 }
 
