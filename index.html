@@ -249,6 +249,42 @@ html,body{overscroll-behavior:none}button{touch-action:manipulation}#touch{-webk
  #landing #explore{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}
 }
 @media(max-width:370px){#boardControls button{font-size:12px}#namebox input{width:102px}#namebox{gap:4px}}
+#hud{--kit:#8effde}
+#hud #clock{top:max(18px,env(safe-area-inset-top));background:#04182feb;padding:10px 15px 9px;box-shadow:inset 0 0 0 1px #ffffff29;border-radius:14px;max-width:min(94vw,480px);font-size:clamp(15px,1.3vw,21px);line-height:1.2}
+#rivalLine{display:flex;align-items:center;gap:11px}
+#rivalName{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:white}
+#rivalName:before{content:"";display:inline-block;background:var(--kit);width:8px;height:12px;margin-right:8px;transform:skew(-14deg)}
+#rivalCount{font:italic bold 15px Arial;color:var(--kit)}
+#rivalTrack{margin-top:8px;height:3px;background:linear-gradient(to right,var(--kit) var(--progress),#ffffff36 var(--progress));mask-image:repeating-linear-gradient(90deg,black 0,black calc(10% - 3px),transparent calc(10% - 3px),transparent 10%);-webkit-mask-image:repeating-linear-gradient(90deg,black 0,black calc(10% - 3px),transparent calc(10% - 3px),transparent 10%)}
+#arrival{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#03183524,#03183560,#03183524)}
+#arrivalBox{width:min(420px,90vw);padding:22px 25px 24px;border-radius:16px;position:relative;border:1px solid #ffffff40;overflow:hidden;background:linear-gradient(115deg,#123c74f7,#041a36fa 76%);box-shadow:0 15px 50px #04152c80}
+.cardHeader,.cardBody{display:flex;align-items:center}
+.cardHeader{justify-content:space-between;color:var(--kit);font-weight:850;font-size:18px}
+#arrivalRound{font-size:13px;letter-spacing:1px;color:#c4ddf8}
+.cardBody{gap:12px;margin:9px 0}
+.cardBody svg{flex:0 0 auto;width:clamp(44px,13vw,63px);color:var(--kit)}
+#arrivalName{font-size:clamp(23px,6.7vw,35px);font-weight:900;line-height:1.14;overflow-wrap:anywhere}
+#arrivalHint{font-size:clamp(14px,3.7vw,17px);line-height:1.5;color:#e1efff}
+#arrivalBar{position:absolute;bottom:0;height:4px;left:0;right:0;background:var(--kit);transform-origin:left center}
+.changing #clock,.changing #tip{visibility:hidden}
+#stageReport{color:var(--lime);font-size:14px;margin-top:4px}
+@media(max-width:760px) and (orientation:portrait),(max-width:620px){
+ #hud #clock{top:calc(max(10px,env(safe-area-inset-top)) + 57px);padding:7px 12px 8px;font-size:14px}
+ #rivalCount{font-size:13px}#rivalLine{gap:7px}
+ #rivalTrack{margin-top:6px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #hud #clock{top:max(5px,env(safe-area-inset-top));font-size:13px;padding:6px 12px 7px;max-width:calc(100vw - 286px - env(safe-area-inset-left) - env(safe-area-inset-right))}
+ #rivalCount{font-size:12px}#rivalLine{gap:7px}#rivalTrack{margin-top:5px}
+ #arrivalBox{padding:13px 20px 15px}
+ .cardBody svg{width:46px}#arrivalName{font-size:25px}
+ #arrivalHint{font-size:14px}
+}
+@media(max-width:365px){
+ #arrivalBox{padding:16px}
+ #hud #clock{font-size:13px}
+ #rivalLine{gap:6px}
+}
 </style><meta name="theme-color" content="#051832"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
 <div id="load">正在准备球场…</div>
 <div id="wash"></div><canvas id="fx"></canvas>
@@ -265,7 +301,23 @@ html,body{overscroll-behavior:none}button{touch-action:manipulation}#touch{-webk
  <div id="arenaBar"><button id="roof"></button><button id="light"></button><button id="spin"></button><button id="freeze"></button><button id="clear"></button></div>
  <div id="tourFoot"><div data-copy="gesture"></div><div id="views"></div></div>
 </section>
-<section id="hud" hidden><div id="points"><strong id="total">0</strong><span data-copy="best"></span>　<span id="best">0</span></div><div id="clock"></div>
+<section id="hud" hidden><div id="points"><strong id="total">0</strong><span data-copy="best"></span>　<span id="best">0</span></div><div id="clock"><div id="rivalLine"><b id="shotNo"></b><span id="rivalName"></span><span id="rivalCount"></span></div><div id="rivalTrack"></div></div>
+<div id="arrival" hidden role="status">
+ <div id="arrivalBox">
+  <div class="cardHeader"><span id="arrivalTitle"></span><span id="arrivalRound"></span></div>
+  <div class="cardBody">
+   <svg viewBox="0 0 72 72" aria-hidden="true">
+    <path fill="currentColor" d="M9 11H59L44 61H-6Z" opacity=".16"/>
+    <path fill="none" stroke="currentColor" stroke-width="3" d="M13 53h27M6 44h17M10 34h11"/>
+    <g transform="rotate(-29 42 30)" fill="none" stroke="currentColor" stroke-width="3"><circle cx="42" cy="30" r="21"/><path d="M27 15Q49 30 27 45M57 15Q35 30 57 45"/></g>
+   </svg>
+   <strong id="arrivalName"></strong>
+  </div>
+  <div id="arrivalHint"></div>
+  <div id="arrivalBar"></div>
+ </div>
+</div>
+
 <div id="combo"><b id="multi">×1</b><span id="streak">0 连中</span></div><div id="tip">准备接球</div><div id="next"><div id="dots"><i></i><i></i><i></i><i></i><i></i></div><span id="gold"></span></div></section>
 <div id="modal" hidden><article role="dialog" aria-modal="true" aria-labelledby="title"><button id="exit" aria-label="关闭">×</button><div class="mini" id="kicker"></div><h2 id="title"></h2><div id="result" hidden></div><div id="stats" hidden></div><div id="boardControls" hidden><button data-copy="publicTab" id="allTab"></button><button data-copy="deviceTab" id="localTab"></button><button data-copy="reloadBoard" id="refreshBoard"></button></div><div id="sharedStatus" role="status" hidden></div><div id="summary" aria-live="polite"></div><div id="rows" hidden></div><button class="cta" id="primary"></button><div><button class="link" id="secondary"></button><button class="link" id="home" data-copy="home"></button></div></article></div>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
@@ -798,9 +850,21 @@ function trainer(g,accent,col,d){
  for(let i=0;i<3;i++)oval(shoe,col,d*.065,-.038,-.063+i*.021,.005,.022,.005).rotation.x=.6
  return shoe
 }
+const awayFabric=cloth.clone(),awayShoulder=new T.MeshStandardMaterial({roughness:.78})
+let awayBun
+function setUniform(r){
+ awayFabric.color.set(r?.color||0xffffff)
+ awayShoulder.color.set(r?.color||0xf8ffff)
+ awayBun.visible=!!r&&(['ning','misaki'].includes(r.id)||(r.stage>=2&&r.stage%2===0))
+}
 function player(s,skin,shirt,shorts,accent){
  const g=new T.Group();cast.add(g);g.rotation.y=s==1?0:pi;g.name=s==1?'Ellis':'Costa'
  const h=head(g,skin,s==1?white:0),panel=s==1?0xaf2817:0x099fbc,core=jersey(g,shirt,panel,accent)
+ if(s===-1){
+   core.children[0].material=awayFabric
+   awayBun=oval(h,0x322019,0,.063,.153,.074,.07,.068)
+   awayBun.visible=false
+ }
  let pelvis=profile(g,shorts,[[-.117,.151,.111],[-.061,.181,.134],[.018,.166,.121],[.06,.159,.117]],26,.003)
  let neck=segment(g,skin,.076,.056),limbs=[]
  for(let d of [-1,1]){
@@ -812,6 +876,7 @@ function player(s,skin,shirt,shorts,accent){
  let shoulder=oval(g,shirt,0,0,0,.079,.081,.087)
  let upper=profile(g,skin,[[0,.069],[.36,.067],[.62,.061,.065],[.86,.046],[1.06,.043]])
  let sleeve=profile(g,shirt,[[-.12,.067],[.031,.085,.091],[.21,.085,.09],[.49,.079],[.55,.08],[.57,.08]],24,.002,k=>k===5?accent:shirt)
+ if(s===-1){sleeve.material=awayFabric;shoulder.material=awayShoulder}
  let fore=profile(g,skin,[[-.03,.041],[.1,.049],[.28,.053],[.47,.046],[.68,.036],[.88,.029],[1,.03]])
  let wrist=profile(g,d===1?accent:skin,[[.69,.041],[.73,.041],[.83,.038],[.88,.037]],18,.001)
  let hand=new T.Group();g.add(hand);oval(hand,skin,0,0,0,.04,.048,.038)
@@ -846,12 +911,12 @@ function player(s,skin,shirt,shorts,accent){
  segment(rac,0xe1e6d5,.0015)(P(.484-.185*v,.139*q,0),P(.484+.185*v,.139*q,0))
  }
  let stroke=0
- return (x,time,side,run,phase,bx,bz,dir)=>{
+ return (x,time,side,run,phase,bx,bz,dir,forward=0,liftAtContact=0)=>{
  stroke=1-ease((Math.abs(time)-.34)/.45)
  let sw=Math.exp(-((time/.34)**2)),turn=ease((time+.32)/.62)
  let swing=-1.19*ease((time+.66)/.32)+1.19*ease((time+.34)/.34)+2.48*ease(time/.35)
  let lift=.29*ease((time+.69)/.26)-.29*ease((time+.43)/.43)+.56*ease(time/.36)
- g.position.set(x,0,s*12.92)
+ g.position.set(x,0,s*(12.92-forward))
  let load=Math.exp(-(((time+.14)/.28)**2)),transfer=side*(.09-.18*turn)*stroke
  let H=P(transfer+.02*run*Math.sin(phase),.867-.072*load+.043*run*Math.abs(Math.sin(phase))+.039*sw,.075)
  let twist=side*mix(-1.04,.86,turn)*stroke+.14*run*Math.sin(phase)+(side<0?.94:.06)*sw
@@ -860,9 +925,10 @@ function player(s,skin,shirt,shorts,accent){
  let top=H.clone().addScaledVector(along,.508)
  pelvis.position.copy(H);pelvis.rotation.y=twist*.41
  core.position.copy(H);core.quaternion.setFromUnitVectors(Y,along);core.rotateY(twist)
- h.position.copy(top).add(P(0,.196,-.083));h.rotation.y=Math.atan2((x-bx)*s,Math.max(1.52,12.92-s*bz));h.rotation.x=-.115-.18*sw
+ h.position.copy(top).add(P(0,.196,-.083));h.rotation.y=Math.atan2((x-bx)*s,Math.max(1.52,12.92-forward-s*bz));h.rotation.x=-.115-.18*sw
  neck(top,h.position)
  let grip=P(side*(.56*Math.cos(swing*.72)),1.01+lift,-.52-.136*Math.sin(swing))
+ grip.y+=liftAtContact*sw
  grip.lerp(P(.04,1.136,-.565),1-stroke)
  rac.position.copy(grip);rac.rotation.set(0,mix(pi/2,(side>0?0:pi)+side*swing,stroke),mix(.79,lift*1.25,stroke),'YXZ')
  for(let pose of limbs)pose(H,top,grip,sw,side,run,phase,twist,dir,time)
@@ -1031,6 +1097,12 @@ const languages=['zh-CN','en','ja']
 let locale=0
 try{locale=Math.max(0,languages.indexOf(localStorage.getItem('ace-language')))}catch{}
 const words={
+ nextUp:['下一位！','Next Up!','次は誰？'],
+ rivalStage:['第 {0} 位','OPPONENT {0}','{0}人目'],
+ rivalRules:['每连回 10 球就换一位对手。看清登场提示，留意新对手的节奏。开局有 10% 的机会遇到明星。','A new opponent arrives every 10 returns. Watch their introduction for a change of pace. There’s a 10% chance of a star opener.','10球返すたびに相手が交代。登場時のヒントでリズムをつかもう。最初からスターが登場する確率は10%です。'],
+ cleared:['已通过 {0} 位 · {1}  {2}/10','Cleared {0} · {1}  {2}/10','{0}人クリア · {1}  {2}/10'],
+ earlyStar:['明星登场 · {0}','Star opener · {0}','スター登場 · {0}'],
+
  global:['共享排行榜','Global leaderboard','総合ランキング'],publicTab:['共享榜','Global','総合'],deviceTab:['本机榜','On device','端末内'],
  publishing:['公开昵称和最佳成绩','Share nickname and best score','名前と最高得点を公開'],
  info:['每位玩家只取最高分，同分看连回次数。','One best per player. More returns break ties.','自己ベストのみ掲載。同点の場合は連続返球数順。'],
@@ -1044,7 +1116,7 @@ const words={
 
  language:['语言','Language','言語'],
  name:['昵称','Name','名前'],guest:['玩家 1','Player 1','プレイヤー1'],
- start:['上场接球','Play','対戦する'],challenge:['AI 对打挑战','Rally challenge','AI ラリーチャレンジ'],
+ start:['上场接球','Play','対戦する'],challenge:['AI 对打 · 下一位！','AI Rally · Next Up!','AI 対戦 · 次は誰？'],
  tapIntro:['球弹起后，轻点屏幕任意位置挥拍。<br>系统自动选落点，挥早了还能补拍。','Tap anywhere after the bounce to swing.<br>Aim is automatic. Tap again if you swing early.','バウンド後、画面のどこをタップしても打てます。<br>コースは自動選択。空振りしても振り直せます。'],
  tapHelp:['你操控近端的橙衣球员。系统自动跑位、选择正反手和回球落点。球弹起后，点屏幕任意位置挥拍。挥早了可以再点，触球前最后一次挥拍决定回球质量。','You play in orange. Movement, forehand or backhand, and aim are automatic. Tap anywhere after the bounce. If you swing early, tap again. Your last swing before contact determines the quality of your return.','手前のオレンジの選手が自動で移動し、フォアかバックか、打つコースも自動で選びます。バウンド後に画面のどこかをタップ。早すぎたらもう一度タップできます。打球直前の最後のスイングで返球の質が決まります。'],
  intro:['点左、右半屏选路，或按空格自动回击。<br>球弹起后挥拍，提前挥空还能补拍。','Tap left or right to aim, or press Space for auto aim.<br>Swing after the bounce. Swung early? Try again.','左右をタップして狙うか、スペースキーで自動選択。<br>バウンド後に打とう。空振りしても再挑戦できます。'],
@@ -1204,6 +1276,7 @@ function toggleBase(home){
  $('modal').hidden=true;view='';volume();resize()
 }
 function finish(){
+ logStage('miss')
  play=false;state='end';volume()
  latest=Date.now().toString(36)+Math.random().toString(36).slice(2)
  if(hits){
@@ -1234,6 +1307,10 @@ function result(){
  if(!hits)details=tr('retryHint')
  if(winners)details+=(details?' · ':'')+tr('winners',winners)
  details+=(details?'<br>':'')+report()
+ if(rivalry){
+ const r=rivalry.current
+ details+='<div id="stageReport">'+tr('cleared',r.stage,r.name,hits-r.base)+'</div>'
+ }
  if(!persist)details+='<br>'+tr('temporary')
  dialog('end',tr(score>before?'newBest':hits?'end':'again'),playerName(currentName)+'　/　'+missReason,details,tr('replay'),startRound,tr('board'),rankings)
  $('result').textContent=fmt(score)
@@ -1331,7 +1408,7 @@ function rankings(){
 }
 function rules(){
  const rule=(label,desc)=>'<div class="rule">'+tr(label)+'<strong>'+desc+'</strong></div>'
- dialog('rules',tr('rules'),'ACE RUSH　/　'+tr('ai'),tr(tapLayout.matches?'tapHelp':'help')+rule('scale',tr('pts','10 / 15 / 20'))+rule('every3',tr('mult'))+rule('every5',tr('double'))+'<p>'+tr('extra')+'</p>',tr('ok'),closeDialog)
+ dialog('rules',tr('rules'),'ACE RUSH　/　'+tr('ai'),tr(tapLayout.matches?'tapHelp':'help')+'<p><strong>'+tr('nextUp')+'</strong> '+tr('rivalRules')+'</p>'+rule('scale',tr('pts','10 / 15 / 20'))+rule('every3',tr('mult'))+rule('every5',tr('double'))+'<p>'+tr('extra')+'</p>',tr('ok'),closeDialog)
 }
 function pauseGame(){
  if(!play||view)return
@@ -1371,6 +1448,166 @@ function circle(x,y,r,fill,stroke,width=2){
  if(fill){pen.fillStyle=fill;pen.fill()}
  if(stroke){pen.lineWidth=width;pen.strokeStyle=stroke;pen.stroke()}
 }
+// Roster names describe the fictional style challenges. The models are original.
+const lineups=[
+ [['ning','小宁','Ning','ニン','steady'],['yuan','阿远','Yuan','ユエン','steady']],
+ [['misaki','美咲','Misaki','美咲','depth'],['kai','凯','Kai','カイ','depth']],
+ [['wang','王欣瑜','Wang Xinyu','ワン・シンユー','alternate'],['zhang','张之臻','Zhang Zhizhen','ジャン・ジージェン','alternate'],['shang','商竣程','Shang Juncheng','シャン・ジュンチェン','alternate']],
+ [['gauff','高芙','Coco Gauff','ガウフ','surge'],['zheng','郑钦文','Zheng Qinwen','ジェン・チンウェン','serve'],['shelton','谢尔顿','Ben Shelton','シェルトン','surge']],
+ [['rybakina','莱巴金娜','Elena Rybakina','ルバキナ','flat'],['osaka','大坂直美','Naomi Osaka','大坂なおみ','flat'],['medvedev','梅德韦杰夫','Daniil Medvedev','メドベージェフ','flat']],
+ [['swiatek','斯瓦泰克','Iga Świątek','シフィオンテク','spin'],['sabalenka','萨巴伦卡','Aryna Sabalenka','サバレンカ','speed'],['alcaraz','阿尔卡拉斯','Carlos Alcaraz','アルカラス','drop'],['sinner','辛纳','Jannik Sinner','シナー','speed']],
+ [['li','李娜','Li Na','リー・ナ','switch'],['serena','小威廉姆斯','Serena Williams','セリーナ・ウィリアムズ','power'],['djokovic','德约科维奇','Novak Djokovic','ジョコビッチ','counter'],['nadal','纳达尔','Rafael Nadal','ナダル','kick'],['federer','费德勒','Roger Federer','フェデラー','mix']]
+]
+const gameHints={
+ steady:['节奏稳定，等球弹起再挥拍。','Steady pace. Swing after the bounce.','一定のリズム。バウンド後に打とう。'],
+ depth:['留意落点，偶尔会有短球。','Watch for the occasional short ball.','時々浅くなるので、落下点に注意。'],
+ alternate:['长短球交替，跟着弹跳换节奏。','Deep, then short. Follow the bounce.','深い球と浅い球が交互に来ます。'],
+ surge:['回合中会突然提速。','Expect a sudden burst of speed.','ラリー中の急加速に注意。'],
+ serve:['开球快，第一拍要准备好。','Fast opener. Be ready on the first shot.','最初の一球は速め。早めに構えよう。'],
+ flat:['慢球之后，小心快速平击。','A slow ball sets up a fast, flat drive.','遅い球の後は速いフラット。'],
+ spin:['高弹球之后，留意突然提速。','A high bounce sets up a quick drive.','高く弾む球の後に速い球が来ます。'],
+ speed:['连续快球，提前准备下一拍。','Fast shots come in pairs. Stay ready.','速い球が続きます。次も構えて。'],
+ drop:['小心突然变短的来球。','Watch for a sudden drop shot.','突然のドロップショットに注意。'],
+ switch:['快慢交替，别按固定节奏挥拍。','The pace alternates. Watch each bounce.','緩急が交互に変わります。'],
+ power:['开球提速，随后还有连续快球。','A quick opener, then back-to-back drives.','速い一球目の後も連続攻撃に注意。'],
+ counter:['防守范围更大，准备打长回合。','Wide defense. Settle in for a long rally.','守備範囲が広い。長いラリーに備えて。'],
+ kick:['球弹得更高，耐心等它落地。','High, kicking bounce. Wait for it.','高く弾む球。バウンドまで待とう。'],
+ mix:['短球之后，小心快速平击。','Short touch, then a fast, flat drive.','浅い球の後は速いフラット。'],
+ rookie:['新手球速，留意快慢变化。','Gentle pace. Watch for tempo changes.','ゆっくりした球速で緩急を見よう。']
+}
+const kitColors=['#8effde','#ff77c3','#ffe55a','#bc9bff','#72e4ff','#ff9270','#e5ff53']
+const nextDuration=1.5
+let rivalry=null
+function chooseOpponent(stage,seen,lastId){
+ const surprise=stage===0&&Math.random()<.1
+ const group=surprise?lineups.slice(2).flat():lineups[Math.min(stage,lineups.length-1)]
+ let choices=group.filter(row=>!seen.has(row[0]))
+ if(!choices.length){
+   for(const [id] of group)seen.delete(id)
+   choices=group.filter(row=>row[0]!==lastId)
+ }
+ const [id,zh,en,ja,type]=choices[Math.floor(Math.random()*choices.length)]
+ seen.add(id)
+ return {id,name:[zh,en,ja][locale],type,surprise,stage,base:stage*10,closed:false,
+         variation:Math.floor(Math.random()*2),color:kitColors[(stage+(surprise?3:0))%kitColors.length]}
+}
+function styleHint(r){
+ if(r.surprise&&!['alternate','drop','kick'].includes(r.type))return gameHints.rookie[locale]
+ return gameHints[r.type][locale]
+}
+// The coach owns the entire post-bounce input window. Profiles affect only
+// travel to the bounce, depth, height, and the computer's recovery.
+function delivery(r,n,opening,pre){
+ const k=r.variation
+ let kind='rally'
+ if(r.surprise){
+   if(r.type==='kick')kind=n%2?'high':'rally'
+   else if(r.type==='drop'||r.type==='alternate')kind=n%(r.type==='drop'?3:2)===1?'short':'rally'
+   else kind=n%2?'slow':'rally'
+ }else switch(r.type){
+   case 'steady':kind='steady';break
+   case 'depth':if(n===2+k||n===6+k||n===9)kind='touch';break
+   case 'alternate':kind=n%2?'short':'deep';break
+   case 'surge':if(n===2+k||n===5+k||n===8+k)kind='fast';break
+   case 'serve':kind=opening?'fast':n%3===1?'slow':'rally';break
+   case 'flat':kind=n%2?'flat':'slow';break
+   case 'spin':kind=n%2?'fast':'high';break
+   case 'speed':kind=n%3===2?'slow':'fast';break
+   case 'drop':if(n===1+k||n===5||n===8+k)kind='short';break
+   case 'switch':kind=n%2?'slow':'fast';break
+   case 'power':kind=opening||n%4<2?'fast':n%4===2?'rally':'high';break
+   case 'counter':kind=n%3===1?'high':n%3===2?'deep':'rally';break
+   case 'kick':kind=n%4===3?'deep':'high';break
+   case 'mix':kind=['short','flat','rally','high'][n%4];break
+ }
+ const normal=r.stage===0?1.25:1.04
+ // seconds to bounce, forward movement in metres, contact height, horizontal retention
+ const values={
+   steady:[opening?1.23:1.245+(pre-1.23)*.15,0,1.01,.77],
+   rally:[pre,0,1.01,.77],deep:[1.13,0,1.04,.61],
+   touch:[1.05,1.1,.94,.78],short:[r.stage===0?1.21:.95,2.35,.89,.74],
+   slow:[normal+.255,0,1.03,.74],fast:[.88,0,1,.83],flat:[.88,0,.92,.83],
+   high:[normal+.35,.18,1.39,.7]
+ }
+ const [seconds,step,height,drag]=values[kind]
+ return {kind,pre:Math.min(1.6,Math.max(r.stage===0?1.2:.85,seconds)),step,height,drag}
+}
+// Local to this nickname. Store aggregate attempts and a bounded challenge log,
+// without sending opponent data to the shared score service.
+function logStage(outcome){
+ const r=rivalry?.current
+ if(!r||r.closed)return
+ r.closed=true
+ const returns=hits-r.base,passed=outcome==='pass'
+ try{
+   const key=gameId+'-next-v1-'+currentName
+   const data=JSON.parse(localStorage.getItem(key)||'null')||{stages:{},players:{},recent:[]}
+   const row=data.stages[r.stage]??={attempts:0,passed:0,missed:0,abandoned:0,first3Attempts:[0,0,0],first3Misses:[0,0,0]}
+   const player=data.players[r.id]??={best:0,passed:0,played:0}
+   player.played++;player.best=Math.max(player.best,returns)
+   if(passed)player.passed++
+   row.attempts++
+   if(passed)row.passed++
+   else if(outcome==='miss')row.missed++
+   else row.abandoned++
+   if(r.stage>0)for(let i=0;i<3;i++){
+     const miss=i===returns&&outcome==='miss'
+     if(i<returns||miss)row.first3Attempts[i]++
+     if(miss)row.first3Misses[i]++
+   }
+   const resolved=row.passed+row.missed
+   row.passRate=resolved?row.passed/resolved:null
+   row.missRates=row.first3Attempts.map((v,i)=>v?row.first3Misses[i]/v:null)
+   data.recent.push({at:Date.now(),stage:r.stage,opponent:r.id,returns,outcome,early:r.surprise})
+   data.recent=data.recent.slice(-120)
+   localStorage.setItem(key,JSON.stringify(data))
+ }catch{}
+}
+function clearRival(){
+ if(rivalry&&phase!=='intro')logStage(hits===rivalry.current.base+10?'pass':'quit')
+ rivalry=null
+ $('arrival').hidden=true
+ $('hud').classList.remove('changing')
+ setUniform(null)
+}
+function pickRival(){
+ const stage=hits/10
+ const r=chooseOpponent(stage,rivalry.seen,rivalry.current?.id)
+ rivalry.current=r
+ setUniform(r)
+ $('hud').style.setProperty('--kit',r.color)
+ $('rivalName').textContent=r.name
+ $('rivalName').title=styleHint(r)
+}
+function paintRival(){
+ const r=rivalry.current
+ const progress=hits-r.base
+ $('rivalCount').textContent=progress+'/10'
+ $('rivalTrack').style.setProperty('--progress',progress*10+'%')
+}
+function introduceOpponent(){
+ logStage('pass')
+ phase='intro';phaseStart=time;flight=null;notice=null;bounce=null;trail=[];ball.visible=false
+ freeSwing=-5
+ for(const [i,a] of actors.entries()){
+   moveTo(a,i?.6:0,.83);a.swung=-5;a.lift=0;a.hand=1
+ }
+ stepForward(0,.82)
+ pickRival();paintRival()
+ $('arrivalTitle').textContent=tr('nextUp')
+ $('arrivalName').textContent=rivalry.current.name
+ $('arrivalHint').textContent=styleHint(rivalry.current)
+ $('arrivalRound').textContent=tr('rivalStage',hits/10+1)
+ $('arrivalBar').style.transform='scaleX(1)'
+ $('hud').classList.add('changing')
+ $('arrival').hidden=false
+ note(660);note(880,.09)
+}
+function stepForward(z,seconds){
+ const a=actors[0]
+ a.forwardPath={from:a.forward||0,to:z,start:time,seconds}
+}
+
 let phase='',time=0,flight=null,winners=0,missReason='',message='',notice=null,trail=[],bounce=null,phaseStart=0
 const actors=[{s:1},{s:-1}]
 const radius=.078, reach=1.044
@@ -1385,7 +1622,9 @@ function hud(){
  const mult=1+Math.min(4,Math.floor(hits/3)),gold=hits%5===4
  $('total').textContent=fmt(score);$('best').textContent=fmt(Math.max(before,score))
  $('multi').textContent='×'+mult;$('streak').textContent=tr('streak',hits)
- $('clock').innerHTML='<b style="color:'+(gold?golden:lemon)+'">'+(gold?tr('boost'):tr('count',hits+1))+'</b><small>'+tr('ai')+'</small>'
+ $('shotNo').textContent=gold?tr('boost'):tr('count',hits+1)
+ $('shotNo').style.color=gold?golden:lemon
+ paintRival()
  $('gold').textContent=gold?tr('boosted'):tr('toBoost',4-hits%5)
  Array.from($('dots').children).forEach((e,i)=>e.classList.toggle('on',i<hits%5))
 }
@@ -1401,19 +1640,26 @@ function run(a){
  a.x=nx;a.dir=Math.sign(shift)*a.s
  a.run=clamp(Math.abs(shift)/p.seconds*.32)*Math.sin(pi*t)
 }
-function feed(initial){
+function feed(initial,changed=false){
  phase='feed';phaseStart=time;flight=null;trail=[];bounce=null
  if(initial){
- actors.forEach((a,i)=>Object.assign(a,{x:i?.6:0,run:0,step:0,dir:1,hand:1,swung:-5,path:null}))
+ actors.forEach((a,i)=>Object.assign(a,{forward:0,forwardPath:null,lift:0,x:i?.6:0,run:0,step:0,dir:1,hand:1,swung:-5,path:null}))
  }else{
- actors.forEach((a,i)=>{moveTo(a,i?.6:0,.78);a.hand=1})
+ stepForward(0,.78)
+ actors.forEach((a,i)=>{moveTo(a,i?.6:0,.78);a.hand=1;a.lift=0})
  }
  ball.visible=false
- tell(tr(initial?'feed':'restart'))
+ if(initial&&!changed&&rivalry){
+ const r=rivalry.current
+ tell(r.surprise?tr('earlyStar',r.name):styleHint(r))
+ }else tell(tr(initial?'feed':'restart'))
 }
 function resetGame(){
+ clearRival()
+
  freeSwing=-5;swings=0;
  time=0;lastFrame=0;phaseStart=0;score=hits=winners=perfects=0;notice=null;missReason=''
+ if(!demo()){rivalry={seen:new Set(),current:null};pickRival()}
  feed(true)
 }
 function goHome(){
@@ -1425,10 +1671,15 @@ function startRound(){
 }
 // A shot travels from racket to bounce and from bounce to the opposite racket.
 // Friction reduces horizontal velocity after the bounce.
-function shootBall(incoming,x0,x1,pre,post,quality=0){
- const sign=incoming?1:-1,drag=.77,span=pre+drag*post,receiver=actors[incoming?0:1],sender=actors[incoming?1:0]
+function shootBall(incoming,x0,x1,pre,post,quality=0,plan=null){
+ const step=plan?.step||0
+ const z0=incoming?-12.4:12.4-actors[0].forward,z1=incoming?12.4-step:-12.4
+ const y0=incoming?1.01:1.01+actors[0].lift,y1=plan?.height??1.01
+ if(incoming)actors[0].lift=y1-1.01
+ stepForward(step,incoming?pre+post-.08:.84)
+ const sign=incoming?1:-1,drag=plan?.drag??.77,span=pre+drag*post,receiver=actors[incoming?0:1],sender=actors[incoming?1:0]
  const side=Math.sign(x1-receiver.x)||1,goal=x1-side*reach
- const dist=Math.abs(goal-receiver.x),aiSpeed=3.72+difficulty()*.96
+ const dist=Math.abs(goal-receiver.x),aiSpeed=3.72+difficulty()*.96+(rivalry?.current.type==='counter'&&!rivalry.current.surprise ? .94 : 0)
  let delay=incoming?.065:.135+.075*quality
  const duration=pre+post
  const budget=(duration-delay-.06)*aiSpeed
@@ -1438,9 +1689,9 @@ function shootBall(incoming,x0,x1,pre,post,quality=0){
  moveTo(receiver,dest,beaten?duration-delay:Math.min(duration-delay-.06,Math.max(.45,dist/(incoming?4.45:aiSpeed))),delay)
  sender.swung=time
  moveTo(sender,sender.x*(incoming?.66:.40),Math.min(.98,duration-.35),.33)
- flight={sign,x0,x1,pre,post,duration,drag,span,beaten,started:time,bounced:false,input:null,receiver,quality}
+ flight={sign,x0,x1,y0,y1,z0,z1,kind:plan?.kind,pre,post,duration,drag,span,beaten,started:time,bounced:false,input:null,receiver,quality}
  phase=incoming?'receive':'return'
- ball.visible=true;ball.position.set(x0,1.01,-sign*12.4)
+ ball.visible=true;ball.position.set(x0,y0,z0)
  trail=[];bounce=null
  impact(false,incoming)
  tell(tr(incoming?'wait':'returned'))
@@ -1456,10 +1707,11 @@ function aiStrike(opening=false){
  let post=.329-.071*level+(Math.random()-.5)*.046
  if(opening){pre=1.23;post=.348+(Math.random()-.5)*.032}
  if(!demo())post=Math.min(.49,Math.max(.207,post*skill.scale))
- shootBall(true,from,dir*width,pre,post)
+ const plan=demo()?null:delivery(rivalry.current,hits%10,opening,pre)
+ shootBall(true,from,dir*width,plan?.pre??pre,post,0,plan)
 }
 function shoot(direction=0){
- if(!play||view||phase==='miss'||phase==='done')return
+ if(!play||view||phase==='intro'||phase==='miss'||phase==='done')return
  // Practice swings animate immediately without committing this incoming shot.
  if(phase!=='receive'||time-flight.started<flight.pre){
  freeSwing=time;swings++
@@ -1495,10 +1747,23 @@ function playerStrike(){
 function positionBall(f,t){
  let b=t-f.pre
  let progress=(Math.min(t,f.pre)+Math.max(0,b)*f.drag)/f.span
- let y=b<=0?mix(1.01,radius,t/f.pre)+4.905*t*(f.pre-t):mix(radius,1.01,b/f.post)+4.905*b*(f.post-b)
- ball.position.set(mix(f.x0,f.x1,progress),Math.max(radius,y),f.sign*mix(-12.4,12.4,progress))
+ let y=b<=0?mix(f.y0,radius,t/f.pre)+4.905*t*(f.pre-t):mix(radius,f.y1,b/f.post)+4.905*b*(f.post-b)
+ ball.position.set(mix(f.x0,f.x1,progress),Math.max(radius,y),mix(f.z0,f.z1,progress))
+}
+function readyForChange(){
+ return !demo()&&hits===rivalry.current.base+10
 }
 function advance(){
+ if(phase==='intro'){
+   const elapsed=time-phaseStart
+   $('arrivalBar').style.transform='scaleX('+clamp(1-elapsed/nextDuration)+')'
+   if(elapsed>=nextDuration){
+     $('arrival').hidden=true
+     $('hud').classList.remove('changing')
+     feed(true,true);hud()
+   }
+   return
+ }
  if(phase==='feed'){
  let d=time-phaseStart
  if(d>.45){
@@ -1516,12 +1781,12 @@ function advance(){
  return
  }
  if(phase==='winner'){
- if(time-phaseStart>.36)feed(false)
+ if(time-phaseStart>.36){if(readyForChange())introduceOpponent();else feed(false)}
  return
  }
  if(t>=f.pre&&!f.bounced){
  f.bounced=true;impact(true,f.sign<0)
- bounce={at:time,x:mix(f.x0,f.x1,f.pre/f.span),z:f.sign*mix(-12.4,12.4,f.pre/f.span)}
+ bounce={at:time,x:mix(f.x0,f.x1,f.pre/f.span),z:mix(f.z0,f.z1,f.pre/f.span)}
  if(f.sign===1&&!f.input)tell(tr('now'),true)
  }
  if(demo()&&f.sign===1&&!f.input&&remain<.20)f.input={at:t,direction:0,quality:1}
@@ -1536,7 +1801,8 @@ function advance(){
  if(matchUpload)matchUpload.shots[hits-1]+=3
  winners++;score+=30;phase='winner';phaseStart=time;hud()
  notice={at:time,word:tr('winner'),value:30};tell(tr('win'));note(780);note(1040,.11)
- }else aiStrike()
+ }else if(readyForChange())introduceOpponent()
+ else aiStrike()
 }
 function pose(){
  for(let i=0;i<2;i++){
@@ -1556,7 +1822,7 @@ function pose(){
  const air=u<.30?mix(-.28,0,ease(u/.30)):mix(0,.84,(u-.30)/.70)
  swing=mix(air,swing,ease((u-.77)/.23))
  }
- players[i](a.x,swing,a.hand,a.run,a.step,ball.position.x,ball.position.z,a.dir)
+ players[i](a.x,swing,a.hand,a.run,a.step,ball.position.x,ball.position.z,a.dir,a.forward,a.lift)
  }
 }
 function overlays(){
@@ -1584,7 +1850,7 @@ function overlays(){
  }
  if(demo())return
  if(phase==='receive'&&flight.bounced&&!flight.input){
- let [x,y]=project(actors[0].x,.03,12.92),u=clamp((time-flight.started-flight.pre)/flight.post)
+ let [x,y]=project(actors[0].x,.03,12.92-actors[0].forward),u=clamp((time-flight.started-flight.pre)/flight.post)
  pen.save();pen.translate(x,y);pen.scale(1,.38);pen.lineWidth=3;pen.strokeStyle=lemon
  let rr=Math.min(W()*.067,H()*.077)
  pen.beginPath();pen.arc(0,0,rr,-pi/2,-pi/2+(1-u)*tau);pen.stroke()
@@ -1601,6 +1867,15 @@ function overlays(){
 function tick(dt){
  time+=dt
  for(let a of actors)run(a)
+ const me=actors[0],p=me.forwardPath
+ if(p){
+   const t=clamp((time-p.start)/p.seconds)
+   const z=mix(p.from,p.to,ease(t))
+   me.step+=Math.abs(z-me.forward)/.177
+   me.forward=z
+   me.run=Math.max(me.run,clamp(Math.abs(p.to-p.from)/p.seconds*.33)*Math.sin(pi*t))
+   if(t>=1)me.forwardPath=null
+ }
  advance();pose()
 }
 function frame(now){
